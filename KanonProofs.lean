@@ -52,3 +52,4 @@ import KanonProofs.Alerts
 import KanonProofs.France
 import KanonProofs.Spain
 import KanonProofs.Italy
+import KanonProofs.SpainPermuta

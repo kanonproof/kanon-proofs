@@ -3,7 +3,8 @@ import KanonProofs.Spain
 /-!
 # Spain: one token is one crypto, and every change of token is a permuta (art. 37.1.h LIRPF; DGT V0612-26, V0525-25)
 
-The app (kanon-app branch `claude/spain-34` at 5148f18, diff bf3c84f..5148f18): `src/lib/money-map/map.ts`
+The app (kanon-app branch `claude/spain-34` at 5148f18, diff bf3c84f..5148f18; sections 6-10 from `claude/spain-35` at
+40ed1db): `src/lib/money-map/map.ts`
 (`esKey`, lines 106-121; `toEvents(hs, fees, true)`, lines 536-700, its permuta branch lines 607-620 and its
 same-token move lines 621-629; the swap's price, line 575), `src/lib/engine/lots.ts` (`runLedger(events, "FIFO",
 "universal")`, line 147), `src/lib/report/es.ts` (each disposal is a sale of its lot for art. 33.5.e, line 135) and
@@ -26,6 +27,16 @@ Rules modelled, in exact fractions:
 * PER-6: the cases of `es.test.ts`: the ETH → WETH wrap realising 2,000; the vault 1,007 for 1,000; the round trip
   (2,000 and 680, the ETH at 3,680); the price on one side; the 1.5 ETH partial wrap counting 500 with 500 waiting.
 * PER-7: a higher `V` never lowers the step's gain, nor the new token's cost.
+* PER-8 (40ed1db): a swap's price in Spain is the higher of the two sides whatever the coins (a pool's token minted
+  for coins put in too), and a missing price is flagged on that path as on any other (map.ts:653, 684); coins out and
+  in of the same transaction with another `esKey` among them are a permuta (map.ts:460).
+* PER-9 (40ed1db): a bridge's permuta sells on the day the coins left and buys on the day they arrived, both at `V`
+  (map.ts:697-708).
+* PER-10 (40ed1db): a bridge's token that became the issuer's coin in place (`ES_SINCE`): its key is the old one before
+  the day and the coin's from it, and the coins held the day before carry over to the coin with their day and cost,
+  no sale (map.ts:121-144, 861-883; lots.ts:190-232).
+* PER-11 (40ed1db): the coins held now take their own token's lots first, then the coin's other tokens' lots, oldest
+  first (es.ts:293-323).
 
 Where the model departs from the code:
 
@@ -34,7 +45,8 @@ Where the model departs from the code:
 * a value (`value(m)`, amount × price) is an `Option ℚ`, `none` for no price; values are taken as ≥ 0;
 * the swap branch (map.ts:566-605) with one coin on each side and no money is the same disposal and acquisition
   (`total = max(inValue, outValue)` at line 575, each side's one coin taking all of it); the money cases, swaps of
-  several coins and the pool token minted for coins put in (`minted`) are not modelled here;
+  several coins are not modelled here; the pool token minted for coins put in (`minted`) is section 6, at the same
+  higher value (40ed1db, map.ts:653);
 * the fee: `fee` is `feeOn.get(tx)` when the country allows fees and the transaction's fee is not used yet, else 0
   (a `network-move` has none); `share` is `fees.share` (1 for Spain's euro rule, `feeRuleFor`, map.ts:315);
 * the same-token move with a gap (a bridge delivering less) gives up the gap as a fee at the coin's price, an "f"
@@ -535,5 +547,288 @@ theorem partial_wrap :
       waiting 9 (releaseAll (rowsOf c.date picks) [part]).1 = 500 := by
   norm_num [toEvents, run, apply, sale, held, sell, add, newLot, newCost, proceeds, offSale, worth_both, worth_from_only, (worth_none 1 0 (by norm_num)).1, max_def,
     Function.update, rowsOf, releaseAll, release, evSum, waiting]
+
+/-! ## 6. The swap's price, the minted pool token, and coins out and in of one transaction (40ed1db) -/
+
+/-- The swap's price (map.ts:653): money given out, else money received, else in Spain the higher of the two sides
+(`fees.permuta`), else the pool token minted for coins put in at the coins' value, else what came in, else what went
+out. `fo`, `fi`: the money on each side (0 for none). -/
+def swapTotal (fo fi : ℚ) (permuta minted : Bool) (inV outV : ℚ) : ℚ :=
+  if 0 < fo then fo else if 0 < fi then fi else if permuta then max inV outV
+  else if minted then outV else if 0 < inV then inV else outV
+
+/-- The swap's missing-price flag (map.ts:684): for coins only, with a side unpriced, "one" (`some true`) when the
+total is above 0, else "none" (`some false`); no flag otherwise. Whether the coin is a minted pool token is not read. -/
+def pricedFlag (crypto anyNull : Bool) (total : ℚ) : Option Bool :=
+  if crypto && anyNull then some (decide (0 < total)) else none
+
+/-- **PER-8** (map.ts:653) In Spain, with no money on either side, a swap's price is the higher of the two sides,
+the pool token minted for coins put in included: `V` of the coins given (`outV`) and received (`inV`). -/
+theorem swap_total_spain (fo fi inV outV : ℚ) (minted : Bool) (hfo : fo ≤ 0) (hfi : fi ≤ 0) :
+    swapTotal fo fi true minted inV outV = max inV outV ∧
+      swapTotal fo fi true minted inV outV = worth (some outV) (some inV) := by
+  unfold swapTotal
+  rw [if_neg (not_lt.mpr hfo), if_neg (not_lt.mpr hfi), if_pos rfl, worth_both]
+  exact ⟨rfl, max_comm _ _⟩
+
+/-- **PER-8** (map.ts:653) The minted pool token in Spain: the same price as any other token, so minting or not
+changes nothing. -/
+theorem swap_total_minted (fo fi inV outV : ℚ) :
+    swapTotal fo fi true true inV outV = swapTotal fo fi true false inV outV := by
+  simp [swapTotal]
+
+/-- **PER-8** (map.ts:684) A missing price on a swap of coins is flagged whatever the coin, the minted pool token
+included: "one" when the price is above 0, "none" when it is 0. -/
+theorem swap_priced (fo fi inV outV : ℚ) (minted : Bool) :
+    pricedFlag true true (swapTotal fo fi true minted inV outV) =
+      some (decide (0 < swapTotal fo fi true minted inV outV)) := by
+  simp [pricedFlag]
+
+/-- **PER-8** (es.test.ts, 40ed1db) Coins worth 1,000 put into a pool for its token worth 1,010: Spain prices the
+swap at 1,010 (before 40ed1db the minted path took 1,000). -/
+theorem lp_deposit : swapTotal 0 0 true true 1010 1000 = 1010 := by
+  norm_num [swapTotal]
+
+/-- Coins out and in of one transaction (map.ts:460): in Spain (`permuta`), a swap when some coin received has
+another `esKey` than some coin given. -/
+def sameTxPermuta (permuta : Bool) (outs ins : List ℕ) : Bool :=
+  permuta && !outs.isEmpty && !ins.isEmpty && outs.any (fun o => ins.any (fun i => i != o))
+
+/-- **PER-8** (map.ts:460) One coin out and another token in, in one transaction (USDC.e for USDC through a router):
+in Spain, a permuta. -/
+theorem same_tx_pair (a b : ℕ) (h : a ≠ b) : sameTxPermuta true [a] [b] = true := by
+  simp [sameTxPermuta, Ne.symm h]
+
+/-- **PER-8** (map.ts:460) It is one only in Spain, and only when a coin received has another `esKey` than a coin
+given: coins of one key out and in are no permuta. -/
+theorem same_tx_iff (permuta : Bool) (outs ins : List ℕ) :
+    sameTxPermuta permuta outs ins = true ↔ permuta = true ∧ ∃ o ∈ outs, ∃ i ∈ ins, i ≠ o := by
+  unfold sameTxPermuta
+  constructor
+  · intro h
+    simp only [Bool.and_eq_true, List.any_eq_true, bne_iff_ne] at h
+    exact ⟨h.1.1.1, h.2⟩
+  · rintro ⟨hp, o, ho, i, hi, hne⟩
+    have h1 : outs ≠ [] := List.ne_nil_of_mem ho
+    have h2 : ins ≠ [] := List.ne_nil_of_mem hi
+    simp only [Bool.and_eq_true, List.any_eq_true, bne_iff_ne, hp, Bool.not_eq_true', List.isEmpty_eq_false_iff]
+    exact ⟨⟨⟨trivial, h1⟩, h2⟩, o, ho, i, hi, hne⟩
+
+/-! ## 7. A bridge's permuta: sold the day sent, bought the day arrived (map.ts:697-708) -/
+
+/-- The bridge's events: the coins given sold on `c.date` (the day they left), the new token bought on `arrived`
+(the day it came in), both at `V`. -/
+def bridgeEvents (share : ℚ) (c : Change) (arrived : ℕ) : List Ev :=
+  [.dispose .sale c.src c.qty (proceeds share c.fee (worth c.vf c.vt)) c.saleId c.wallet c.date c.saleSeq,
+    .acquire c.dst { newLot share c with acquired := arrived }]
+
+/-- **PER-9** (map.ts:705-708) A bridge's permuta: the same sale as on one day (the coins given, on the day they
+left, for `V` less the fee part), and the new token's lot dated the day it arrived at `V` plus the rest of the fee;
+other tokens untouched. -/
+theorem bridge_permuta (share : ℚ) (B : Book) (c : Change) (arrived : ℕ) (hne : c.src ≠ c.dst) :
+    (run B (bridgeEvents share c arrived)).2 = [(.sale, gain share B c)] ∧
+      (run B (bridgeEvents share c arrived)).1 c.src = (sale (B c.src) c.qty c.saleId c.wallet c.date c.saleSeq).2 ∧
+      (run B (bridgeEvents share c arrived)).1 c.dst = add { newLot share c with acquired := arrived } (B c.dst) ∧
+      { newLot share c with acquired := arrived }.acquired = arrived ∧
+      { newLot share c with acquired := arrived }.cost = newCost share c.fee (worth c.vf c.vt) ∧
+      ∀ j, j ≠ c.src → j ≠ c.dst → (run B (bridgeEvents share c arrived)).1 j = B j := by
+  have hne' : c.dst ≠ c.src := fun h => hne h.symm
+  refine ⟨?_, ?_, ?_, rfl, rfl, fun j h1 h2 => ?_⟩
+  · simp [bridgeEvents, run, apply, gain, fifoCost]
+  · simp only [bridgeEvents, run, apply, List.append_nil]
+    rw [Function.update_of_ne hne, Function.update_self]
+  · simp only [bridgeEvents, run, apply, List.append_nil]
+    rw [Function.update_self, Function.update_of_ne hne']
+  · simp [bridgeEvents, run, apply, Function.update_of_ne h1, Function.update_of_ne h2]
+
+/-- **PER-9** (map.ts:697-708) With no fee, what the coins given were sold for is exactly the new token's cost:
+nothing is gained or lost between the day sent and the day arrived. -/
+theorem bridge_no_gap (share : ℚ) (c : Change) (arrived : ℕ) (hf : c.fee = 0) :
+    proceeds share c.fee (worth c.vf c.vt) = { newLot share c with acquired := arrived }.cost := by
+  simp [newLot, proceeds, newCost, offSale, hf]; ring
+
+/-- **PER-9** (map.ts:705-708) A bridge that arrives the day it left is the one-day permuta. -/
+theorem bridge_same_day (share : ℚ) (c : Change) (hne : c.src ≠ c.dst) :
+    bridgeEvents share c c.date = toEvents share c := by
+  simp [bridgeEvents, toEvents, hne, newLot]
+
+/-! ## 8. A bridge's token that became the issuer's coin in place (`ES_SINCE`, map.ts:121-144, 861-883) -/
+
+/-- `esKey` of such a contract (map.ts:142-144): before its upgrade day (`since`), the bridge's token (`old`); from it,
+or with no time (a holding now), the coin (`coin`). Days are numbers `yyyymmdd`. -/
+def keyAt (old coin since : ℕ) : Option ℕ → ℕ
+  | some d => if d < since then old else coin
+  | none => coin
+
+/-- **PER-10** (map.ts:144) Before the upgrade day, the bridge's token; from it, the coin. -/
+theorem keyAt_spec (old coin since d : ℕ) :
+    (d < since → keyAt old coin since (some d) = old) ∧ (since ≤ d → keyAt old coin since (some d) = coin) ∧
+      keyAt old coin since none = coin := by
+  refine ⟨fun h => by simp [keyAt, h], fun h => by simp [keyAt, not_lt.mpr h], rfl⟩
+
+/-- The carry-over (map.ts:880; lots.ts:190-232, a transfer to `toAsset`): the coins `q` of `src` leave it oldest
+first and arrive in `dst` in the wallet `dest`, each slice keeping its lot's day, place and cost. -/
+def carry (B : Book) (src dst : ℕ) (q : ℚ) (dest : ℕ) : Book :=
+  Function.update (Function.update B src (sell (B src) q).2) dst
+    ((sell (B src) q).1.foldl (fun b p => add { p.lot with wallet := dest, qty := p.take, cost := p.basis } b) (B dst))
+
+/-- All of a book sold takes every lot whole, in order. -/
+theorem sell_whole (ls : List Lot) (hq : ∀ l ∈ ls, 0 < l.qty) :
+    sell ls (held ls) = (ls.map fun l => ⟨l, l.qty, l.cost * l.qty / l.qty⟩, []) := by
+  induction ls with
+  | nil => simp [sell]
+  | cons l ls ih =>
+    have hl := hq l (by simp)
+    have hr : 0 ≤ held ls := List.sum_nonneg (fun x hx => by
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx; exact (hq y (by simp [hy])).le)
+    have hh : held (l :: ls) = l.qty + held ls := by simp [held]
+    rw [hh, sell, if_neg (by linarith), if_neg (by linarith), show l.qty + held ls - l.qty = held ls by ring,
+      ih (fun x hx => hq x (by simp [hx]))]
+    simp
+
+theorem foldl_add_mem (dest : ℕ) (ps : List Pick) (b : List Lot) (x : Lot) :
+    x ∈ ps.foldl (fun b p => add { p.lot with wallet := dest, qty := p.take, cost := p.basis } b) b ↔
+      x ∈ b ∨ ∃ p ∈ ps, { p.lot with wallet := dest, qty := p.take, cost := p.basis } = x := by
+  induction ps generalizing b with
+  | nil => simp
+  | cons p ps ih =>
+    rw [List.foldl_cons, ih, (add_perm _ b).mem_iff, List.mem_cons]
+    constructor
+    · rintro ((rfl | h) | ⟨q, hq, rfl⟩)
+      · exact Or.inr ⟨p, by simp, rfl⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨q, by simp [hq], rfl⟩
+    · rintro (h | ⟨q, hq, rfl⟩)
+      · exact Or.inl (Or.inr h)
+      · rcases List.mem_cons.mp hq with rfl | hq
+        · exact Or.inl (Or.inl rfl)
+        · exact Or.inr ⟨q, hq, rfl⟩
+
+/-- **PER-10** (map.ts:861-883; lots.ts:190-232) On the upgrade day, the coins held of the bridge's token carry over
+to the coin: none left under the old key, the coin's pool gains every coin and every cent of cost, stays oldest
+first, and each lot arrives with its own day, place, coins and cost (only the wallet is the one given); no sale is
+recorded and no other pool changes. -/
+theorem upgrade_carry (B : Book) (src dst dest : ℕ) (hne : src ≠ dst) (hq : ∀ l ∈ B src, 0 < l.qty)
+    (hs : Sorted (B dst)) :
+    (carry B src dst (held (B src)) dest) src = [] ∧
+      held ((carry B src dst (held (B src)) dest) dst) = held (B dst) + held (B src) ∧
+      totalCost ((carry B src dst (held (B src)) dest) dst) = totalCost (B dst) + totalCost (B src) ∧
+      Sorted ((carry B src dst (held (B src)) dest) dst) ∧
+      (∀ l ∈ B src, { l with wallet := dest } ∈ (carry B src dst (held (B src)) dest) dst) ∧
+      ∀ j, j ≠ src → j ≠ dst → (carry B src dst (held (B src)) dest) j = B j := by
+  have hw := sell_whole (B src) hq
+  have hd : (carry B src dst (held (B src)) dest) dst =
+      (sell (B src) (held (B src))).1.foldl
+        (fun b p => add { p.lot with wallet := dest, qty := p.take, cost := p.basis } b) (B dst) := by
+    simp [carry]
+  refine ⟨?_, ?_, ?_, ?_, fun l hl => ?_, fun j h1 h2 => ?_⟩
+  · simp [carry, Function.update_of_ne hne, hw]
+  · have h0 : 0 ≤ held (B src) := List.sum_nonneg (fun x hx => by
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx; exact (hq y hy).le)
+    rw [hd, foldl_add_held, sell_exact (B src) (held (B src)) h0 le_rfl]
+  · rw [hd, foldl_add_cost, (sell_all _ _ hq le_rfl).2]
+  · rw [hd]; exact foldl_add_sorted _ _ _ hs
+  · rw [hd, foldl_add_mem, hw]
+    refine Or.inr ⟨⟨l, l.qty, l.cost * l.qty / l.qty⟩, List.mem_map.mpr ⟨l, hl, rfl⟩, ?_⟩
+    have := (hq l hl).ne'
+    simp [mul_div_cancel_right₀ _ this]
+  · simp [carry, Function.update_of_ne h1, Function.update_of_ne h2]
+
+/-! ## 9. The coins held now: their own token's lots first, then the coin's other tokens', oldest first
+(`esHeldLots`, es.ts:293-323) -/
+
+/-- A lot of the coins held: coins, cost, day, and whether the ledger never saw the coins arrive (cost 0). -/
+structure HL where
+  qty : ℚ
+  cost : ℚ
+  acquired : ℕ
+  unseen : Bool
+
+/-- `take` while coins are needed (es.ts:306-316): the first lot's coins up to the need, at its cost in proportion
+(all of it when whole); coins still needed when no lot is left arrive at cost 0, dated `d` (es.ts:320). -/
+def takeL (d : ℕ) : List HL → ℚ → List HL
+  | [], need => if 0 < need then [⟨need, 0, d, true⟩] else []
+  | l :: q, need =>
+    if need ≤ 0 then []
+    else if l.qty ≤ need then l :: takeL d q (need - l.qty)
+    else [⟨need, l.cost * need / l.qty, l.acquired, l.unseen⟩]
+
+theorem takeL_cons (d : ℕ) (l : HL) (q : List HL) (need : ℚ) :
+    takeL d (l :: q) need = if need ≤ 0 then [] else if l.qty ≤ need then l :: takeL d q (need - l.qty)
+      else [⟨need, l.cost * need / l.qty, l.acquired, l.unseen⟩] := rfl
+
+def sumQ (L : List HL) : ℚ := (L.map HL.qty).sum
+
+/-- The other tokens' lots, oldest first: each token's lots already oldest first, the app takes each time the token
+whose next lot is oldest (ties to the token listed first), which is the stable merge of them. -/
+def oldestFirst (others : List (List HL)) : List HL :=
+  others.flatten.mergeSort (fun a b => decide (a.acquired ≤ b.acquired))
+
+/-- `esHeldLots` for one holding of `need` coins: its own token's lots (`own`), then the coin's other tokens'. -/
+def heldLots (d : ℕ) (own : List HL) (others : List (List HL)) (need : ℚ) : List HL :=
+  takeL d (own ++ oldestFirst others) need
+
+/-- **PER-11** (es.ts:306-320) The holding gets exactly its coins. -/
+theorem takeL_qty (d : ℕ) (L : List HL) (need : ℚ) (hn : 0 ≤ need) : sumQ (takeL d L need) = need := by
+  induction L generalizing need with
+  | nil =>
+    unfold takeL; split_ifs with h
+    · simp [sumQ]
+    · simp [sumQ]; linarith
+  | cons l q ih =>
+    unfold takeL; split_ifs with h1 h2
+    · simp [sumQ]; linarith
+    · have := ih (need - l.qty) (by linarith); simp [sumQ] at this ⊢; linarith
+    · simp [sumQ]
+
+/-- **PER-11** (es.ts:313-314) While its own token has the coins, a holding takes only its own token's lots. -/
+theorem takeL_own (d : ℕ) (own rest : List HL) (need : ℚ) (hpos : ∀ l ∈ own, 0 < l.qty) (h : need ≤ sumQ own) :
+    takeL d (own ++ rest) need = takeL d own need := by
+  induction own generalizing need with
+  | nil =>
+    simp [sumQ] at h
+    cases rest with
+    | nil => rfl
+    | cons r rs => simp [takeL, h, not_lt.mpr h]
+  | cons l q ih =>
+    simp only [List.cons_append]
+    unfold takeL; split_ifs with h1 h2
+    · rfl
+    · rw [ih (need - l.qty) (fun x hx => hpos x (by simp [hx])) (by simp [sumQ] at h ⊢; linarith)]
+    · rfl
+
+/-- **PER-11** (es.ts:313-319) A holding with more coins than its own token's lots takes all of them, whole, then
+the rest from the coin's other tokens. -/
+theorem takeL_then (d : ℕ) (own rest : List HL) (need : ℚ) (hpos : ∀ l ∈ own, 0 < l.qty) (h : sumQ own < need) :
+    takeL d (own ++ rest) need = own ++ takeL d rest (need - sumQ own) := by
+  induction own generalizing need with
+  | nil => simp [sumQ]
+  | cons l q ih =>
+    have hq0 : 0 ≤ sumQ q := List.sum_nonneg (fun x hx => by
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx; exact (hpos y (by simp [hy])).le)
+    have hs : sumQ (l :: q) = l.qty + sumQ q := by simp [sumQ]
+    have hl := hpos l (by simp)
+    rw [hs] at h
+    simp only [List.cons_append]
+    rw [takeL_cons, if_neg (by linarith), if_pos (by linarith),
+      ih (need - l.qty) (fun x hx => hpos x (by simp [hx])) (by linarith), hs,
+      show need - l.qty - sumQ q = need - (l.qty + sumQ q) by ring]
+
+/-- **PER-11** (es.ts:315-319) The other tokens' lots are taken oldest first, and they are those lots, each once. -/
+theorem oldestFirst_spec (others : List (List HL)) :
+    (oldestFirst others).Pairwise (fun a b => a.acquired ≤ b.acquired) ∧ (oldestFirst others).Perm others.flatten := by
+  refine ⟨?_, List.mergeSort_perm _ _⟩
+  have := List.pairwise_mergeSort (le := fun a b : HL => decide (a.acquired ≤ b.acquired))
+    (fun a b c h1 h2 => by simp at *; omega) (fun a b => by simp; omega) others.flatten
+  exact this.imp (fun h => by simpa using h)
+
+/-- **PER-11** (es.ts:293-323) `esHeldLots` for one holding: its own token's lots while they last, then the other
+tokens' oldest first, and exactly its coins. -/
+theorem heldLots_spec (d : ℕ) (own : List HL) (others : List (List HL)) (need : ℚ) (hn : 0 ≤ need)
+    (hpos : ∀ l ∈ own, 0 < l.qty) :
+    sumQ (heldLots d own others need) = need ∧
+      (need ≤ sumQ own → heldLots d own others need = takeL d own need) ∧
+      (sumQ own < need → heldLots d own others need = own ++ takeL d (oldestFirst others) (need - sumQ own)) :=
+  ⟨takeL_qty d _ need hn, takeL_own d own _ need hpos, takeL_then d own _ need hpos⟩
 
 end Kanon.Spain.Permuta

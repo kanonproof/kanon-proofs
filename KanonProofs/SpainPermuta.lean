@@ -3,11 +3,11 @@ import KanonProofs.Spain
 /-!
 # Spain: one token is one crypto, and every change of token is a permuta (art. 37.1.h LIRPF; DGT V0612-26, V0525-25)
 
-The app (kanon-app branch `claude/spain-34` at 5148f18, diff bf3c84f..5148f18; sections 6-10 from `claude/spain-35` at
-40ed1db): `src/lib/money-map/map.ts`
-(`esKey`, lines 106-121; `toEvents(hs, fees, true)`, lines 536-700, its permuta branch lines 607-620 and its
-same-token move lines 621-629; the swap's price, line 575), `src/lib/engine/lots.ts` (`runLedger(events, "FIFO",
-"universal")`, line 147), `src/lib/report/es.ts` (each disposal is a sale of its lot for art. 33.5.e, line 135) and
+The app (kanon-app branch `claude/spain-35` at 40ed1db; sections 1-5 first written against 5148f18, their lines
+refreshed to 40ed1db, the logic the same apart from the bridge's dates, section 7): `src/lib/money-map/map.ts`
+(`esKey`, lines 129-147; `toEvents(hs, fees, true)`, lines 613-790, its permuta branch lines 686-708 and its
+same-token move lines 709-718; the swap's price, line 653), `src/lib/engine/lots.ts` (`runLedger(events, "FIFO",
+"universal")`, line 151), `src/lib/report/es.ts` (each disposal is a sale of its lot for art. 33.5.e, line 138) and
 `src/lib/engine/es.ts` (`esWash`, lines 213-260). Tests: `src/lib/report/es.test.ts`, lines 295-425.
 
 Rules modelled, in exact fractions:
@@ -34,59 +34,64 @@ Rules modelled, in exact fractions:
   (map.ts:697-708).
 * PER-10 (40ed1db): a bridge's token that became the issuer's coin in place (`ES_SINCE`): its key is the old one before
   the day and the coin's from it, and the coins held the day before carry over to the coin with their day and cost,
-  no sale (map.ts:121-144, 861-883; lots.ts:190-232).
+  no sale (map.ts:121-144, 861-877; lots.ts:190-232).
 * PER-11 (40ed1db): the coins held now take their own token's lots first, then the coin's other tokens' lots, oldest
-  first (es.ts:293-323).
+  first (report/es.ts:293-323).
 
 Where the model departs from the code:
 
 * a token's `esKey` is a number; which tokens share one (`ES_SAME`, the aliases, a position's `standsFor`) is the
   app's data and is not modelled;
 * a value (`value(m)`, amount × price) is an `Option ℚ`, `none` for no price; values are taken as ≥ 0;
-* the swap branch (map.ts:566-605) with one coin on each side and no money is the same disposal and acquisition
-  (`total = max(inValue, outValue)` at line 575, each side's one coin taking all of it); the money cases, swaps of
+* the swap branch (map.ts:643-685) with one coin on each side and no money is the same disposal and acquisition
+  (`total = max(inValue, outValue)` at line 653, each side's one coin taking all of it); the money cases, swaps of
   several coins are not modelled here; the pool token minted for coins put in (`minted`) is section 6, at the same
   higher value (40ed1db, map.ts:653);
 * the fee: `fee` is `feeOn.get(tx)` when the country allows fees and the transaction's fee is not used yet, else 0
-  (a `network-move` has none); `share` is `fees.share` (1 for Spain's euro rule, `feeRuleFor`, map.ts:315);
+  (a `network-move` has none); `share` is `fees.share` (1 for Spain's euro rule, `feeRuleFor`, map.ts:387);
 * the same-token move with a gap (a bridge delivering less) gives up the gap as a fee at the coin's price, an "f"
   disposal; this file proves it is not a sale ("s");
 * the ledger, the sale with missing coins at cost 0 (`sale`), the move (`move`) and `esWash`'s release
-  (`release`) are `Kanon.Spain`'s, with the departures listed there; `seq` and ids are parameters.
+  (`release`) are `Kanon.Spain`'s, with the departures listed there; `seq` and ids are parameters;
+* the upgrade's carry-over (`carry`, section 8) keeps each lot's `seq`; `runLedger` gives a slice arriving as another
+  coin its lot's root and a new step (lots.ts:230-231). No FIFO order differs in a reachable book (only `esUpgrades`
+  makes such transfers in Spain's ledger, so no lot of the coin shares a root with a carried lot, and the new steps
+  keep the carried lots' order), but the place is not the code's: only the place among the lots carried over is.
 -/
 
 namespace Kanon.Spain.Permuta
 
 open Kanon.Spain
 
-/-! ## 1. The value of a permuta and the fee (map.ts:613-620) -/
+/-! ## 1. The value of a permuta and the fee (map.ts:697-708) -/
 
-/-- `worth` (map.ts:613): neither value known, 0; else the higher of the two, an unknown one read as 0. -/
+/-- `worth` (map.ts:697): neither value known, 0; else the higher of the two, an unknown one read as 0. -/
 def worth (vf vt : Option ℚ) : ℚ :=
   if vf = none ∧ vt = none then 0 else max (vf.getD 0) (vt.getD 0)
 
 /-- A value is not below 0 when known. -/
 def Nonneg (v : Option ℚ) : Prop := ∀ a, v = some a → 0 ≤ a
 
-/-- `offSale` (map.ts:617): the fee's share, `fee × share`, never more than `worth`. -/
+/-- `offSale` (map.ts:701): the fee's share, `fee × share`, never more than `worth`. -/
 def offSale (share fee V : ℚ) : ℚ := min (fee * share) V
 
-/-- The disposal's proceeds, `worth − offSale` (map.ts:618). -/
+/-- The disposal's proceeds, `worth − offSale` (map.ts:705). -/
 def proceeds (share fee V : ℚ) : ℚ := V - offSale share fee V
 
-/-- The new token's cost, `worth + onCost`, `onCost = fee − offSale` (map.ts:617, 620). -/
+/-- The new token's cost, `worth + onCost`, `onCost = fee − offSale` (map.ts:701, 708). -/
 def newCost (share fee V : ℚ) : ℚ := V + (fee - offSale share fee V)
 
-/-- **PER-1** (map.ts:613, LIRPF 37.1.h, DGT V0612-26) Both values known: the higher of the two. -/
+/-- **PER-1** (map.ts:697, LIRPF 37.1.h, DGT V0612-26) Both values known: the higher of the two. -/
 theorem worth_both (a b : ℚ) : worth (some a) (some b) = max a b := by simp [worth]
 
-/-- **PER-1** (map.ts:613) Only the value of the coins given is known: that one. -/
+/-- **PER-1** (map.ts:697) Only the value of the coins given is known: that one. -/
 theorem worth_from_only (a : ℚ) (h : 0 ≤ a) : worth (some a) none = a := by simp [worth, h]
 
-/-- **PER-1** (map.ts:613) Only the value of the coins received is known: that one. -/
+/-- **PER-1** (map.ts:697) Only the value of the coins received is known: that one. -/
 theorem worth_to_only (b : ℚ) (h : 0 ≤ b) : worth none (some b) = b := by simp [worth, h]
 
-/-- **PER-1** (map.ts:613, 618) Neither value known: the coins given are sold for nothing, whatever the fee. -/
+/-- **PER-1** (map.ts:697, 705) Neither value known: the coins given are sold for nothing, whatever the fee. The 0 is
+the app's placeholder, flagged `priced: "none"` on the disposal (map.ts:705). -/
 theorem worth_none (share fee : ℚ) (h : 0 ≤ fee * share) :
     worth none none = 0 ∧ proceeds share fee (worth none none) = 0 := by
   simp [worth, proceeds, offSale, h]
@@ -96,14 +101,14 @@ theorem getD_nonneg (v : Option ℚ) (h : Nonneg v) : 0 ≤ v.getD 0 := by
   | none => simp
   | some a => exact h a rfl
 
-/-- **PER-1** (map.ts:613) With values not below 0, `V` is the higher of the two, an unknown one read as 0. -/
+/-- **PER-1** (map.ts:697) With values not below 0, `V` is the higher of the two, an unknown one read as 0. -/
 theorem worth_eq (vf vt : Option ℚ) (hf : Nonneg vf) (ht : Nonneg vt) :
     worth vf vt = max (vf.getD 0) (vt.getD 0) := by
   unfold worth; split_ifs with h
   · obtain ⟨rfl, rfl⟩ := h; simp
   · rfl
 
-/-- **PER-1** (map.ts:613) `V` is not below 0 nor below either known value. -/
+/-- **PER-1** (map.ts:697) `V` is not below 0 nor below either known value. -/
 theorem worth_ge (vf vt : Option ℚ) (hf : Nonneg vf) (ht : Nonneg vt) :
     0 ≤ worth vf vt ∧ (∀ a, vf = some a → a ≤ worth vf vt) ∧ ∀ b, vt = some b → b ≤ worth vf vt := by
   rw [worth_eq vf vt hf ht]
@@ -111,7 +116,7 @@ theorem worth_ge (vf vt : Option ℚ) (hf : Nonneg vf) (ht : Nonneg vt) :
   · subst ha; exact le_max_left _ _
   · subst hb; exact le_max_right _ _
 
-/-- **PER-1** (map.ts:617-620) The fee, `0 ≤ share ≤ 1`: the proceeds are between 0 and `V`, the new cost is at
+/-- **PER-1** (map.ts:701-708) The fee, `0 ≤ share ≤ 1`: the proceeds are between 0 and `V`, the new cost is at
 least `V`, and the fee is used once, part off the proceeds and the rest on the cost. -/
 theorem fee_split (share fee V : ℚ) (hf : 0 ≤ fee) (hs0 : 0 ≤ share) (hs1 : share ≤ 1) (hV : 0 ≤ V) :
     0 ≤ proceeds share fee V ∧ proceeds share fee V ≤ V ∧ V ≤ newCost share fee V ∧
@@ -122,7 +127,7 @@ theorem fee_split (share fee V : ℚ) (hf : 0 ≤ fee) (hs0 : 0 ≤ share) (hs1 
   refine ⟨by linarith [min_le_right (fee * share) V], by linarith [le_min h1 hV],
     by linarith [min_le_left (fee * share) V], by ring⟩
 
-/-- **PER-1** (map.ts:617-620) Spain's rule (`share` 1): a fee up to `V` comes off the proceeds and the new token
+/-- **PER-1** (map.ts:701-708) Spain's rule (`share` 1): a fee up to `V` comes off the proceeds and the new token
 costs `V`; a larger fee leaves proceeds of 0 and the new token costs the fee. No fee: proceeds `V`, cost `V`. -/
 theorem fee_spain (fee V : ℚ) (hV : 0 ≤ V) :
     (fee ≤ V → proceeds 1 fee V = V - fee ∧ newCost 1 fee V = V) ∧
@@ -135,7 +140,7 @@ theorem fee_spain (fee V : ℚ) (hV : 0 ≤ V) :
   · simp [hV]
   · simp [hV]
 
-/-- **PER-7** (map.ts:613-620) A higher `V` never lowers the proceeds, and never lowers the new token's cost. -/
+/-- **PER-7** (map.ts:697-708) A higher `V` never lowers the proceeds, and never lowers the new token's cost. -/
 theorem proceeds_mono (share fee V V' : ℚ) (h : V ≤ V') :
     proceeds share fee V ≤ proceeds share fee V' ∧ newCost share fee V ≤ newCost share fee V' := by
   have key : ∀ x, x - min (fee * share) x = max (x - fee * share) 0 := by
@@ -148,7 +153,7 @@ theorem proceeds_mono (share fee V V' : ℚ) (h : V ≤ V') :
   · rw [key, key]; exact m
   · have := key V; have := key V'; linarith
 
-/-- **PER-7** (map.ts:613) A higher value on either side (a value where there was none, or a higher one) never
+/-- **PER-7** (map.ts:697) A higher value on either side (a value where there was none, or a higher one) never
 lowers `V`. -/
 theorem worth_mono (vf vf' vt vt' : Option ℚ) (hf : Nonneg vf) (ht : Nonneg vt) (hf2 : Nonneg vf') (ht2 : Nonneg vt')
     (hf' : ∀ a, vf = some a → ∃ a', vf' = some a' ∧ a ≤ a') (ht' : ∀ b, vt = some b → ∃ b', vt' = some b' ∧ b ≤ b') :
@@ -195,12 +200,12 @@ inductive Ev
   | acquire (asset : ℕ) (lot : Lot)
   | transfer (asset : ℕ) (qty : ℚ) (id dest date seq : ℕ)
 
-/-- The new token's lot (map.ts:620): the coins received, at `V` plus what of the fee is left. -/
+/-- The new token's lot (map.ts:708): the coins received, at `V` plus what of the fee is left. -/
 def newLot (share : ℚ) (c : Change) : Lot :=
   ⟨c.buyId, c.toWallet, c.date, c.toQty, newCost share c.fee (worth c.vf c.vt), (c.buySeq, 0)⟩
 
-/-- `toEvents(hs, fees, true)` for one change: another token, a permuta (map.ts:607-620); the same token, a move when
-the wallets differ and the gap given up as a fee at the coin's price (map.ts:621-629). -/
+/-- `toEvents(hs, fees, true)` for one change: another token, a permuta (map.ts:686-708); the same token, a move when
+the wallets differ and the gap given up as a fee at the coin's price (map.ts:709-718). -/
 def toEvents (share : ℚ) (c : Change) : List Ev :=
   if c.src ≠ c.dst then
     [.dispose .sale c.src c.qty (proceeds share c.fee (worth c.vf c.vt)) c.saleId c.wallet c.date c.saleSeq,
@@ -247,7 +252,7 @@ theorem sale_takes (ls : List Lot) (q : ℚ) (id w date seq : ℕ) (hq : 0 ≤ q
   · exact sell_exact _ _ hq (by rw [held_add]; simp)
   · exact sell_exact _ _ hq (not_lt.mp h)
 
-/-- **PER-1, PER-3** (map.ts:607-620; lots.ts:147) A change of token is a disposal of all the coins given, oldest first
+/-- **PER-1, PER-3** (map.ts:686-708; lots.ts:151) A change of token is a disposal of all the coins given, oldest first
 in the given token's pool (missing coins at cost 0), with gain `V − offSale − FIFO cost`, and an acquisition of the
 coins received at `V + onCost` in the received token's pool; every other token's pool is untouched. -/
 theorem permuta_spec (share : ℚ) (B : Book) (c : Change) (hne : c.src ≠ c.dst) (hq : 0 ≤ c.qty) :
@@ -264,7 +269,7 @@ theorem permuta_spec (share : ℚ) (B : Book) (c : Change) (hne : c.src ≠ c.ds
   · simp [toEvents, hne, run, apply, Function.update_of_ne hne']
   · simp [toEvents, hne, run, apply, Function.update_of_ne h1, Function.update_of_ne h2]
 
-/-- **PER-1** (map.ts:613-620) With no fee: the coins given are sold for `V`, the gain is `V` less their FIFO cost,
+/-- **PER-1** (map.ts:697-708) With no fee: the coins given are sold for `V`, the gain is `V` less their FIFO cost,
 and the coins received cost `V`. -/
 theorem permuta_no_fee (share : ℚ) (B : Book) (c : Change) (hf : c.fee = 0) (hvf : Nonneg c.vf)
     (hvt : Nonneg c.vt) :
@@ -272,7 +277,7 @@ theorem permuta_no_fee (share : ℚ) (B : Book) (c : Change) (hf : c.fee = 0) (h
   have hV := (worth_ge _ _ hvf hvt).1
   simp [gain, newLot, newCost, proceeds, offSale, hf, hV]
 
-/-- **PER-3** (lots.ts:147, 285-308) A permuta keeps both pools oldest first. -/
+/-- **PER-3** (lots.ts:151, 289-312) A permuta keeps both pools oldest first. -/
 theorem permuta_sorted (share : ℚ) (B : Book) (c : Change) (hne : c.src ≠ c.dst) (h1 : Sorted (B c.src))
     (h2 : Sorted (B c.dst)) :
     Sorted ((run B (toEvents share c)).1 c.src) ∧ Sorted ((run B (toEvents share c)).1 c.dst) := by
@@ -287,7 +292,7 @@ theorem permuta_sorted (share : ℚ) (B : Book) (c : Change) (hne : c.src ≠ c.
       Function.update_of_ne hne']
     exact add_sorted _ _ h2
 
-/-- **PER-7** (map.ts:613-620) The same permuta at a higher `V` (higher values that day, same coins and fee): its
+/-- **PER-7** (map.ts:697-708) The same permuta at a higher `V` (higher values that day, same coins and fee): its
 gain is not lower, nor is the new token's cost. -/
 theorem gain_mono (share : ℚ) (B : Book) (c : Change) (vf' vt' : Option ℚ)
     (h : worth c.vf c.vt ≤ worth vf' vt') :
@@ -297,7 +302,7 @@ theorem gain_mono (share : ℚ) (B : Book) (c : Change) (vf' vt' : Option ℚ)
   simp only [gain, fifoCost, newLot]
   exact ⟨by linarith [this.1], this.2⟩
 
-/-- **PER-2** (map.ts:621-629) A move within one token makes no sale: none of its events is a sale. -/
+/-- **PER-2** (map.ts:709-718) A move within one token makes no sale: none of its events is a sale. -/
 theorem same_key_no_sale (share : ℚ) (c : Change) (h : c.src = c.dst) :
     ∀ e ∈ toEvents share c, ∀ k q p id w d s, e ≠ .dispose .sale k q p id w d s := by
   intro e he k q p id w d s
@@ -306,7 +311,7 @@ theorem same_key_no_sale (share : ℚ) (c : Change) (h : c.src = c.dst) :
   · split_ifs at he <;> simp at he; subst he; simp
   · split_ifs at he <;> simp at he; subst he; simp
 
-/-- **PER-2** (map.ts:621-629; DGT V0648-24) A move within one token, with no coins lost on the way and no more than
+/-- **PER-2** (map.ts:709-718; DGT V0648-24) A move within one token, with no coins lost on the way and no more than
 the pool holds: no disposal, the pool keeps every coin and every cent of cost, a later sale of any amount takes the
 same coins at the same cost from the same lots (each lot keeping its day), and every other pool is untouched. -/
 theorem same_key_keeps (share : ℚ) (B : Book) (c : Change) (h : c.src = c.dst) (hgap : c.qty ≤ c.toQty)
@@ -334,7 +339,7 @@ theorem same_key_keeps (share : ℚ) (B : Book) (c : Change) (h : c.src = c.dst)
     exact ⟨trivial, by rw [hk.1, max_eq_left hle], hk.2.1,
       fun r => move_same_sale _ _ r _ _ _ _ hR hle, fun j hj => Function.update_of_ne hj _ _⟩
 
-/-! ## 3. Art. 33.5.e: a loss put off only by the same token; a permuta counts it (es.ts:135; engine/es.ts:213-260) -/
+/-! ## 3. Art. 33.5.e: a loss put off only by the same token; a permuta counts it (report/es.ts:138; engine/es.ts:213-260) -/
 
 /-- **PER-4** (engine/es.ts:221-227) A purchase can put a loss off only when it is of the same token (`esKey`), from
 the sale's day to the same day a year later. -/
@@ -365,7 +370,7 @@ theorem other_key_defers_nothing (st : W1) (l : Loss) (h : ∀ x ∈ st.free, x.
   simp only [hm, List.map_nil, List.sum_nil, le_refl, ite_true]
   split_ifs <;> exact ⟨rfl, rfl⟩
 
-/-- The rows a permuta's disposal adds to `esWash`'s sales (es.ts:135): one per lot FIFO took, its coins. -/
+/-- The rows a permuta's disposal adds to `esWash`'s sales (report/es.ts:138): one per lot FIFO took, its coins. -/
 def rowsOf (date : ℕ) (ps : List Pick) : List SaleOfLot := ps.map fun p => ⟨p.lot.id, date, p.take⟩
 
 /-- `esWash`'s second loop over a permuta's rows (engine/es.ts:242-260), the counting by year left aside. -/
@@ -454,7 +459,7 @@ theorem whole_step (share : ℚ) (B : Book) (k : ℕ) (l : Lot) (c : Change) (hB
     · rw [hjk, h3, hs, hB.1]; simp [sale, held, sell, hq, not_le.mpr hl]
     · rw [h7 j hjk hj]; exact hB.2 j (by rw [← hs]; exact hjk)
 
-/-- **PER-5** (map.ts:607-620; es.test.ts:313-326) A chain of permutas, each giving all the coins of the token held
+/-- **PER-5** (map.ts:686-708; es.test.ts:313-326) A chain of permutas, each giving all the coins of the token held
 for another token, with no fee: the gains are `V − cost` step by step, each step's cost the `V` before it, and in
 the end the book holds one lot, of the last token received, at the last `V`. -/
 theorem chain_gains (share : ℚ) (cs : List Change) :
@@ -578,7 +583,8 @@ theorem swap_total_minted (fo fi inV outV : ℚ) :
   simp [swapTotal]
 
 /-- **PER-8** (map.ts:684) A missing price on a swap of coins is flagged whatever the coin, the minted pool token
-included: "one" when the price is above 0, "none" when it is 0. -/
+included: "one" when the price is above 0, "none" when it is 0. The flag never reads `mintedFor`
+(map.ts:684). -/
 theorem swap_priced (fo fi inV outV : ℚ) (minted : Bool) :
     pricedFlag true true (swapTotal fo fi true minted inV outV) =
       some (decide (0 < swapTotal fo fi true minted inV outV)) := by
@@ -600,7 +606,8 @@ theorem same_tx_pair (a b : ℕ) (h : a ≠ b) : sameTxPermuta true [a] [b] = tr
   simp [sameTxPermuta, Ne.symm h]
 
 /-- **PER-8** (map.ts:460) It is one only in Spain, and only when a coin received has another `esKey` than a coin
-given: coins of one key out and in are no permuta. -/
+given: coins of one key out and in are no permuta. This models the `else if` condition at map.ts:460 alone, the
+branches before it not included. -/
 theorem same_tx_iff (permuta : Bool) (outs ins : List ℕ) :
     sameTxPermuta permuta outs ins = true ↔ permuta = true ∧ ∃ o ∈ outs, ∃ i ∈ ins, i ≠ o := by
   unfold sameTxPermuta
@@ -652,7 +659,7 @@ theorem bridge_same_day (share : ℚ) (c : Change) (hne : c.src ≠ c.dst) :
     bridgeEvents share c c.date = toEvents share c := by
   simp [bridgeEvents, toEvents, hne, newLot]
 
-/-! ## 8. A bridge's token that became the issuer's coin in place (`ES_SINCE`, map.ts:121-144, 861-883) -/
+/-! ## 8. A bridge's token that became the issuer's coin in place (`ES_SINCE`, map.ts:121-144, 861-877) -/
 
 /-- `esKey` of such a contract (map.ts:142-144): before its upgrade day (`since`), the bridge's token (`old`); from it,
 or with no time (a holding now), the coin (`coin`). Days are numbers `yyyymmdd`. -/
@@ -666,8 +673,9 @@ theorem keyAt_spec (old coin since d : ℕ) :
       keyAt old coin since none = coin := by
   refine ⟨fun h => by simp [keyAt, h], fun h => by simp [keyAt, not_lt.mpr h], rfl⟩
 
-/-- The carry-over (map.ts:880; lots.ts:190-232, a transfer to `toAsset`): the coins `q` of `src` leave it oldest
-first and arrive in `dst` in the wallet `dest`, each slice keeping its lot's day, place and cost. -/
+/-- The carry-over (map.ts:876; lots.ts:190-232, a transfer to `toAsset`): the coins `q` of `src` leave it oldest
+first and arrive in `dst` in the wallet `dest`, each slice keeping its lot's day, coins and cost (and here its `seq`;
+the app gives it its lot's root and a new step, lots.ts:230-231, keeping its place among the lots carried over). -/
 def carry (B : Book) (src dst : ℕ) (q : ℚ) (dest : ℕ) : Book :=
   Function.update (Function.update B src (sell (B src) q).2) dst
     ((sell (B src) q).1.foldl (fun b p => add { p.lot with wallet := dest, qty := p.take, cost := p.basis } b) (B dst))
@@ -704,9 +712,10 @@ theorem foldl_add_mem (dest : ℕ) (ps : List Pick) (b : List Lot) (x : Lot) :
         · exact Or.inl (Or.inl rfl)
         · exact Or.inr ⟨q, hq, rfl⟩
 
-/-- **PER-10** (map.ts:861-883; lots.ts:190-232) On the upgrade day, the coins held of the bridge's token carry over
+/-- **PER-10** (map.ts:861-877; lots.ts:190-232) On the upgrade day, the coins held of the bridge's token carry over
 to the coin: none left under the old key, the coin's pool gains every coin and every cent of cost, stays oldest
-first, and each lot arrives with its own day, place, coins and cost (only the wallet is the one given); no sale is
+first, and each lot arrives with its own day, coins and cost, and its place among the lots carried over (only the wallet is
+the one given; the app's new step, lots.ts:230-231, is not modelled); no sale is
 recorded and no other pool changes. -/
 theorem upgrade_carry (B : Book) (src dst dest : ℕ) (hne : src ≠ dst) (hq : ∀ l ∈ B src, 0 < l.qty)
     (hs : Sorted (B dst)) :
@@ -735,7 +744,7 @@ theorem upgrade_carry (B : Book) (src dst dest : ℕ) (hne : src ≠ dst) (hq : 
   · simp [carry, Function.update_of_ne h1, Function.update_of_ne h2]
 
 /-! ## 9. The coins held now: their own token's lots first, then the coin's other tokens', oldest first
-(`esHeldLots`, es.ts:293-323) -/
+(`esHeldLots`, report/es.ts:293-323) -/
 
 /-- A lot of the coins held: coins, cost, day, and whether the ledger never saw the coins arrive (cost 0). -/
 structure HL where
@@ -744,8 +753,8 @@ structure HL where
   acquired : ℕ
   unseen : Bool
 
-/-- `take` while coins are needed (es.ts:306-316): the first lot's coins up to the need, at its cost in proportion
-(all of it when whole); coins still needed when no lot is left arrive at cost 0, dated `d` (es.ts:320). -/
+/-- `take` while coins are needed (report/es.ts:306-316): the first lot's coins up to the need, at its cost in proportion
+(all of it when whole); coins still needed when no lot is left arrive at cost 0, dated `d` (report/es.ts:320). -/
 def takeL (d : ℕ) : List HL → ℚ → List HL
   | [], need => if 0 < need then [⟨need, 0, d, true⟩] else []
   | l :: q, need =>
@@ -768,7 +777,7 @@ def oldestFirst (others : List (List HL)) : List HL :=
 def heldLots (d : ℕ) (own : List HL) (others : List (List HL)) (need : ℚ) : List HL :=
   takeL d (own ++ oldestFirst others) need
 
-/-- **PER-11** (es.ts:306-320) The holding gets exactly its coins. -/
+/-- **PER-11** (report/es.ts:306-320) The holding gets exactly its coins. -/
 theorem takeL_qty (d : ℕ) (L : List HL) (need : ℚ) (hn : 0 ≤ need) : sumQ (takeL d L need) = need := by
   induction L generalizing need with
   | nil =>
@@ -781,7 +790,7 @@ theorem takeL_qty (d : ℕ) (L : List HL) (need : ℚ) (hn : 0 ≤ need) : sumQ 
     · have := ih (need - l.qty) (by linarith); simp [sumQ] at this ⊢; linarith
     · simp [sumQ]
 
-/-- **PER-11** (es.ts:313-314) While its own token has the coins, a holding takes only its own token's lots. -/
+/-- **PER-11** (report/es.ts:313-314) While its own token has the coins, a holding takes only its own token's lots. -/
 theorem takeL_own (d : ℕ) (own rest : List HL) (need : ℚ) (hpos : ∀ l ∈ own, 0 < l.qty) (h : need ≤ sumQ own) :
     takeL d (own ++ rest) need = takeL d own need := by
   induction own generalizing need with
@@ -797,7 +806,7 @@ theorem takeL_own (d : ℕ) (own rest : List HL) (need : ℚ) (hpos : ∀ l ∈ 
     · rw [ih (need - l.qty) (fun x hx => hpos x (by simp [hx])) (by simp [sumQ] at h ⊢; linarith)]
     · rfl
 
-/-- **PER-11** (es.ts:313-319) A holding with more coins than its own token's lots takes all of them, whole, then
+/-- **PER-11** (report/es.ts:313-319) A holding with more coins than its own token's lots takes all of them, whole, then
 the rest from the coin's other tokens. -/
 theorem takeL_then (d : ℕ) (own rest : List HL) (need : ℚ) (hpos : ∀ l ∈ own, 0 < l.qty) (h : sumQ own < need) :
     takeL d (own ++ rest) need = own ++ takeL d rest (need - sumQ own) := by
@@ -814,7 +823,7 @@ theorem takeL_then (d : ℕ) (own rest : List HL) (need : ℚ) (hpos : ∀ l ∈
       ih (need - l.qty) (fun x hx => hpos x (by simp [hx])) (by linarith), hs,
       show need - l.qty - sumQ q = need - (l.qty + sumQ q) by ring]
 
-/-- **PER-11** (es.ts:315-319) The other tokens' lots are taken oldest first, and they are those lots, each once. -/
+/-- **PER-11** (report/es.ts:315-319) The other tokens' lots are taken oldest first, and they are those lots, each once. -/
 theorem oldestFirst_spec (others : List (List HL)) :
     (oldestFirst others).Pairwise (fun a b => a.acquired ≤ b.acquired) ∧ (oldestFirst others).Perm others.flatten := by
   refine ⟨?_, List.mergeSort_perm _ _⟩
@@ -822,7 +831,7 @@ theorem oldestFirst_spec (others : List (List HL)) :
     (fun a b c h1 h2 => by simp at *; omega) (fun a b => by simp; omega) others.flatten
   exact this.imp (fun h => by simpa using h)
 
-/-- **PER-11** (es.ts:293-323) `esHeldLots` for one holding: its own token's lots while they last, then the other
+/-- **PER-11** (report/es.ts:293-323) `esHeldLots` for one holding: its own token's lots while they last, then the other
 tokens' oldest first, and exactly its coins. -/
 theorem heldLots_spec (d : ℕ) (own : List HL) (others : List (List HL)) (need : ℚ) (hn : 0 ≤ need)
     (hpos : ∀ l ∈ own, 0 < l.qty) :

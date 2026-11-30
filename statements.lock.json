@@ -1,5 +1,5 @@
 {
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -2140,6 +2140,210 @@
     "Kanon.Simulator.share_close": {
       "file": "Simulator.lean",
       "sha": "8dab25846aefb9b7"
+    },
+    "Kanon.Spain.Permuta.bridge_no_gap": {
+      "file": "SpainPermuta.lean",
+      "sha": "20fa75ded47b78bd"
+    },
+    "Kanon.Spain.Permuta.bridge_permuta": {
+      "file": "SpainPermuta.lean",
+      "sha": "44e62229a24a0e35"
+    },
+    "Kanon.Spain.Permuta.bridge_same_day": {
+      "file": "SpainPermuta.lean",
+      "sha": "d2a374ed87522a54"
+    },
+    "Kanon.Spain.Permuta.chainGains_sum": {
+      "file": "SpainPermuta.lean",
+      "sha": "e3eab2269a1b8293"
+    },
+    "Kanon.Spain.Permuta.chain_gains": {
+      "file": "SpainPermuta.lean",
+      "sha": "626e7b6900580d06"
+    },
+    "Kanon.Spain.Permuta.eligible_same_key": {
+      "file": "SpainPermuta.lean",
+      "sha": "91f263ed6b867140"
+    },
+    "Kanon.Spain.Permuta.eth_reth_round_trip": {
+      "file": "SpainPermuta.lean",
+      "sha": "3df5c5471e71f4db"
+    },
+    "Kanon.Spain.Permuta.eth_weth_wrap": {
+      "file": "SpainPermuta.lean",
+      "sha": "6776d73c30946dbc"
+    },
+    "Kanon.Spain.Permuta.fee_spain": {
+      "file": "SpainPermuta.lean",
+      "sha": "c9258f3046f6e242"
+    },
+    "Kanon.Spain.Permuta.fee_split": {
+      "file": "SpainPermuta.lean",
+      "sha": "ae05a21878071574"
+    },
+    "Kanon.Spain.Permuta.foldl_add_mem": {
+      "file": "SpainPermuta.lean",
+      "sha": "863e2712282d0d05"
+    },
+    "Kanon.Spain.Permuta.gain_mono": {
+      "file": "SpainPermuta.lean",
+      "sha": "fead359c07ee20f9"
+    },
+    "Kanon.Spain.Permuta.getD_nonneg": {
+      "file": "SpainPermuta.lean",
+      "sha": "bbcad007a989760c"
+    },
+    "Kanon.Spain.Permuta.heldLots_spec": {
+      "file": "SpainPermuta.lean",
+      "sha": "6b17caa9c27ecd7e"
+    },
+    "Kanon.Spain.Permuta.keyAt_spec": {
+      "file": "SpainPermuta.lean",
+      "sha": "d13606c409c2e976"
+    },
+    "Kanon.Spain.Permuta.lp_deposit": {
+      "file": "SpainPermuta.lean",
+      "sha": "e528e4b659b2a2cc"
+    },
+    "Kanon.Spain.Permuta.matchLoss_other": {
+      "file": "SpainPermuta.lean",
+      "sha": "cec4ee685124143e"
+    },
+    "Kanon.Spain.Permuta.oldestFirst_spec": {
+      "file": "SpainPermuta.lean",
+      "sha": "4d23fd12f498061f"
+    },
+    "Kanon.Spain.Permuta.one_side_priced": {
+      "file": "SpainPermuta.lean",
+      "sha": "3c8de707b6ffc194"
+    },
+    "Kanon.Spain.Permuta.other_key_defers_nothing": {
+      "file": "SpainPermuta.lean",
+      "sha": "f29121d2f46fa68d"
+    },
+    "Kanon.Spain.Permuta.partial_wrap": {
+      "file": "SpainPermuta.lean",
+      "sha": "bbaae928b25bed48"
+    },
+    "Kanon.Spain.Permuta.permuta_no_fee": {
+      "file": "SpainPermuta.lean",
+      "sha": "ad128ac45b90371e"
+    },
+    "Kanon.Spain.Permuta.permuta_release_conserves": {
+      "file": "SpainPermuta.lean",
+      "sha": "484fda11f143d5d5"
+    },
+    "Kanon.Spain.Permuta.permuta_release_share": {
+      "file": "SpainPermuta.lean",
+      "sha": "e03272ad57da1f2c"
+    },
+    "Kanon.Spain.Permuta.permuta_sorted": {
+      "file": "SpainPermuta.lean",
+      "sha": "70a8c09487307473"
+    },
+    "Kanon.Spain.Permuta.permuta_spec": {
+      "file": "SpainPermuta.lean",
+      "sha": "8ebffefd6754207b"
+    },
+    "Kanon.Spain.Permuta.proceeds_mono": {
+      "file": "SpainPermuta.lean",
+      "sha": "b1185e526a91170f"
+    },
+    "Kanon.Spain.Permuta.run_append": {
+      "file": "SpainPermuta.lean",
+      "sha": "76f24446d3a3d7de"
+    },
+    "Kanon.Spain.Permuta.sale_takes": {
+      "file": "SpainPermuta.lean",
+      "sha": "a9ff361b763b1700"
+    },
+    "Kanon.Spain.Permuta.same_key_keeps": {
+      "file": "SpainPermuta.lean",
+      "sha": "3285ea491272aaa9"
+    },
+    "Kanon.Spain.Permuta.same_key_no_sale": {
+      "file": "SpainPermuta.lean",
+      "sha": "c233a178000bc0ca"
+    },
+    "Kanon.Spain.Permuta.same_tx_iff": {
+      "file": "SpainPermuta.lean",
+      "sha": "7ecad59362680de1"
+    },
+    "Kanon.Spain.Permuta.same_tx_pair": {
+      "file": "SpainPermuta.lean",
+      "sha": "90e534e0c183d869"
+    },
+    "Kanon.Spain.Permuta.sell_whole": {
+      "file": "SpainPermuta.lean",
+      "sha": "8274e2a10e8575f8"
+    },
+    "Kanon.Spain.Permuta.swap_priced": {
+      "file": "SpainPermuta.lean",
+      "sha": "06b25c0260bfd4fd"
+    },
+    "Kanon.Spain.Permuta.swap_total_minted": {
+      "file": "SpainPermuta.lean",
+      "sha": "95df106f46a31f11"
+    },
+    "Kanon.Spain.Permuta.swap_total_spain": {
+      "file": "SpainPermuta.lean",
+      "sha": "8aae1897b1dfd0d6"
+    },
+    "Kanon.Spain.Permuta.takeL_cons": {
+      "file": "SpainPermuta.lean",
+      "sha": "87d35a532f126b51"
+    },
+    "Kanon.Spain.Permuta.takeL_own": {
+      "file": "SpainPermuta.lean",
+      "sha": "588afdb706da2eb3"
+    },
+    "Kanon.Spain.Permuta.takeL_qty": {
+      "file": "SpainPermuta.lean",
+      "sha": "f1753342c508c1be"
+    },
+    "Kanon.Spain.Permuta.takeL_then": {
+      "file": "SpainPermuta.lean",
+      "sha": "0eb3eb3c069420eb"
+    },
+    "Kanon.Spain.Permuta.upgrade_carry": {
+      "file": "SpainPermuta.lean",
+      "sha": "0ad693474d23d1d9"
+    },
+    "Kanon.Spain.Permuta.vault_deposit": {
+      "file": "SpainPermuta.lean",
+      "sha": "1edef9c928ff5824"
+    },
+    "Kanon.Spain.Permuta.whole_step": {
+      "file": "SpainPermuta.lean",
+      "sha": "5ec122bda54c4e0e"
+    },
+    "Kanon.Spain.Permuta.worth_both": {
+      "file": "SpainPermuta.lean",
+      "sha": "0251a08224611d00"
+    },
+    "Kanon.Spain.Permuta.worth_eq": {
+      "file": "SpainPermuta.lean",
+      "sha": "30c2c7e87653c3f6"
+    },
+    "Kanon.Spain.Permuta.worth_from_only": {
+      "file": "SpainPermuta.lean",
+      "sha": "216be2979037e28f"
+    },
+    "Kanon.Spain.Permuta.worth_ge": {
+      "file": "SpainPermuta.lean",
+      "sha": "d18dd1dae5f90d19"
+    },
+    "Kanon.Spain.Permuta.worth_mono": {
+      "file": "SpainPermuta.lean",
+      "sha": "2686d29e69981a6c"
+    },
+    "Kanon.Spain.Permuta.worth_none": {
+      "file": "SpainPermuta.lean",
+      "sha": "2a9daf867bd11a77"
+    },
+    "Kanon.Spain.Permuta.worth_to_only": {
+      "file": "SpainPermuta.lean",
+      "sha": "61214663af6e1c2d"
     },
     "Kanon.Spain.add_perm": {
       "file": "Spain.lean",

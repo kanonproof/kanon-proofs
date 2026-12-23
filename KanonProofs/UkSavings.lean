@@ -15,7 +15,7 @@ other income; `tax` and `cost` are in those parts.
   off (`tax_split`); nothing exactly when the interest fits in the three (`tax_zero_iff`); between the basic and the
   additional rate on what doesn't (`tax_between`); exactly the basic rate, the higher rate above £500, or the additional rate
   on all of it, when it lies in one band (`tax_basic`, `tax_higher`, `tax_additional`).
-* **What it adds to the whole bill (`cost`, what the app shows):** above £100,000 interest also shrinks the Personal
+* **What it adds to the whole bill (`cost`, the tax the app counts):** above £100,000 interest also shrinks the Personal
   Allowance, so other income is taxed more. The bill with the interest is the bill without it plus `cost` (`bill_cost`), which
   is the interest's own tax when all income is £100,000 or less (`cost_eq_tax`), and can be more above it (`cost_taper`).
 * **No step the wrong way:** more interest never means less tax or a smaller bill (`tax_mono`, `cost_mono`), and more other
@@ -156,6 +156,19 @@ theorem allowance_anti (u : Nat) {x y : Nat} (hxy : x ≤ y) : allowance u y ≤
   have := Nat.mul_le_mul_right u (Nat.div_le_div_right (c := 2 * u) (Nat.sub_le_sub_right hxy (100000 * u)))
   omega
 
+/-- **#61, the Personal Allowance:** all £12,570 up to £100,000 of income. -/
+theorem allowance_full (u inc : Nat) (hi : inc ≤ 100000 * u) : allowance u inc = 12570 * u := by
+  unfold allowance
+  rw [Nat.sub_eq_zero_of_le hi]
+  simp
+
+/-- **#61, the taper:** £1 less for each whole £2 over £100,000, an odd £1 or pence not counted, down to nothing. -/
+theorem allowance_taper (u k r : Nat) (hr : r < 2 * u) :
+    allowance u (100000 * u + k * (2 * u) + r) = (12570 - k) * u := by
+  unfold allowance
+  have e : 100000 * u + k * (2 * u) + r - 100000 * u = r + k * (2 * u) := by omega
+  rw [e, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt hr, Nat.zero_add, Nat.sub_mul]
+
 theorem psa_anti (u : Nat) {x y : Nat} (hxy : x ≤ y) : psa u y ≤ psa u x := by
   unfold psa
   split <;> split <;> (try split) <;> (try split) <;> omega
@@ -287,30 +300,32 @@ theorem tax_basic (u b h a n s : Nat) (ht : top u n s ≤ 37700 * u) :
   rw [Nat.sub_mul]
   omega
 
-/-- **#61, all the interest in the higher band:** exactly the higher rate on what is above £500. -/
-theorem tax_higher (u b h a n s : Nat) (ho : 37700 * u ≤ other u n s) (ht : top u n s ≤ 125140 * u) :
+/-- **#61, all that is taxed in the higher band:** exactly the higher rate on what is above £500 (from £37,200 of other income
+after the Personal Allowance, the £500 reaches the higher band or covers all the interest). -/
+theorem tax_higher (u b h a n s : Nat) (ho : 37200 * u ≤ other u n s) (ht : top u n s ≤ 125140 * u) :
     tax u b h a n s = (s - 500 * u) * h := by
-  have hq := taxed_eq u n s
   have hA : allowance u (n + s) ≤ 12570 * u := by unfold allowance; omega
   have hsv : savings u n s = s := by unfold savings other at *; omega
-  have hf := free_eq u n s
-  have hs := tax_split u b h a n s
-  have hle : other u n s + starting u n s + personal u n s ≤ top u n s := by omega
-  have hdiff : top u n s - (other u n s + starting u n s + personal u n s) = s - 500 * u := by
-    unfold personal starting psa
-    have : top u n s = other u n s + s := by unfold top; omega
-    rw [hsv, this]
-    split <;> (try split) <;> omega
-  rw [← hdiff]
-  have hge : 37700 * u ≤ other u n s + starting u n s + personal u n s := by omega
-  generalize other u n s + starting u n s + personal u n s = f at *
-  unfold upTo at hs
-  rw [Nat.min_eq_right hge, Nat.min_eq_right (show 37700 * u ≤ top u n s by omega), Nat.min_eq_left ht,
-    Nat.min_eq_left (show f ≤ 125140 * u by omega), Nat.sub_eq_zero_of_le ht, Nat.sub_eq_zero_of_le (show f ≤ 125140 * u by omega)] at hs
-  have : (top u n s - f) * h = (top u n s - 37700 * u) * h - (f - 37700 * u) * h := by
-    rw [← Nat.sub_mul]; congr 1; omega
-  rw [this]
-  omega
+  have htop : top u n s = other u n s + s := by unfold top; omega
+  rcases Nat.lt_or_ge (37700 * u) (top u n s) with hb | hb
+  · have hp : psa u (top u n s) = 500 * u := by rw [psa, if_neg (by omega), if_pos hb]
+    have hf := free_eq u n s
+    have hs := tax_split u b h a n s
+    rw [hp] at hf
+    have hdiff : top u n s - (other u n s + starting u n s + personal u n s) = s - 500 * u := by omega
+    rw [← hdiff]
+    have hge : 37700 * u ≤ other u n s + starting u n s + personal u n s := by omega
+    have hle : other u n s + starting u n s + personal u n s ≤ top u n s := by omega
+    generalize other u n s + starting u n s + personal u n s = f at *
+    unfold upTo at hs
+    rw [Nat.min_eq_right hge, Nat.min_eq_right (show 37700 * u ≤ top u n s by omega), Nat.min_eq_left ht,
+      Nat.min_eq_left (show f ≤ 125140 * u by omega), Nat.sub_eq_zero_of_le ht, Nat.sub_eq_zero_of_le (show f ≤ 125140 * u by omega)] at hs
+    have : (top u n s - f) * h = (top u n s - 37700 * u) * h - (f - 37700 * u) * h := by
+      rw [← Nat.sub_mul]; congr 1; omega
+    rw [this]
+    omega
+  · have hp : psa u (top u n s) = 1000 * u := by rw [psa, if_neg (by omega), if_neg (by omega)]
+    rw [tax_zero u b h a n s (by rw [hp]; omega), Nat.sub_eq_zero_of_le (show s ≤ 500 * u by omega), Nat.zero_mul]
 
 /-- **#61, all the interest in the additional band:** exactly the additional rate on all of it. -/
 theorem tax_additional (u b h a n s : Nat) (ho : 125140 * u ≤ other u n s) : tax u b h a n s = s * a := by
@@ -375,7 +390,7 @@ theorem tax_mono_other (u b h a s : Nat) (hbh : b ≤ h) (hha : h ≤ a) {n n' :
 def bill (u b' h' a' b h a n s : Nat) : Nat := upTo u b' h' a' (other u n s) + tax u b h a n s
 
 /-- What the interest adds to the whole bill: its own tax, and, above £100,000 of income, the tax on the other income that the
-smaller Personal Allowance no longer covers. This is what the app shows. -/
+smaller Personal Allowance no longer covers. This is the tax the app counts. -/
 def cost (u b' h' a' b h a n s : Nat) : Nat :=
   upTo u b' h' a' (other u n s) - upTo u b' h' a' (other u n 0) + tax u b h a n s
 
@@ -417,5 +432,9 @@ theorem cost_taper : tax 1 24 44 49 110000 450 = 0 ∧ cost 1 20 40 45 24 44 49 
 
 /-- At the band's edge the Personal Savings Allowance halves: £1,000 of interest on £49,270 is taxed at nothing, £1,001 at £100.40. -/
 theorem tax_edge : tax 1 20 40 45 49270 1000 = 0 ∧ tax 1 20 40 45 49270 1001 = 10040 := by decide +kernel
+
+/-- At the additional band's edge it goes, whether other income or the interest gets there: £500 of interest on £124,640 is taxed
+at nothing, £501 at £200.45. -/
+theorem tax_edge_top : tax 1 20 40 45 124640 500 = 0 ∧ tax 1 20 40 45 124640 501 = 20045 := by decide +kernel
 
 end Kanon.UkSavings

@@ -1,5 +1,2927 @@
 {
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock",
+  "definitions": {
+    "Kanon.Alerts.Act": {
+      "file": "Alerts.lean",
+      "sha": "9e750538b046ae31"
+    },
+    "Kanon.Alerts.Act.round": {
+      "file": "Alerts.lean",
+      "sha": "5bd609d720bf0d0e"
+    },
+    "Kanon.Alerts.Blocked": {
+      "file": "Alerts.lean",
+      "sha": "3cedb4a92d531b05"
+    },
+    "Kanon.Alerts.Busy": {
+      "file": "Alerts.lean",
+      "sha": "72c27a753331420d"
+    },
+    "Kanon.Alerts.Claim": {
+      "file": "Alerts.lean",
+      "sha": "f1237410985fb33f"
+    },
+    "Kanon.Alerts.Dec": {
+      "file": "Alerts.lean",
+      "sha": "9c292eea5f372e28"
+    },
+    "Kanon.Alerts.Dec.Plain": {
+      "file": "Alerts.lean",
+      "sha": "a4a9c03ef89f18b5"
+    },
+    "Kanon.Alerts.Dec.val": {
+      "file": "Alerts.lean",
+      "sha": "6fe8199d3a74eb17"
+    },
+    "Kanon.Alerts.Ev": {
+      "file": "Alerts.lean",
+      "sha": "58d107a94e306750"
+    },
+    "Kanon.Alerts.FileOK": {
+      "file": "Alerts.lean",
+      "sha": "e65cbdab32b50069"
+    },
+    "Kanon.Alerts.Inv": {
+      "file": "Alerts.lean",
+      "sha": "fdabf0d9db266052"
+    },
+    "Kanon.Alerts.Luck": {
+      "file": "Alerts.lean",
+      "sha": "688ac7f344166f5b"
+    },
+    "Kanon.Alerts.Luck.land": {
+      "file": "Alerts.lean",
+      "sha": "4f00c24e03becd91"
+    },
+    "Kanon.Alerts.Mark": {
+      "file": "Alerts.lean",
+      "sha": "2e90ee71ad9b4904"
+    },
+    "Kanon.Alerts.Mark.forget": {
+      "file": "Alerts.lean",
+      "sha": "2cff0e2249a1ff9b"
+    },
+    "Kanon.Alerts.Mark.markBy": {
+      "file": "Alerts.lean",
+      "sha": "8716148408da28df"
+    },
+    "Kanon.Alerts.Mark.toSend": {
+      "file": "Alerts.lean",
+      "sha": "9ab3e342a396fdd2"
+    },
+    "Kanon.Alerts.Mark.unmark": {
+      "file": "Alerts.lean",
+      "sha": "62a9abdafcf10ab8"
+    },
+    "Kanon.Alerts.NoWipe": {
+      "file": "Alerts.lean",
+      "sha": "922092d21c224c70"
+    },
+    "Kanon.Alerts.Ordered": {
+      "file": "Alerts.lean",
+      "sha": "c7bd87e3d3e7624c"
+    },
+    "Kanon.Alerts.Page": {
+      "file": "Alerts.lean",
+      "sha": "191a738b452bec21"
+    },
+    "Kanon.Alerts.Page.apply": {
+      "file": "Alerts.lean",
+      "sha": "6e6dc5d5ee2f7888"
+    },
+    "Kanon.Alerts.Pc": {
+      "file": "Alerts.lean",
+      "sha": "009ab3cd152918ec"
+    },
+    "Kanon.Alerts.RS": {
+      "file": "Alerts.lean",
+      "sha": "6e1d830cbef41ea6"
+    },
+    "Kanon.Alerts.Ready": {
+      "file": "Alerts.lean",
+      "sha": "e0f2212bd8abc853"
+    },
+    "Kanon.Alerts.Rec": {
+      "file": "Alerts.lean",
+      "sha": "032a47c7438608a3"
+    },
+    "Kanon.Alerts.Rec.tok": {
+      "file": "Alerts.lean",
+      "sha": "eff5879d060704f6"
+    },
+    "Kanon.Alerts.RecOK": {
+      "file": "Alerts.lean",
+      "sha": "cf2d2d845487c892"
+    },
+    "Kanon.Alerts.Run": {
+      "file": "Alerts.lean",
+      "sha": "49a2a3a3dbadaf18"
+    },
+    "Kanon.Alerts.Run.before": {
+      "file": "Alerts.lean",
+      "sha": "ba43fa3eabe25a7e"
+    },
+    "Kanon.Alerts.Run.outcome": {
+      "file": "Alerts.lean",
+      "sha": "3ad0ede7308d6d8a"
+    },
+    "Kanon.Alerts.Run.res": {
+      "file": "Alerts.lean",
+      "sha": "0c1740890f6a75dc"
+    },
+    "Kanon.Alerts.Send": {
+      "file": "Alerts.lean",
+      "sha": "c3c2ec61110ae309"
+    },
+    "Kanon.Alerts.St": {
+      "file": "Alerts.lean",
+      "sha": "aa7e839c49ce18fd"
+    },
+    "Kanon.Alerts.Timely": {
+      "file": "Alerts.lean",
+      "sha": "d49e9134ee040ca3"
+    },
+    "Kanon.Alerts.Write": {
+      "file": "Alerts.lean",
+      "sha": "a4ebd7605cd7cb3b"
+    },
+    "Kanon.Alerts.Write.landed": {
+      "file": "Alerts.lean",
+      "sha": "7490035d76252fa5"
+    },
+    "Kanon.Alerts.Write.thrown": {
+      "file": "Alerts.lean",
+      "sha": "86a58df386168ba8"
+    },
+    "Kanon.Alerts.atLeast": {
+      "file": "Alerts.lean",
+      "sha": "d937d992011ca64e"
+    },
+    "Kanon.Alerts.atOrAbove": {
+      "file": "Alerts.lean",
+      "sha": "94fd45a1ff820ba4"
+    },
+    "Kanon.Alerts.claim": {
+      "file": "Alerts.lean",
+      "sha": "2251e577a8849456"
+    },
+    "Kanon.Alerts.exec": {
+      "file": "Alerts.lean",
+      "sha": "4b1188f7e65230b3"
+    },
+    "Kanon.Alerts.init": {
+      "file": "Alerts.lean",
+      "sha": "f0b78237398c0342"
+    },
+    "Kanon.Alerts.jsLt": {
+      "file": "Alerts.lean",
+      "sha": "64db8eda024d9029"
+    },
+    "Kanon.Alerts.maxFails": {
+      "file": "Alerts.lean",
+      "sha": "21c21c4a7d548b54"
+    },
+    "Kanon.Alerts.num": {
+      "file": "Alerts.lean",
+      "sha": "7ea85343d7f679f6"
+    },
+    "Kanon.Alerts.pad": {
+      "file": "Alerts.lean",
+      "sha": "742ac76a56bfccf6"
+    },
+    "Kanon.Alerts.roundMs": {
+      "file": "Alerts.lean",
+      "sha": "d367f388d764e8e6"
+    },
+    "Kanon.Alerts.roundR": {
+      "file": "Alerts.lean",
+      "sha": "01b89091fe9202b1"
+    },
+    "Kanon.Alerts.step": {
+      "file": "Alerts.lean",
+      "sha": "00e0958291f1dd16"
+    },
+    "Kanon.Alerts.strip": {
+      "file": "Alerts.lean",
+      "sha": "90e7cb393d587f19"
+    },
+    "Kanon.Alerts.takeoverMs": {
+      "file": "Alerts.lean",
+      "sha": "9b156b85cf602219"
+    },
+    "Kanon.Alerts.wr": {
+      "file": "Alerts.lean",
+      "sha": "b0e3c3fcc0b85bc0"
+    },
+    "Kanon.Answers.Answer": {
+      "file": "Answers.lean",
+      "sha": "59a2ce8a289a0c6c"
+    },
+    "Kanon.Answers.Move": {
+      "file": "Answers.lean",
+      "sha": "71adab689f9c671b"
+    },
+    "Kanon.Answers.Out": {
+      "file": "Answers.lean",
+      "sha": "19f221d632e38b56"
+    },
+    "Kanon.Answers.Pos": {
+      "file": "Answers.lean",
+      "sha": "f7025bf3b528f922"
+    },
+    "Kanon.Answers.cameBack": {
+      "file": "Answers.lean",
+      "sha": "5cc1dbe6df10d2bd"
+    },
+    "Kanon.Answers.lotCost": {
+      "file": "Answers.lean",
+      "sha": "13e287b34a662e6d"
+    },
+    "Kanon.Answers.lotDay": {
+      "file": "Answers.lean",
+      "sha": "2d8623cd3dd04251"
+    },
+    "Kanon.Answers.makesLot": {
+      "file": "Answers.lean",
+      "sha": "d75200722d9acaef"
+    },
+    "Kanon.Answers.outEvent": {
+      "file": "Answers.lean",
+      "sha": "9a3d40954422e0c6"
+    },
+    "Kanon.Answers.outProceeds": {
+      "file": "Answers.lean",
+      "sha": "214e698bbfd127a4"
+    },
+    "Kanon.Answers.saleProceeds": {
+      "file": "Answers.lean",
+      "sha": "877135accb68ba8f"
+    },
+    "Kanon.Answers.sent": {
+      "file": "Answers.lean",
+      "sha": "f559d6fcf1b87d78"
+    },
+    "Kanon.Answers.step": {
+      "file": "Answers.lean",
+      "sha": "eed39d005ffaa8e5"
+    },
+    "Kanon.Answers.used": {
+      "file": "Answers.lean",
+      "sha": "91a27b386ff83c7b"
+    },
+    "Kanon.BrAbroad.run": {
+      "file": "BrAbroad.lean",
+      "sha": "7d2f29fa6feafb9d"
+    },
+    "Kanon.BrAbroad.year": {
+      "file": "BrAbroad.lean",
+      "sha": "e74e992941f1152e"
+    },
+    "Kanon.BrRuns.OneAtATime": {
+      "file": "BrRuns.lean",
+      "sha": "9ea018205f36fda6"
+    },
+    "Kanon.BrRuns.runOf": {
+      "file": "BrRuns.lean",
+      "sha": "51627f9485ee9fa4"
+    },
+    "Kanon.BrRuns.runs": {
+      "file": "BrRuns.lean",
+      "sha": "1e1dbe111c591c9b"
+    },
+    "Kanon.BrRuns.stepTax": {
+      "file": "BrRuns.lean",
+      "sha": "58aa7c382f2d456c"
+    },
+    "Kanon.BrRuns.variable BrRuns": {
+      "file": "BrRuns.lean",
+      "sha": "f2d6685cced1e073"
+    },
+    "Kanon.Brackets.Bracket": {
+      "file": "Brackets.lean",
+      "sha": "2bbdcfb95ab6da17"
+    },
+    "Kanon.Brackets.Schedule": {
+      "file": "Brackets.lean",
+      "sha": "20afbd935b0676f0"
+    },
+    "Kanon.Brackets.TaxableMono": {
+      "file": "Brackets.lean",
+      "sha": "4de44dae2f6559f1"
+    },
+    "Kanon.Brackets.WellFormed": {
+      "file": "Brackets.lean",
+      "sha": "f1186c855e49979f"
+    },
+    "Kanon.Brackets.slice": {
+      "file": "Brackets.lean",
+      "sha": "13a6bd37d5cfe3a6"
+    },
+    "Kanon.Brackets.tax": {
+      "file": "Brackets.lean",
+      "sha": "54d356cfbb0e88b2"
+    },
+    "Kanon.Brackets.taxBp": {
+      "file": "Brackets.lean",
+      "sha": "78fa39fea3a88af4"
+    },
+    "Kanon.ByBalance.BlockExcess": {
+      "file": "ByBalance.lean",
+      "sha": "f8f5a4af7cf2d635"
+    },
+    "Kanon.ByBalance.Excess": {
+      "file": "ByBalance.lean",
+      "sha": "f58b7e9a6398fd04"
+    },
+    "Kanon.ByBalance.found": {
+      "file": "ByBalance.lean",
+      "sha": "dcd1cbcc55452fdd"
+    },
+    "Kanon.ByBalance.instance ByBalance": {
+      "file": "ByBalance.lean",
+      "sha": "1dcddd4a98e1dc90"
+    },
+    "Kanon.ByBalance.isFee": {
+      "file": "ByBalance.lean",
+      "sha": "f47dde57ff8f0610"
+    },
+    "Kanon.ByBalance.search": {
+      "file": "ByBalance.lean",
+      "sha": "57533aee601b07bb"
+    },
+    "Kanon.ByBalance.variable ByBalance": {
+      "file": "ByBalance.lean",
+      "sha": "2aaa20ad451de511"
+    },
+    "Kanon.Carry.GbStep": {
+      "file": "Carry.lean",
+      "sha": "7078d1772cff9471"
+    },
+    "Kanon.Carry.UsStep": {
+      "file": "Carry.lean",
+      "sha": "16fea99c3810c623"
+    },
+    "Kanon.Carry.absorbed": {
+      "file": "Carry.lean",
+      "sha": "233bbbad95661279"
+    },
+    "Kanon.Carry.gbYear": {
+      "file": "Carry.lean",
+      "sha": "1177b9d724c8e749"
+    },
+    "Kanon.Carry.usRun": {
+      "file": "Carry.lean",
+      "sha": "f67b76d31eeb4832"
+    },
+    "Kanon.Carry.usYear": {
+      "file": "Carry.lean",
+      "sha": "d96239a100cf0ace"
+    },
+    "Kanon.CashOut.Plan": {
+      "file": "CashOut.lean",
+      "sha": "750a5de1302ef420"
+    },
+    "Kanon.CashOut.Valid": {
+      "file": "CashOut.lean",
+      "sha": "cc793d9e8f29e818"
+    },
+    "Kanon.CashOut.cheapest": {
+      "file": "CashOut.lean",
+      "sha": "f969c7bcf14bfde3"
+    },
+    "Kanon.CashOut.fifoPlan": {
+      "file": "CashOut.lean",
+      "sha": "8e90543692dce071"
+    },
+    "Kanon.CashOut.planQty": {
+      "file": "CashOut.lean",
+      "sha": "a8d6b6d3e84d0180"
+    },
+    "Kanon.Complete.score": {
+      "file": "Completeness.lean",
+      "sha": "978ac08f6d24a81a"
+    },
+    "Kanon.DaAdjust.codeB": {
+      "file": "DaAdjust.lean",
+      "sha": "620734199c6edd6e"
+    },
+    "Kanon.DaAdjust.colH": {
+      "file": "DaAdjust.lean",
+      "sha": "adfa91a15931c330"
+    },
+    "Kanon.DeLosses.Step": {
+      "file": "DeLosses.lean",
+      "sha": "c7ad7b64d54db2cd"
+    },
+    "Kanon.DeLosses.run": {
+      "file": "DeLosses.lean",
+      "sha": "82ed3dee7fc9eaf0"
+    },
+    "Kanon.DeLosses.year": {
+      "file": "DeLosses.lean",
+      "sha": "40bc0a017a126a54"
+    },
+    "Kanon.Entries.Entry": {
+      "file": "Entries.lean",
+      "sha": "824efe867648dd8c"
+    },
+    "Kanon.Entries.Kind": {
+      "file": "Entries.lean",
+      "sha": "1dc5af681b6b8fac"
+    },
+    "Kanon.Entries.Row": {
+      "file": "Entries.lean",
+      "sha": "309d068f53bac39f"
+    },
+    "Kanon.Entries.Valid": {
+      "file": "Entries.lean",
+      "sha": "c1adb1009d27c2b9"
+    },
+    "Kanon.Entries.arrived": {
+      "file": "Entries.lean",
+      "sha": "11583fb986830dd7"
+    },
+    "Kanon.Entries.coinSum": {
+      "file": "Entries.lean",
+      "sha": "389baa2c4a4dbe2f"
+    },
+    "Kanon.Entries.moneySum": {
+      "file": "Entries.lean",
+      "sha": "649bce691bf93930"
+    },
+    "Kanon.Entries.rows": {
+      "file": "Entries.lean",
+      "sha": "c1dbeaf5f9facf17"
+    },
+    "Kanon.Entries.rowsOf": {
+      "file": "Entries.lean",
+      "sha": "3d1a3f1306ad24a8"
+    },
+    "Kanon.Fees.burn": {
+      "file": "FeeSplit.lean",
+      "sha": "a362aed0154a55d4"
+    },
+    "Kanon.Fees.burnSupply": {
+      "file": "FeeSplit.lean",
+      "sha": "294ed0d6bcfaae4e"
+    },
+    "Kanon.Fees.burnWithOverflow": {
+      "file": "ReserveCap.lean",
+      "sha": "1f94535c4af1b791"
+    },
+    "Kanon.Fees.ops": {
+      "file": "FeeSplit.lean",
+      "sha": "8cd2a5a4ced85b18"
+    },
+    "Kanon.Fees.reserve": {
+      "file": "FeeSplit.lean",
+      "sha": "f85f88bd043bbbf2"
+    },
+    "Kanon.Fees.reserveKept": {
+      "file": "ReserveCap.lean",
+      "sha": "64f6bdd612e27aba"
+    },
+    "Kanon.France.Below": {
+      "file": "France.lean",
+      "sha": "7b78d7cea634d33f"
+    },
+    "Kanon.France.Book": {
+      "file": "France.lean",
+      "sha": "93803cfdd7bd23f6"
+    },
+    "Kanon.France.Book.Ok": {
+      "file": "France.lean",
+      "sha": "bda8974c6bce0363"
+    },
+    "Kanon.France.Book.empty": {
+      "file": "France.lean",
+      "sha": "4ae5e7352a4da26c"
+    },
+    "Kanon.France.BookN": {
+      "file": "France.lean",
+      "sha": "9f546ea7eb021046"
+    },
+    "Kanon.France.Box": {
+      "file": "France.lean",
+      "sha": "59b6aac123736b58"
+    },
+    "Kanon.France.Cession": {
+      "file": "France.lean",
+      "sha": "13535e9b10e41153"
+    },
+    "Kanon.France.D": {
+      "file": "France.lean",
+      "sha": "ff1fe11ce787e4bb"
+    },
+    "Kanon.France.Draft": {
+      "file": "France.lean",
+      "sha": "93da8e796789ec6c"
+    },
+    "Kanon.France.Event": {
+      "file": "France.lean",
+      "sha": "5a1c8eda9dfe908a"
+    },
+    "Kanon.France.Fee": {
+      "file": "France.lean",
+      "sha": "55c68dab63b3ac38"
+    },
+    "Kanon.France.How": {
+      "file": "France.lean",
+      "sha": "910ccc0777a19c8c"
+    },
+    "Kanon.France.Inv": {
+      "file": "France.lean",
+      "sha": "7944d9616c726ca3"
+    },
+    "Kanon.France.Line": {
+      "file": "France.lean",
+      "sha": "b8d4dc8121f81ed9"
+    },
+    "Kanon.France.Move": {
+      "file": "France.lean",
+      "sha": "6a8e1dbea6aeaedd"
+    },
+    "Kanon.France.MoveFlow": {
+      "file": "France.lean",
+      "sha": "d17ee109eeed7ea9"
+    },
+    "Kanon.France.MoveFlow.mixed": {
+      "file": "France.lean",
+      "sha": "9e447a7481048336"
+    },
+    "Kanon.France.NEvent": {
+      "file": "France.lean",
+      "sha": "00e46aa586fe56f2"
+    },
+    "Kanon.France.NEvent.noNft": {
+      "file": "France.lean",
+      "sha": "cabdb4899df0ae06"
+    },
+    "Kanon.France.NEvent.plain": {
+      "file": "France.lean",
+      "sha": "1c0ccd27779e6e43"
+    },
+    "Kanon.France.NFee": {
+      "file": "France.lean",
+      "sha": "6dda729638f75c19"
+    },
+    "Kanon.France.NFee.plain": {
+      "file": "France.lean",
+      "sha": "b5d1d4ec9c78f140"
+    },
+    "Kanon.France.NMove": {
+      "file": "France.lean",
+      "sha": "920bd51c89fea1a8"
+    },
+    "Kanon.France.NState": {
+      "file": "France.lean",
+      "sha": "bc1ea815959854e3"
+    },
+    "Kanon.France.NSwap": {
+      "file": "France.lean",
+      "sha": "f86d0539ca7c0575"
+    },
+    "Kanon.France.NSwap.plain": {
+      "file": "France.lean",
+      "sha": "c5b76e6a1867c611"
+    },
+    "Kanon.France.NftGiven": {
+      "file": "France.lean",
+      "sha": "5b1d262b513ec9b6"
+    },
+    "Kanon.France.NftOp": {
+      "file": "France.lean",
+      "sha": "c87e8e687b62dab0"
+    },
+    "Kanon.France.NftOp.Ok": {
+      "file": "France.lean",
+      "sha": "02d6026b543b3920"
+    },
+    "Kanon.France.Op": {
+      "file": "France.lean",
+      "sha": "85747aada8a972f8"
+    },
+    "Kanon.France.Op.Ok": {
+      "file": "France.lean",
+      "sha": "300bcdb4629819e7"
+    },
+    "Kanon.France.OpN": {
+      "file": "France.lean",
+      "sha": "19b2dd106438adb2"
+    },
+    "Kanon.France.OpN.Ok": {
+      "file": "France.lean",
+      "sha": "687a3651b938b40f"
+    },
+    "Kanon.France.OpN.isOff": {
+      "file": "France.lean",
+      "sha": "088783b766e2ac50"
+    },
+    "Kanon.France.Part": {
+      "file": "France.lean",
+      "sha": "a72f306ef17d24c6"
+    },
+    "Kanon.France.PartsOk": {
+      "file": "France.lean",
+      "sha": "4cfb3bbcab8ae13a"
+    },
+    "Kanon.France.State": {
+      "file": "France.lean",
+      "sha": "19a545469a59e351"
+    },
+    "Kanon.France.Swap": {
+      "file": "France.lean",
+      "sha": "3c562ecd7f1c9175"
+    },
+    "Kanon.France.Swap.noMoney": {
+      "file": "France.lean",
+      "sha": "3eb3a62f261291e4"
+    },
+    "Kanon.France.Year": {
+      "file": "France.lean",
+      "sha": "2fa9329b886d2967"
+    },
+    "Kanon.France.addFee": {
+      "file": "France.lean",
+      "sha": "53deb851bc9eda37"
+    },
+    "Kanon.France.addPart": {
+      "file": "France.lean",
+      "sha": "69f14c4b26717756"
+    },
+    "Kanon.France.an": {
+      "file": "France.lean",
+      "sha": "e789dc86be9907fd"
+    },
+    "Kanon.France.bn": {
+      "file": "France.lean",
+      "sha": "4f2e93c990827b2f"
+    },
+    "Kanon.France.book": {
+      "file": "France.lean",
+      "sha": "51a1df3d96902c99"
+    },
+    "Kanon.France.bookFee": {
+      "file": "France.lean",
+      "sha": "ebd04394c2657143"
+    },
+    "Kanon.France.bookFeeN": {
+      "file": "France.lean",
+      "sha": "3dd25bf03e18143a"
+    },
+    "Kanon.France.bookN": {
+      "file": "France.lean",
+      "sha": "e5f4d77589bbda85"
+    },
+    "Kanon.France.bookStep": {
+      "file": "France.lean",
+      "sha": "eda908979cf951c8"
+    },
+    "Kanon.France.bookStepN": {
+      "file": "France.lean",
+      "sha": "421604daf511ce90"
+    },
+    "Kanon.France.bookSwap": {
+      "file": "France.lean",
+      "sha": "5721b676b2415b4e"
+    },
+    "Kanon.France.bookSwapN": {
+      "file": "France.lean",
+      "sha": "bef530159e7bf713"
+    },
+    "Kanon.France.bookSwapNft": {
+      "file": "France.lean",
+      "sha": "c00574530309f099"
+    },
+    "Kanon.France.bookSwapOld": {
+      "file": "France.lean",
+      "sha": "d1286f355f3dd5a2"
+    },
+    "Kanon.France.candidates": {
+      "file": "France.lean",
+      "sha": "a12fd5284d06a6db"
+    },
+    "Kanon.France.carryBase": {
+      "file": "France.lean",
+      "sha": "6d58fcafad1c99ea"
+    },
+    "Kanon.France.centsUp": {
+      "file": "France.lean",
+      "sha": "fad1206c55f85bf1"
+    },
+    "Kanon.France.crossing": {
+      "file": "France.lean",
+      "sha": "fa0943512df27137"
+    },
+    "Kanon.France.cutState": {
+      "file": "France.lean",
+      "sha": "eb29c9b03716b637"
+    },
+    "Kanon.France.deadlines": {
+      "file": "France.lean",
+      "sha": "aaeeaa55a3326b5e"
+    },
+    "Kanon.France.doPass": {
+      "file": "France.lean",
+      "sha": "a7924741a8b9b988"
+    },
+    "Kanon.France.euros": {
+      "file": "France.lean",
+      "sha": "dccecb85dee34575"
+    },
+    "Kanon.France.exchangeIn": {
+      "file": "France.lean",
+      "sha": "c3f477ea3620e90c"
+    },
+    "Kanon.France.fallback": {
+      "file": "France.lean",
+      "sha": "94403875883ddf5a"
+    },
+    "Kanon.France.fraction": {
+      "file": "France.lean",
+      "sha": "9640317a2b32cf2c"
+    },
+    "Kanon.France.gain": {
+      "file": "France.lean",
+      "sha": "9bda66ece3756d26"
+    },
+    "Kanon.France.heldPart": {
+      "file": "France.lean",
+      "sha": "d9a5c2ffe5e841fb"
+    },
+    "Kanon.France.heldSum": {
+      "file": "France.lean",
+      "sha": "add4ef767eeada28"
+    },
+    "Kanon.France.incomeRate": {
+      "file": "France.lean",
+      "sha": "48824dac1b8dc411"
+    },
+    "Kanon.France.kept": {
+      "file": "France.lean",
+      "sha": "f5173ac598d2a142"
+    },
+    "Kanon.France.l217": {
+      "file": "France.lean",
+      "sha": "733fc90619718c95"
+    },
+    "Kanon.France.l218": {
+      "file": "France.lean",
+      "sha": "b7e1dd664ba79dfa"
+    },
+    "Kanon.France.l51": {
+      "file": "France.lean",
+      "sha": "3a7078ed96920063"
+    },
+    "Kanon.France.l52": {
+      "file": "France.lean",
+      "sha": "38f7da016d3db443"
+    },
+    "Kanon.France.late": {
+      "file": "France.lean",
+      "sha": "92f55616ff4cd445"
+    },
+    "Kanon.France.leavePart": {
+      "file": "France.lean",
+      "sha": "f6a7d5490e222602"
+    },
+    "Kanon.France.left": {
+      "file": "France.lean",
+      "sha": "90b487b76e0232d4"
+    },
+    "Kanon.France.linesOf": {
+      "file": "France.lean",
+      "sha": "c303c3dd9f3b5933"
+    },
+    "Kanon.France.modifyAt": {
+      "file": "France.lean",
+      "sha": "01b6fa0aa851baae"
+    },
+    "Kanon.France.moveOps": {
+      "file": "France.lean",
+      "sha": "9aab2d6da75b1ba6"
+    },
+    "Kanon.France.net": {
+      "file": "France.lean",
+      "sha": "9ecd1c48dbb76b75"
+    },
+    "Kanon.France.next": {
+      "file": "France.lean",
+      "sha": "31f321aee74035bf"
+    },
+    "Kanon.France.nftDraft": {
+      "file": "France.lean",
+      "sha": "48594e02388e0949"
+    },
+    "Kanon.France.nftFrom": {
+      "file": "France.lean",
+      "sha": "404236c371c2d5fc"
+    },
+    "Kanon.France.nftPrice": {
+      "file": "France.lean",
+      "sha": "00cef806c1add733"
+    },
+    "Kanon.France.nftSoulte": {
+      "file": "France.lean",
+      "sha": "f4f6adec4e730c91"
+    },
+    "Kanon.France.nstart": {
+      "file": "France.lean",
+      "sha": "f2b7c977d1e5de37"
+    },
+    "Kanon.France.offOf": {
+      "file": "France.lean",
+      "sha": "927b67e891c103ac"
+    },
+    "Kanon.France.offStep": {
+      "file": "France.lean",
+      "sha": "b5e3c7427d87a5c3"
+    },
+    "Kanon.France.online2025": {
+      "file": "France.lean",
+      "sha": "b7e764317f86dd9c"
+    },
+    "Kanon.France.paper2025": {
+      "file": "France.lean",
+      "sha": "043fbb13c14e6fdc"
+    },
+    "Kanon.France.partAmt": {
+      "file": "France.lean",
+      "sha": "5ad373a52fe57698"
+    },
+    "Kanon.France.passDst": {
+      "file": "France.lean",
+      "sha": "3a6c90df8489e278"
+    },
+    "Kanon.France.passSrc": {
+      "file": "France.lean",
+      "sha": "ba6d7ef78efbdaa6"
+    },
+    "Kanon.France.plus": {
+      "file": "France.lean",
+      "sha": "1ed952c96ed08b91"
+    },
+    "Kanon.France.pushDraft": {
+      "file": "France.lean",
+      "sha": "07856168a06e2e96"
+    },
+    "Kanon.France.rate": {
+      "file": "France.lean",
+      "sha": "e9f4ad3dcc629d0b"
+    },
+    "Kanon.France.run": {
+      "file": "France.lean",
+      "sha": "fcee745404f47cf9"
+    },
+    "Kanon.France.runN": {
+      "file": "France.lean",
+      "sha": "e5829596e741d0d7"
+    },
+    "Kanon.France.scale": {
+      "file": "France.lean",
+      "sha": "5eff4792dedefe86"
+    },
+    "Kanon.France.socialRate": {
+      "file": "France.lean",
+      "sha": "4d8fb1406be25c8c"
+    },
+    "Kanon.France.start": {
+      "file": "France.lean",
+      "sha": "aa98ff87f314e501"
+    },
+    "Kanon.France.startDay": {
+      "file": "France.lean",
+      "sha": "c30be0d59c7a08b0"
+    },
+    "Kanon.France.step": {
+      "file": "France.lean",
+      "sha": "ecf0aef99a8ec462"
+    },
+    "Kanon.France.stepN": {
+      "file": "France.lean",
+      "sha": "557ec41adcde70f6"
+    },
+    "Kanon.France.swapPart": {
+      "file": "France.lean",
+      "sha": "110dd5fac04ca472"
+    },
+    "Kanon.France.threshold": {
+      "file": "France.lean",
+      "sha": "f6795d0d7af8f8e2"
+    },
+    "Kanon.France.tot": {
+      "file": "France.lean",
+      "sha": "fcc9a43c3affc848"
+    },
+    "Kanon.France.total": {
+      "file": "France.lean",
+      "sha": "02ab75309050da33"
+    },
+    "Kanon.France.upd": {
+      "file": "France.lean",
+      "sha": "6d46a110e64f8a4b"
+    },
+    "Kanon.France.usable": {
+      "file": "France.lean",
+      "sha": "f29ffbeb05cf508c"
+    },
+    "Kanon.France.yearOf": {
+      "file": "France.lean",
+      "sha": "0141dac4b34f66ce"
+    },
+    "Kanon.Fresh.Checked": {
+      "file": "Fresh.lean",
+      "sha": "d508ddde00d7098e"
+    },
+    "Kanon.Fresh.Shown": {
+      "file": "Fresh.lean",
+      "sha": "6e80e688f2185676"
+    },
+    "Kanon.Fresh.display": {
+      "file": "Fresh.lean",
+      "sha": "34af384c9a0a49ad"
+    },
+    "Kanon.Fresh.forAgent": {
+      "file": "Fresh.lean",
+      "sha": "8871ed2ac669209d"
+    },
+    "Kanon.Fresh.stale": {
+      "file": "Fresh.lean",
+      "sha": "36abe0098493f282"
+    },
+    "Kanon.GasFees.Tx": {
+      "file": "GasFees.lean",
+      "sha": "0f3e6228827341c5"
+    },
+    "Kanon.GasFees.boughtCost": {
+      "file": "GasFees.lean",
+      "sha": "25fe16a0f598c5b6"
+    },
+    "Kanon.GasFees.loneFeeProceeds": {
+      "file": "GasFees.lean",
+      "sha": "c20bdbd481d453bc"
+    },
+    "Kanon.GasFees.moneyBuyCost": {
+      "file": "GasFees.lean",
+      "sha": "65ccdeaa5a56aa45"
+    },
+    "Kanon.GasFees.moneySaleProceeds": {
+      "file": "GasFees.lean",
+      "sha": "cca976d7f3a8d1cd"
+    },
+    "Kanon.GasFees.offSale": {
+      "file": "GasFees.lean",
+      "sha": "b5a4564904811294"
+    },
+    "Kanon.GasFees.saleProceeds": {
+      "file": "GasFees.lean",
+      "sha": "0715d3627802bfad"
+    },
+    "Kanon.GasFees.totalGain": {
+      "file": "GasFees.lean",
+      "sha": "e558aabc7d38982b"
+    },
+    "Kanon.Germany.Lines": {
+      "file": "Germany.lean",
+      "sha": "3d0ee379dbe40be8"
+    },
+    "Kanon.Germany.Place": {
+      "file": "Germany.lean",
+      "sha": "5b7d331a820bec5c"
+    },
+    "Kanon.Germany.Sale": {
+      "file": "Germany.lean",
+      "sha": "40b3a67367d54f23"
+    },
+    "Kanon.Germany.countAt": {
+      "file": "Germany.lean",
+      "sha": "3e5a37dd9cbff974"
+    },
+    "Kanon.Germany.formResult": {
+      "file": "Germany.lean",
+      "sha": "2b98baef62b0f4a9"
+    },
+    "Kanon.Germany.lines": {
+      "file": "Germany.lean",
+      "sha": "437fd326be0b9c30"
+    },
+    "Kanon.Germany.place": {
+      "file": "Germany.lean",
+      "sha": "d241234d8e321ca3"
+    },
+    "Kanon.Germany.resultLot": {
+      "file": "Germany.lean",
+      "sha": "77ddb56727b8e0a4"
+    },
+    "Kanon.Germany.taxable": {
+      "file": "Germany.lean",
+      "sha": "f588797038f1e76a"
+    },
+    "Kanon.Germany.threshold": {
+      "file": "Germany.lean",
+      "sha": "1112b678cf1d8db6"
+    },
+    "Kanon.GetOut.Fits": {
+      "file": "GetOut.lean",
+      "sha": "5118038519dd3316"
+    },
+    "Kanon.GetOut.added": {
+      "file": "GetOut.lean",
+      "sha": "a08352fc02617826"
+    },
+    "Kanon.GetOut.after": {
+      "file": "GetOut.lean",
+      "sha": "f61825983ef3b55b"
+    },
+    "Kanon.GetOut.both": {
+      "file": "GetOut.lean",
+      "sha": "1f2bf1e8078f1c2c"
+    },
+    "Kanon.GetOut.cards": {
+      "file": "GetOut.lean",
+      "sha": "8b1a1472b45d3f7b"
+    },
+    "Kanon.GetOut.inLot": {
+      "file": "GetOut.lean",
+      "sha": "57863d5a997982f3"
+    },
+    "Kanon.GetOut.ofYear": {
+      "file": "GetOut.lean",
+      "sha": "5c56f40097b631dc"
+    },
+    "Kanon.GetOut.sellCoins": {
+      "file": "GetOut.lean",
+      "sha": "689121c47796e765"
+    },
+    "Kanon.GetOut.sellDay": {
+      "file": "GetOut.lean",
+      "sha": "fcead8dbae5b4eba"
+    },
+    "Kanon.GetOut.soldOf": {
+      "file": "GetOut.lean",
+      "sha": "5b0b86824edb6d95"
+    },
+    "Kanon.GetOut.takes": {
+      "file": "GetOut.lean",
+      "sha": "f635f4b721afb007"
+    },
+    "Kanon.GetOut.up": {
+      "file": "GetOut.lean",
+      "sha": "e48ea7f201101b0f"
+    },
+    "Kanon.GetOut.variable GetOut": {
+      "file": "GetOut.lean",
+      "sha": "e2ffceadde3e8725"
+    },
+    "Kanon.GetOut.worth": {
+      "file": "GetOut.lean",
+      "sha": "cac4832c25525a85"
+    },
+    "Kanon.Gifts.Country": {
+      "file": "Gifts.lean",
+      "sha": "eb827fbf2b098257"
+    },
+    "Kanon.Gifts.Day": {
+      "file": "Gifts.lean",
+      "sha": "fd98d20a8bd6d464"
+    },
+    "Kanon.Gifts.Does": {
+      "file": "Gifts.lean",
+      "sha": "0b83eb313c3de1b1"
+    },
+    "Kanon.Gifts.Held": {
+      "file": "Gifts.lean",
+      "sha": "32d276a1effa425e"
+    },
+    "Kanon.Gifts.Out": {
+      "file": "Gifts.lean",
+      "sha": "52634e73745de72a"
+    },
+    "Kanon.Gifts.costUsed": {
+      "file": "Gifts.lean",
+      "sha": "9debc7fa8d39feb5"
+    },
+    "Kanon.Gifts.day": {
+      "file": "Gifts.lean",
+      "sha": "2d34e274eed68ff6"
+    },
+    "Kanon.Gifts.deductFrom": {
+      "file": "Gifts.lean",
+      "sha": "6ab9caa2a5fedc2a"
+    },
+    "Kanon.Gifts.does": {
+      "file": "Gifts.lean",
+      "sha": "09fa8fa855062229"
+    },
+    "Kanon.Gifts.familyPart": {
+      "file": "Gifts.lean",
+      "sha": "bca75ff29cb511a3"
+    },
+    "Kanon.Gifts.heldFrom": {
+      "file": "Gifts.lean",
+      "sha": "d95b8ed04e7fc55d"
+    },
+    "Kanon.Gifts.result": {
+      "file": "Gifts.lean",
+      "sha": "33a9378c0b6a3aa9"
+    },
+    "Kanon.Gifts.used": {
+      "file": "Gifts.lean",
+      "sha": "b682169138352883"
+    },
+    "Kanon.Grade.Grade": {
+      "file": "Grade.lean",
+      "sha": "85a154d7cb2cb5fc"
+    },
+    "Kanon.Grade.grade": {
+      "file": "Grade.lean",
+      "sha": "c4a51218a48235d5"
+    },
+    "Kanon.Grouping.Mv": {
+      "file": "Grouping.lean",
+      "sha": "34cc54edfb98e1ed"
+    },
+    "Kanon.Grouping.balance": {
+      "file": "Grouping.lean",
+      "sha": "8816246264f25dea"
+    },
+    "Kanon.Grouping.flatten": {
+      "file": "Grouping.lean",
+      "sha": "3c963cfd274ffbda"
+    },
+    "Kanon.Grouping.group": {
+      "file": "Grouping.lean",
+      "sha": "214a61bca64a5456"
+    },
+    "Kanon.Grouping.insert": {
+      "file": "Grouping.lean",
+      "sha": "84a9a2915d650a31"
+    },
+    "Kanon.Guard.Answer": {
+      "file": "Guard.lean",
+      "sha": "22e742ed3d38b0e2"
+    },
+    "Kanon.Guard.check": {
+      "file": "Guard.lean",
+      "sha": "6759aab2daf25e9a"
+    },
+    "Kanon.Guard.close": {
+      "file": "Guard.lean",
+      "sha": "8f334e4998de65e2"
+    },
+    "Kanon.Guard.dist": {
+      "file": "Guard.lean",
+      "sha": "ccf737b392200e3c"
+    },
+    "Kanon.Guard.fallback": {
+      "file": "Guard.lean",
+      "sha": "101f3426bfd00777"
+    },
+    "Kanon.Guard.free": {
+      "file": "Guard.lean",
+      "sha": "ab416633bc46e4e9"
+    },
+    "Kanon.Guard.respond": {
+      "file": "Guard.lean",
+      "sha": "417be7cdaccd2d50"
+    },
+    "Kanon.Guard.sourced": {
+      "file": "Guard.lean",
+      "sha": "65e8be6fbf71ecba"
+    },
+    "Kanon.Harvest.Holding": {
+      "file": "Harvest.lean",
+      "sha": "6058e92c596868c0"
+    },
+    "Kanon.Harvest.listed": {
+      "file": "Harvest.lean",
+      "sha": "71ae37da9b44aa56"
+    },
+    "Kanon.Harvest.lossOf": {
+      "file": "Harvest.lean",
+      "sha": "5d7571dc8f49dac3"
+    },
+    "Kanon.Harvest.saving": {
+      "file": "Harvest.lean",
+      "sha": "3b502bdd737338b8"
+    },
+    "Kanon.Harvest.usLimit": {
+      "file": "Harvest.lean",
+      "sha": "ca18be7f488b00ee"
+    },
+    "Kanon.Harvest.usOffset": {
+      "file": "Harvest.lean",
+      "sha": "2e2292923e9362b2"
+    },
+    "Kanon.Harvest.variable Harvest": {
+      "file": "Harvest.lean",
+      "sha": "b1459ae04ef68bfd"
+    },
+    "Kanon.Hold.AtLeast": {
+      "file": "HoldCheck.lean",
+      "sha": "1d396a3c727e05ea"
+    },
+    "Kanon.Hold.access": {
+      "file": "HoldCheck.lean",
+      "sha": "4467add40a51f19b"
+    },
+    "Kanon.Hold.dedup": {
+      "file": "HoldCheck.lean",
+      "sha": "3feb1c1c695c87c5"
+    },
+    "Kanon.Hold.sum": {
+      "file": "HoldCheck.lean",
+      "sha": "44fd8e1ba3e6d67f"
+    },
+    "Kanon.Hold.twa": {
+      "file": "HoldCheck.lean",
+      "sha": "00899fcff7c92dae"
+    },
+    "Kanon.India.income": {
+      "file": "India.lean",
+      "sha": "7fb150569ffbdc3f"
+    },
+    "Kanon.India.tax": {
+      "file": "India.lean",
+      "sha": "774a6e93f1ab31b3"
+    },
+    "Kanon.India.total": {
+      "file": "India.lean",
+      "sha": "9b5dc0940b3fc329"
+    },
+    "Kanon.Italy.Coin": {
+      "file": "Italy.lean",
+      "sha": "a7a1cdb80957573a"
+    },
+    "Kanon.Italy.Entry": {
+      "file": "Italy.lean",
+      "sha": "3cc5ba8a74d159b2"
+    },
+    "Kanon.Italy.Got": {
+      "file": "Italy.lean",
+      "sha": "e0c68a3ef00acae2"
+    },
+    "Kanon.Italy.Kind": {
+      "file": "Italy.lean",
+      "sha": "092e204220a012cf"
+    },
+    "Kanon.Italy.Line": {
+      "file": "Italy.lean",
+      "sha": "bf2945bd0630206a"
+    },
+    "Kanon.Italy.Lot": {
+      "file": "Italy.lean",
+      "sha": "83beb12e8bdaa6e9"
+    },
+    "Kanon.Italy.Money": {
+      "file": "Italy.lean",
+      "sha": "6dbd1c8405ebcbb8"
+    },
+    "Kanon.Italy.Mv": {
+      "file": "Italy.lean",
+      "sha": "99bc295126ff7693"
+    },
+    "Kanon.Italy.Op": {
+      "file": "Italy.lean",
+      "sha": "9b4587fbe9c25b68"
+    },
+    "Kanon.Italy.Op.cost": {
+      "file": "Italy.lean",
+      "sha": "a5c765da82363c3b"
+    },
+    "Kanon.Italy.Pos": {
+      "file": "Italy.lean",
+      "sha": "376b2725a2498ee9"
+    },
+    "Kanon.Italy.Reading": {
+      "file": "Italy.lean",
+      "sha": "d4249e221ea83143"
+    },
+    "Kanon.Italy.Shown": {
+      "file": "Italy.lean",
+      "sha": "3c62741d4d02fba8"
+    },
+    "Kanon.Italy.Stacks": {
+      "file": "Italy.lean",
+      "sha": "8b9b4d53f6d6b1f7"
+    },
+    "Kanon.Italy.Statements": {
+      "file": "Italy.lean",
+      "sha": "068f3c85e775ce38"
+    },
+    "Kanon.Italy.SwapH": {
+      "file": "Italy.lean",
+      "sha": "715b6f960acf0da2"
+    },
+    "Kanon.Italy.YearOut": {
+      "file": "Italy.lean",
+      "sha": "6b38369ae6270ef9"
+    },
+    "Kanon.Italy.accountIvca": {
+      "file": "Italy.lean",
+      "sha": "2b795705a053eea2"
+    },
+    "Kanon.Italy.allPos": {
+      "file": "Italy.lean",
+      "sha": "7844a1913fa93af9"
+    },
+    "Kanon.Italy.amt": {
+      "file": "Italy.lean",
+      "sha": "8fc25fcd86bfe2a2"
+    },
+    "Kanon.Italy.apart": {
+      "file": "Italy.lean",
+      "sha": "fc5776517cfba3e9"
+    },
+    "Kanon.Italy.appHol": {
+      "file": "Italy.lean",
+      "sha": "2eee5ac27654637e"
+    },
+    "Kanon.Italy.atOther": {
+      "file": "Italy.lean",
+      "sha": "c1396a85b261f452"
+    },
+    "Kanon.Italy.avail": {
+      "file": "Italy.lean",
+      "sha": "a64870b210c96170"
+    },
+    "Kanon.Italy.beats": {
+      "file": "Italy.lean",
+      "sha": "abc1fafb3e43dd1e"
+    },
+    "Kanon.Italy.buys": {
+      "file": "Italy.lean",
+      "sha": "b145aee1b65dc2c3"
+    },
+    "Kanon.Italy.byKind": {
+      "file": "Italy.lean",
+      "sha": "aba9bc7a9a819097"
+    },
+    "Kanon.Italy.byYr": {
+      "file": "Italy.lean",
+      "sha": "4daed5eb3957210c"
+    },
+    "Kanon.Italy.centsUp": {
+      "file": "Italy.lean",
+      "sha": "fad1206c55f85bf1"
+    },
+    "Kanon.Italy.checkYear": {
+      "file": "Italy.lean",
+      "sha": "41eb2cc4ff5a52eb"
+    },
+    "Kanon.Italy.civil": {
+      "file": "Italy.lean",
+      "sha": "b68cb5929fc4a00a"
+    },
+    "Kanon.Italy.classify": {
+      "file": "Italy.lean",
+      "sha": "3a06517680c123d6"
+    },
+    "Kanon.Italy.coins": {
+      "file": "Italy.lean",
+      "sha": "01def70512d716f0"
+    },
+    "Kanon.Italy.common": {
+      "file": "Italy.lean",
+      "sha": "fae12778438e0137"
+    },
+    "Kanon.Italy.confirmed": {
+      "file": "Italy.lean",
+      "sha": "bbe42a63705eff96"
+    },
+    "Kanon.Italy.dayNum": {
+      "file": "Italy.lean",
+      "sha": "8106558acc1ce737"
+    },
+    "Kanon.Italy.deadlines": {
+      "file": "Italy.lean",
+      "sha": "0ebe5770db978c2c"
+    },
+    "Kanon.Italy.earlierIn": {
+      "file": "Italy.lean",
+      "sha": "844dba1711d94671"
+    },
+    "Kanon.Italy.emtNet": {
+      "file": "Italy.lean",
+      "sha": "e9421bd9d21916b9"
+    },
+    "Kanon.Italy.emtPart": {
+      "file": "Italy.lean",
+      "sha": "f3998b95e5bc1609"
+    },
+    "Kanon.Italy.euroIn": {
+      "file": "Italy.lean",
+      "sha": "c0d143fc275e3872"
+    },
+    "Kanon.Italy.euroRedeem": {
+      "file": "Italy.lean",
+      "sha": "2070272944f75009"
+    },
+    "Kanon.Italy.euros": {
+      "file": "Italy.lean",
+      "sha": "dccecb85dee34575"
+    },
+    "Kanon.Italy.exactBase": {
+      "file": "Italy.lean",
+      "sha": "e66ddc818229ec34"
+    },
+    "Kanon.Italy.exactTax": {
+      "file": "Italy.lean",
+      "sha": "ab2ccd44c62f6ccd"
+    },
+    "Kanon.Italy.exchange": {
+      "file": "Italy.lean",
+      "sha": "e1239719a7e29a17"
+    },
+    "Kanon.Italy.finalPool": {
+      "file": "Italy.lean",
+      "sha": "28b914bca62625a9"
+    },
+    "Kanon.Italy.fuel": {
+      "file": "Italy.lean",
+      "sha": "d83f7ff67a4d8a65"
+    },
+    "Kanon.Italy.gots": {
+      "file": "Italy.lean",
+      "sha": "9a33acb1739a0337"
+    },
+    "Kanon.Italy.inAug": {
+      "file": "Italy.lean",
+      "sha": "df3eaabe2172a7c6"
+    },
+    "Kanon.Italy.instalments": {
+      "file": "Italy.lean",
+      "sha": "4b61d029fbaf2604"
+    },
+    "Kanon.Italy.isEuro": {
+      "file": "Italy.lean",
+      "sha": "e5cbcb392792f1ee"
+    },
+    "Kanon.Italy.itRate": {
+      "file": "Italy.lean",
+      "sha": "c95d89facbaf167f"
+    },
+    "Kanon.Italy.ivca": {
+      "file": "Italy.lean",
+      "sha": "28ebf4f66a39a1a2"
+    },
+    "Kanon.Italy.ivcaDue": {
+      "file": "Italy.lean",
+      "sha": "5077010d603fa7d6"
+    },
+    "Kanon.Italy.keep": {
+      "file": "Italy.lean",
+      "sha": "87e25784671175c4"
+    },
+    "Kanon.Italy.key": {
+      "file": "Italy.lean",
+      "sha": "88099d05362f6718"
+    },
+    "Kanon.Italy.kindOf": {
+      "file": "Italy.lean",
+      "sha": "3cb641221454d05f"
+    },
+    "Kanon.Italy.lowest": {
+      "file": "Italy.lean",
+      "sha": "783403c770349ec3"
+    },
+    "Kanon.Italy.maxNet": {
+      "file": "Italy.lean",
+      "sha": "9f0ff1cab9c42d03"
+    },
+    "Kanon.Italy.noEarlier": {
+      "file": "Italy.lean",
+      "sha": "ab75f26899ee2079"
+    },
+    "Kanon.Italy.nowCarried": {
+      "file": "Italy.lean",
+      "sha": "a465d6a419f81a86"
+    },
+    "Kanon.Italy.nowTax": {
+      "file": "Italy.lean",
+      "sha": "b5b6db7ea9c76af6"
+    },
+    "Kanon.Italy.off": {
+      "file": "Italy.lean",
+      "sha": "54aa849075495f8b"
+    },
+    "Kanon.Italy.oneKind": {
+      "file": "Italy.lean",
+      "sha": "9b490b91acbc1091"
+    },
+    "Kanon.Italy.origins": {
+      "file": "Italy.lean",
+      "sha": "461564dd7e05f494"
+    },
+    "Kanon.Italy.other33": {
+      "file": "Italy.lean",
+      "sha": "8b2d852411137aa8"
+    },
+    "Kanon.Italy.otherNet": {
+      "file": "Italy.lean",
+      "sha": "c6dea3c5bd26fdf6"
+    },
+    "Kanon.Italy.otherPart": {
+      "file": "Italy.lean",
+      "sha": "7ccc5a2a588a2724"
+    },
+    "Kanon.Italy.ownIn": {
+      "file": "Italy.lean",
+      "sha": "b047affd3b1d3fd2"
+    },
+    "Kanon.Italy.paidOf": {
+      "file": "Italy.lean",
+      "sha": "66eda4fa9e797ba2"
+    },
+    "Kanon.Italy.pickN": {
+      "file": "Italy.lean",
+      "sha": "2b07e37533d9ceda"
+    },
+    "Kanon.Italy.portion": {
+      "file": "Italy.lean",
+      "sha": "4ce2363c269de86a"
+    },
+    "Kanon.Italy.push": {
+      "file": "Italy.lean",
+      "sha": "d14351b279926804"
+    },
+    "Kanon.Italy.pushAll": {
+      "file": "Italy.lean",
+      "sha": "58ddb65262e9e16b"
+    },
+    "Kanon.Italy.rLeft": {
+      "file": "Italy.lean",
+      "sha": "07890f1c2f0c49c2"
+    },
+    "Kanon.Italy.rTax": {
+      "file": "Italy.lean",
+      "sha": "c3a9959e0ca334de"
+    },
+    "Kanon.Italy.rank": {
+      "file": "Italy.lean",
+      "sha": "8210abc99fc6076a"
+    },
+    "Kanon.Italy.rat": {
+      "file": "Italy.lean",
+      "sha": "c9689d8f8d280695"
+    },
+    "Kanon.Italy.run": {
+      "file": "Italy.lean",
+      "sha": "1f541b6ae8f079e4"
+    },
+    "Kanon.Italy.runYears": {
+      "file": "Italy.lean",
+      "sha": "6aed1bcbb4010fd5"
+    },
+    "Kanon.Italy.rwTotal": {
+      "file": "Italy.lean",
+      "sha": "d161c68ecb7dd1ad"
+    },
+    "Kanon.Italy.sameKind": {
+      "file": "Italy.lean",
+      "sha": "927a3cbe866c0265"
+    },
+    "Kanon.Italy.shownAt": {
+      "file": "Italy.lean",
+      "sha": "c3b61de859d2e502"
+    },
+    "Kanon.Italy.shownTax": {
+      "file": "Italy.lean",
+      "sha": "0b98e697780e703f"
+    },
+    "Kanon.Italy.sortPool": {
+      "file": "Italy.lean",
+      "sha": "2f6073055411d0a2"
+    },
+    "Kanon.Italy.split": {
+      "file": "Italy.lean",
+      "sha": "f88684744182f468"
+    },
+    "Kanon.Italy.splitForm": {
+      "file": "Italy.lean",
+      "sha": "d8769baaffb4597b"
+    },
+    "Kanon.Italy.splitMixed": {
+      "file": "Italy.lean",
+      "sha": "b147aef9abb4954c"
+    },
+    "Kanon.Italy.splitTax": {
+      "file": "Italy.lean",
+      "sha": "0711b42f832bec97"
+    },
+    "Kanon.Italy.step": {
+      "file": "Italy.lean",
+      "sha": "5cb9eb0de25b8125"
+    },
+    "Kanon.Italy.sumCost": {
+      "file": "Italy.lean",
+      "sha": "e365e5428574edca"
+    },
+    "Kanon.Italy.sumQty": {
+      "file": "Italy.lean",
+      "sha": "5c73713963e54698"
+    },
+    "Kanon.Italy.sumV": {
+      "file": "Italy.lean",
+      "sha": "9a535cfcf2f694f3"
+    },
+    "Kanon.Italy.take": {
+      "file": "Italy.lean",
+      "sha": "94d38e71cef3ad2e"
+    },
+    "Kanon.Italy.takeAll": {
+      "file": "Italy.lean",
+      "sha": "2cce8ae8a799cc7e"
+    },
+    "Kanon.Italy.tax2025": {
+      "file": "Italy.lean",
+      "sha": "2cadf44013d7fc3e"
+    },
+    "Kanon.Italy.taxOnSale": {
+      "file": "Italy.lean",
+      "sha": "f0a47f57db57c743"
+    },
+    "Kanon.Italy.threshold": {
+      "file": "Italy.lean",
+      "sha": "2d3b14554c05d782"
+    },
+    "Kanon.Italy.totalCost": {
+      "file": "Italy.lean",
+      "sha": "1d3725b8c77f6184"
+    },
+    "Kanon.Italy.usableIn": {
+      "file": "Italy.lean",
+      "sha": "3866a49a5d0d9d81"
+    },
+    "Kanon.Italy.use": {
+      "file": "Italy.lean",
+      "sha": "288fc7c467a386c2"
+    },
+    "Kanon.Italy.weekday": {
+      "file": "Italy.lean",
+      "sha": "583e481ee8746593"
+    },
+    "Kanon.Italy.withLateInterest": {
+      "file": "Italy.lean",
+      "sha": "0f8e5a66db78937e"
+    },
+    "Kanon.Italy.work": {
+      "file": "Italy.lean",
+      "sha": "9b59d0d6257cef04"
+    },
+    "Kanon.Italy.wt": {
+      "file": "Italy.lean",
+      "sha": "f9cadd72f7b6d309"
+    },
+    "Kanon.Italy.yGain": {
+      "file": "Italy.lean",
+      "sha": "471f4ccb7558fa77"
+    },
+    "Kanon.Italy.yLoss": {
+      "file": "Italy.lean",
+      "sha": "99c857cdc3eeb8e9"
+    },
+    "Kanon.Italy.yearNet": {
+      "file": "Italy.lean",
+      "sha": "13412743c469dc1f"
+    },
+    "Kanon.Italy.yearStep": {
+      "file": "Italy.lean",
+      "sha": "0c9d53ff7c4060f8"
+    },
+    "Kanon.Italy.yearTax": {
+      "file": "Italy.lean",
+      "sha": "9341e4585f1784ab"
+    },
+    "Kanon.Joined.fits": {
+      "file": "Joined.lean",
+      "sha": "797148c35cb1def9"
+    },
+    "Kanon.Joined.gave": {
+      "file": "Joined.lean",
+      "sha": "07ba80aae17e6195"
+    },
+    "Kanon.Joined.rest": {
+      "file": "Joined.lean",
+      "sha": "14e585f818df29a5"
+    },
+    "Kanon.Joined.share": {
+      "file": "Joined.lean",
+      "sha": "c3442725b4f9d99e"
+    },
+    "Kanon.Korea.deduction": {
+      "file": "Korea.lean",
+      "sha": "41ced857a1e969ff"
+    },
+    "Kanon.Korea.deemedCost": {
+      "file": "Korea.lean",
+      "sha": "ec183ba5072461f4"
+    },
+    "Kanon.Korea.saleTax": {
+      "file": "Korea.lean",
+      "sha": "3bee801dded24f39"
+    },
+    "Kanon.Korea.startYear": {
+      "file": "Korea.lean",
+      "sha": "db6842a43b4c06f3"
+    },
+    "Kanon.Korea.tax": {
+      "file": "Korea.lean",
+      "sha": "c7d433e5cbf35af7"
+    },
+    "Kanon.Ladder.calendarYear": {
+      "file": "Ladder.lean",
+      "sha": "e33bf0f020df5ddb"
+    },
+    "Kanon.Ladder.left": {
+      "file": "Ladder.lean",
+      "sha": "f15c201437b1cbbe"
+    },
+    "Kanon.Ladder.sold": {
+      "file": "Ladder.lean",
+      "sha": "ee3341139271b0f8"
+    },
+    "Kanon.Ladder.stepQty": {
+      "file": "Ladder.lean",
+      "sha": "a41fe65daa5618c5"
+    },
+    "Kanon.Ladder.total": {
+      "file": "Ladder.lean",
+      "sha": "13953bed5b93c0ed"
+    },
+    "Kanon.Ladder.ukTaxYear": {
+      "file": "Ladder.lean",
+      "sha": "afa5148a286c233c"
+    },
+    "Kanon.LookAhead.peak": {
+      "file": "LookAhead.lean",
+      "sha": "1414e05cc2f13486"
+    },
+    "Kanon.LookAhead.reached": {
+      "file": "LookAhead.lean",
+      "sha": "e758c76c88df8fb7"
+    },
+    "Kanon.Lots.Held": {
+      "file": "Lots.lean",
+      "sha": "86b867e5ba90c112"
+    },
+    "Kanon.Lots.Lot": {
+      "file": "Lots.lean",
+      "sha": "cdf80f60021e5f46"
+    },
+    "Kanon.Lots.Named": {
+      "file": "BridgeMove.lean",
+      "sha": "cbadc0016bbdb211"
+    },
+    "Kanon.Lots.matchOnce": {
+      "file": "Lots.lean",
+      "sha": "628c4c63d423d18d"
+    },
+    "Kanon.Lots.move": {
+      "file": "Lots.lean",
+      "sha": "c66ee992be02f2aa"
+    },
+    "Kanon.Lots.moveAs": {
+      "file": "BridgeMove.lean",
+      "sha": "2c458f050ef12d98"
+    },
+    "Kanon.Lots.sell": {
+      "file": "Lots.lean",
+      "sha": "da88eefcd6525f1e"
+    },
+    "Kanon.Lots.sliceCost": {
+      "file": "Lots.lean",
+      "sha": "2dacb03dbc3aa772"
+    },
+    "Kanon.Lots.totalCost": {
+      "file": "Lots.lean",
+      "sha": "c71565a851fea713"
+    },
+    "Kanon.Lots.totalQty": {
+      "file": "Lots.lean",
+      "sha": "d30883d2b9a593a4"
+    },
+    "Kanon.Matching.Pool": {
+      "file": "Matching.lean",
+      "sha": "a0b0ad8ce157d7b8"
+    },
+    "Kanon.Matching.avgSell": {
+      "file": "Matching.lean",
+      "sha": "aed67eaa562e3dad"
+    },
+    "Kanon.Matching.avgTake": {
+      "file": "Matching.lean",
+      "sha": "caa7aa9ee4740818"
+    },
+    "Kanon.Matching.sellSplit": {
+      "file": "Matching.lean",
+      "sha": "44e3f6a6bebb3561"
+    },
+    "Kanon.Methods.CLot": {
+      "file": "Methods.lean",
+      "sha": "9e9703cdbd9b2e42"
+    },
+    "Kanon.Methods.HighestFirst": {
+      "file": "Methods.lean",
+      "sha": "a1afaf61e0645074"
+    },
+    "Kanon.Methods.Method": {
+      "file": "Methods.lean",
+      "sha": "6bedb0eaebb8c0b1"
+    },
+    "Kanon.Methods.Order": {
+      "file": "Methods.lean",
+      "sha": "31292eeaa284f09a"
+    },
+    "Kanon.Methods.Sane": {
+      "file": "Methods.lean",
+      "sha": "7aa11b6d2137d6ca"
+    },
+    "Kanon.Methods.Valid": {
+      "file": "Methods.lean",
+      "sha": "45fbd541ed9b0620"
+    },
+    "Kanon.Methods.costOf": {
+      "file": "Methods.lean",
+      "sha": "c52d4872e7a877f2"
+    },
+    "Kanon.Methods.count": {
+      "file": "Methods.lean",
+      "sha": "b13a98d277b926dc"
+    },
+    "Kanon.Methods.methodFor": {
+      "file": "Methods.lean",
+      "sha": "154e0dbace66e89a"
+    },
+    "Kanon.Methods.recordsUntil": {
+      "file": "Methods.lean",
+      "sha": "16b04331e6561c7f"
+    },
+    "Kanon.Methods.taken": {
+      "file": "Methods.lean",
+      "sha": "81271271ccc01aa2"
+    },
+    "Kanon.MoveUnits.shareCost": {
+      "file": "MoveUnits.lean",
+      "sha": "051e957d2d3235cf"
+    },
+    "Kanon.Negligible.Pool": {
+      "file": "Negligible.lean",
+      "sha": "f73bcc027a0fd3b5"
+    },
+    "Kanon.Negligible.applyClaim": {
+      "file": "Negligible.lean",
+      "sha": "3b9d2362f1ced1eb"
+    },
+    "Kanon.Negligible.claim": {
+      "file": "Negligible.lean",
+      "sha": "c69b9b3e29f98290"
+    },
+    "Kanon.Negligible.sell": {
+      "file": "Negligible.lean",
+      "sha": "6b90c000961d57bf"
+    },
+    "Kanon.NgYears.run": {
+      "file": "NgYears.lean",
+      "sha": "7d2f29fa6feafb9d"
+    },
+    "Kanon.NgYears.year": {
+      "file": "NgYears.lean",
+      "sha": "d5dc6b01a36497ca"
+    },
+    "Kanon.Pay.Split": {
+      "file": "Payments.lean",
+      "sha": "f22a6daa18edd78c"
+    },
+    "Kanon.Pay.split": {
+      "file": "Payments.lean",
+      "sha": "c8132c36f955dded"
+    },
+    "Kanon.PoolCost.basis": {
+      "file": "PoolCost.lean",
+      "sha": "6df0fdd93ea0ca8f"
+    },
+    "Kanon.PoolCost.lotCost": {
+      "file": "PoolCost.lean",
+      "sha": "c54a4588d8e4ad89"
+    },
+    "Kanon.PoolMove.Pool": {
+      "file": "PoolMove.lean",
+      "sha": "f73bcc027a0fd3b5"
+    },
+    "Kanon.PoolMove.arrived": {
+      "file": "PoolMove.lean",
+      "sha": "a443a6e525523c97"
+    },
+    "Kanon.PoolMove.carried": {
+      "file": "PoolMove.lean",
+      "sha": "b050c3c4b28414cd"
+    },
+    "Kanon.PoolMove.left": {
+      "file": "PoolMove.lean",
+      "sha": "da7c8cd0cb524008"
+    },
+    "Kanon.PoolMove.taken": {
+      "file": "PoolMove.lean",
+      "sha": "bc7f10b6e3941ac5"
+    },
+    "Kanon.PriceImpact.denom": {
+      "file": "PriceImpact.lean",
+      "sha": "2fec0a1d57e1a3b8"
+    },
+    "Kanon.PriceImpact.payout": {
+      "file": "PriceImpact.lean",
+      "sha": "80c53e1043190ffe"
+    },
+    "Kanon.Ranking.Route": {
+      "file": "Ranking.lean",
+      "sha": "192618b46a25cb7b"
+    },
+    "Kanon.Ranking.le": {
+      "file": "Ranking.lean",
+      "sha": "7cbfa26931d9fa08"
+    },
+    "Kanon.Ranking.rank": {
+      "file": "Ranking.lean",
+      "sha": "bb379538983e8c14"
+    },
+    "Kanon.Reference.JpTrade": {
+      "file": "Reference.lean",
+      "sha": "3cc996f9a85eeae6"
+    },
+    "Kanon.Reference.Sale": {
+      "file": "Reference.lean",
+      "sha": "3db1e7882386760e"
+    },
+    "Kanon.Reference.UkDay": {
+      "file": "Reference.lean",
+      "sha": "bf9686c7318521a1"
+    },
+    "Kanon.Reference.UkOut": {
+      "file": "Reference.lean",
+      "sha": "292ae42af1a0567d"
+    },
+    "Kanon.Reference.UsSchedule": {
+      "file": "Reference.lean",
+      "sha": "07ab385e53da94c4"
+    },
+    "Kanon.Reference.ZaYear": {
+      "file": "Reference.lean",
+      "sha": "8a9efca430da6f6f"
+    },
+    "Kanon.Reference.bandBp": {
+      "file": "Reference.lean",
+      "sha": "eaef43374be9de41"
+    },
+    "Kanon.Reference.brMonthBp": {
+      "file": "Reference.lean",
+      "sha": "b3d7f4e6697d55cd"
+    },
+    "Kanon.Reference.darfPay": {
+      "file": "Reference.lean",
+      "sha": "7d1afca6888c5817"
+    },
+    "Kanon.Reference.exemptCents": {
+      "file": "Reference.lean",
+      "sha": "070daf22a18c509b"
+    },
+    "Kanon.Reference.gainsTax": {
+      "file": "Reference.lean",
+      "sha": "1c7b6d222d196865"
+    },
+    "Kanon.Reference.jpMoving": {
+      "file": "Reference.lean",
+      "sha": "2a2bb7972d79dea7"
+    },
+    "Kanon.Reference.jpTotal": {
+      "file": "Reference.lean",
+      "sha": "4d1af19580ba4036"
+    },
+    "Kanon.Reference.ngBrackets": {
+      "file": "Reference.lean",
+      "sha": "b3156219a5abfd44"
+    },
+    "Kanon.Reference.ngGainKobo": {
+      "file": "Reference.lean",
+      "sha": "7ed4e2e8a42fb77b"
+    },
+    "Kanon.Reference.ngTaxBp": {
+      "file": "Reference.lean",
+      "sha": "7403a562775da384"
+    },
+    "Kanon.Reference.ordinaryBp": {
+      "file": "Reference.lean",
+      "sha": "be52116f736709a8"
+    },
+    "Kanon.Reference.regularBp": {
+      "file": "Reference.lean",
+      "sha": "8573409ce07d198d"
+    },
+    "Kanon.Reference.thBrackets": {
+      "file": "Reference.lean",
+      "sha": "0455bb8e3ba0f5b7"
+    },
+    "Kanon.Reference.thTaxBp": {
+      "file": "Reference.lean",
+      "sha": "08885e5646c609dd"
+    },
+    "Kanon.Reference.total": {
+      "file": "Reference.lean",
+      "sha": "eaf1f7506da78574"
+    },
+    "Kanon.Reference.totalValue": {
+      "file": "Reference.lean",
+      "sha": "729c7dc340392112"
+    },
+    "Kanon.Reference.ukMatch": {
+      "file": "Reference.lean",
+      "sha": "efec43c04a93f2c1"
+    },
+    "Kanon.Reference.usBp": {
+      "file": "Reference.lean",
+      "sha": "1e82e6a1beef9f52"
+    },
+    "Kanon.Reference.zaYear": {
+      "file": "Reference.lean",
+      "sha": "8b331a1ea19f62cd"
+    },
+    "Kanon.Rotation.Swap": {
+      "file": "Rotation.lean",
+      "sha": "602a2bcd84666bf4"
+    },
+    "Kanon.Rotation.newCost": {
+      "file": "Rotation.lean",
+      "sha": "4722e4abe73a286a"
+    },
+    "Kanon.Rotation.parts": {
+      "file": "Rotation.lean",
+      "sha": "264ed07105d631cc"
+    },
+    "Kanon.Rotation.proceeds": {
+      "file": "Rotation.lean",
+      "sha": "9beebc5343f11af4"
+    },
+    "Kanon.Rotation.sum": {
+      "file": "Rotation.lean",
+      "sha": "44fd8e1ba3e6d67f"
+    },
+    "Kanon.Rounding.halfUp": {
+      "file": "Rounding.lean",
+      "sha": "f2332f5136e31543"
+    },
+    "Kanon.Rounding.up": {
+      "file": "Rounding.lean",
+      "sha": "95155555007f1e4c"
+    },
+    "Kanon.Simulator.variable Simulator": {
+      "file": "Simulator.lean",
+      "sha": "1c722301a109e1fd"
+    },
+    "Kanon.Spain.Band": {
+      "file": "Spain.lean",
+      "sha": "d767c6df0e2219e1"
+    },
+    "Kanon.Spain.Buy": {
+      "file": "Spain.lean",
+      "sha": "cab633ecca705b7f"
+    },
+    "Kanon.Spain.Entry": {
+      "file": "Spain.lean",
+      "sha": "d01ef82066da34b6"
+    },
+    "Kanon.Spain.Good": {
+      "file": "Spain.lean",
+      "sha": "ec3d0f466f68dc07"
+    },
+    "Kanon.Spain.Inv1": {
+      "file": "Spain.lean",
+      "sha": "ab618520e23b8181"
+    },
+    "Kanon.Spain.Inv1b": {
+      "file": "Spain.lean",
+      "sha": "176784955960f81d"
+    },
+    "Kanon.Spain.Inv2": {
+      "file": "Spain.lean",
+      "sha": "dfbc4c65dc925542"
+    },
+    "Kanon.Spain.IsCents": {
+      "file": "Spain.lean",
+      "sha": "eb25f1fdf7655eba"
+    },
+    "Kanon.Spain.Kept": {
+      "file": "Spain.lean",
+      "sha": "8a1b32ed7f10d761"
+    },
+    "Kanon.Spain.Kind": {
+      "file": "Spain.lean",
+      "sha": "7419710d7baecf50"
+    },
+    "Kanon.Spain.Later": {
+      "file": "Spain.lean",
+      "sha": "d435197d4f2cbbe8"
+    },
+    "Kanon.Spain.Like": {
+      "file": "Spain.lean",
+      "sha": "125f80f8c21e2293"
+    },
+    "Kanon.Spain.Line": {
+      "file": "Spain.lean",
+      "sha": "ed0a92af651505a1"
+    },
+    "Kanon.Spain.Loss": {
+      "file": "Spain.lean",
+      "sha": "c6d034256b8b2335"
+    },
+    "Kanon.Spain.Lot": {
+      "file": "Spain.lean",
+      "sha": "d8c811020d3eb8f9"
+    },
+    "Kanon.Spain.Out": {
+      "file": "Spain.lean",
+      "sha": "7b7c6a9f59bc56af"
+    },
+    "Kanon.Spain.Part": {
+      "file": "Spain.lean",
+      "sha": "5603bd286489c597"
+    },
+    "Kanon.Spain.Pending": {
+      "file": "Spain.lean",
+      "sha": "8a611ccf2f0f68a6"
+    },
+    "Kanon.Spain.Permuta.Book": {
+      "file": "SpainPermuta.lean",
+      "sha": "89e3033a030f51b0"
+    },
+    "Kanon.Spain.Permuta.Change": {
+      "file": "SpainPermuta.lean",
+      "sha": "be7143f339dd07a0"
+    },
+    "Kanon.Spain.Permuta.Ev": {
+      "file": "SpainPermuta.lean",
+      "sha": "f58c307e82ebc5ad"
+    },
+    "Kanon.Spain.Permuta.HL": {
+      "file": "SpainPermuta.lean",
+      "sha": "a0f8f61719e9670a"
+    },
+    "Kanon.Spain.Permuta.Nonneg": {
+      "file": "SpainPermuta.lean",
+      "sha": "f06d5c2438f43bd7"
+    },
+    "Kanon.Spain.Permuta.Only": {
+      "file": "SpainPermuta.lean",
+      "sha": "1686d202af3d9d75"
+    },
+    "Kanon.Spain.Permuta.Tag": {
+      "file": "SpainPermuta.lean",
+      "sha": "133827da1c152128"
+    },
+    "Kanon.Spain.Permuta.Whole": {
+      "file": "SpainPermuta.lean",
+      "sha": "a62b675ab74c35d6"
+    },
+    "Kanon.Spain.Permuta.apply": {
+      "file": "SpainPermuta.lean",
+      "sha": "a0eab1a9d591d490"
+    },
+    "Kanon.Spain.Permuta.bridgeEvents": {
+      "file": "SpainPermuta.lean",
+      "sha": "8e08300cf9232f58"
+    },
+    "Kanon.Spain.Permuta.carry": {
+      "file": "SpainPermuta.lean",
+      "sha": "7cf8ecc90710ae3e"
+    },
+    "Kanon.Spain.Permuta.chainGains": {
+      "file": "SpainPermuta.lean",
+      "sha": "c25b37efed836295"
+    },
+    "Kanon.Spain.Permuta.ethBook": {
+      "file": "SpainPermuta.lean",
+      "sha": "7443d8d1aa56e47a"
+    },
+    "Kanon.Spain.Permuta.fifoCost": {
+      "file": "SpainPermuta.lean",
+      "sha": "843a06cf3feb958e"
+    },
+    "Kanon.Spain.Permuta.gain": {
+      "file": "SpainPermuta.lean",
+      "sha": "3550f41568f1d330"
+    },
+    "Kanon.Spain.Permuta.heldLots": {
+      "file": "SpainPermuta.lean",
+      "sha": "eae2e52a3852f0af"
+    },
+    "Kanon.Spain.Permuta.keyAt": {
+      "file": "SpainPermuta.lean",
+      "sha": "df0b3e936f012bcb"
+    },
+    "Kanon.Spain.Permuta.lastCost": {
+      "file": "SpainPermuta.lean",
+      "sha": "5314c83a37f08cad"
+    },
+    "Kanon.Spain.Permuta.newCost": {
+      "file": "SpainPermuta.lean",
+      "sha": "9afae37fe4e825d7"
+    },
+    "Kanon.Spain.Permuta.newLot": {
+      "file": "SpainPermuta.lean",
+      "sha": "4dfc88c67f85402a"
+    },
+    "Kanon.Spain.Permuta.offSale": {
+      "file": "SpainPermuta.lean",
+      "sha": "e220bed4f0cbcc85"
+    },
+    "Kanon.Spain.Permuta.oldestFirst": {
+      "file": "SpainPermuta.lean",
+      "sha": "97b1a2cb21fd75da"
+    },
+    "Kanon.Spain.Permuta.pricedFlag": {
+      "file": "SpainPermuta.lean",
+      "sha": "a4c62f4d19bc0add"
+    },
+    "Kanon.Spain.Permuta.proceeds": {
+      "file": "SpainPermuta.lean",
+      "sha": "9d8332efe14a4ff6"
+    },
+    "Kanon.Spain.Permuta.releaseAll": {
+      "file": "SpainPermuta.lean",
+      "sha": "8762578dde96690f"
+    },
+    "Kanon.Spain.Permuta.rowsOf": {
+      "file": "SpainPermuta.lean",
+      "sha": "5f707397fbd34f57"
+    },
+    "Kanon.Spain.Permuta.run": {
+      "file": "SpainPermuta.lean",
+      "sha": "364dc176c40f706f"
+    },
+    "Kanon.Spain.Permuta.sameTxPermuta": {
+      "file": "SpainPermuta.lean",
+      "sha": "46f56ddd644f4427"
+    },
+    "Kanon.Spain.Permuta.sumQ": {
+      "file": "SpainPermuta.lean",
+      "sha": "fde3efa88a3f83bf"
+    },
+    "Kanon.Spain.Permuta.swapTotal": {
+      "file": "SpainPermuta.lean",
+      "sha": "2402d19f127d1be5"
+    },
+    "Kanon.Spain.Permuta.takeL": {
+      "file": "SpainPermuta.lean",
+      "sha": "f902446f76b71a35"
+    },
+    "Kanon.Spain.Permuta.toEvents": {
+      "file": "SpainPermuta.lean",
+      "sha": "ece7e5ef25b320ff"
+    },
+    "Kanon.Spain.Permuta.worth": {
+      "file": "SpainPermuta.lean",
+      "sha": "fda6fd8e09d47e5d"
+    },
+    "Kanon.Spain.Ph1": {
+      "file": "Spain.lean",
+      "sha": "22993bd0b99cf171"
+    },
+    "Kanon.Spain.Pick": {
+      "file": "Spain.lean",
+      "sha": "3bdbe3d0aca87706"
+    },
+    "Kanon.Spain.Reach": {
+      "file": "Spain.lean",
+      "sha": "56b173c77c6f14ac"
+    },
+    "Kanon.Spain.SaleOfLot": {
+      "file": "Spain.lean",
+      "sha": "4c29198c1a1e7127"
+    },
+    "Kanon.Spain.Scope": {
+      "file": "Spain.lean",
+      "sha": "6b5bf05974212df5"
+    },
+    "Kanon.Spain.Sorted": {
+      "file": "Spain.lean",
+      "sha": "dbf72fd49da7d1cf"
+    },
+    "Kanon.Spain.St": {
+      "file": "Spain.lean",
+      "sha": "1ec5531821ff7c63"
+    },
+    "Kanon.Spain.St.own": {
+      "file": "Spain.lean",
+      "sha": "9323e91a4dd03bc5"
+    },
+    "Kanon.Spain.St.used": {
+      "file": "Spain.lean",
+      "sha": "9e40ff2b3dd7bdfb"
+    },
+    "Kanon.Spain.W1": {
+      "file": "Spain.lean",
+      "sha": "7fe377dac8294549"
+    },
+    "Kanon.Spain.W2": {
+      "file": "Spain.lean",
+      "sha": "8932d23cfbb855f5"
+    },
+    "Kanon.Spain.WF": {
+      "file": "Spain.lean",
+      "sha": "adb9bc76ea9d4fec"
+    },
+    "Kanon.Spain.YearOut": {
+      "file": "Spain.lean",
+      "sha": "50cd93b819499c1a"
+    },
+    "Kanon.Spain.add": {
+      "file": "Spain.lean",
+      "sha": "e6bbcdc45495546d"
+    },
+    "Kanon.Spain.bandTax": {
+      "file": "Spain.lean",
+      "sha": "2e42d1d1c5d5ce74"
+    },
+    "Kanon.Spain.basisAt": {
+      "file": "Spain.lean",
+      "sha": "2f1a794da0c88190"
+    },
+    "Kanon.Spain.before": {
+      "file": "Spain.lean",
+      "sha": "d68cde6896c0b46e"
+    },
+    "Kanon.Spain.bookKey": {
+      "file": "Spain.lean",
+      "sha": "7e648045e4d3fc24"
+    },
+    "Kanon.Spain.box1807": {
+      "file": "Spain.lean",
+      "sha": "36a51b09fa4b464f"
+    },
+    "Kanon.Spain.box1808": {
+      "file": "Spain.lean",
+      "sha": "f92451fe236802fa"
+    },
+    "Kanon.Spain.box1813": {
+      "file": "Spain.lean",
+      "sha": "3ce2064ffc3ad32b"
+    },
+    "Kanon.Spain.box1814": {
+      "file": "Spain.lean",
+      "sha": "0c3b0795864d4af1"
+    },
+    "Kanon.Spain.cents": {
+      "file": "Spain.lean",
+      "sha": "6c97f036fdb5d7be"
+    },
+    "Kanon.Spain.centsUp": {
+      "file": "Spain.lean",
+      "sha": "fad1206c55f85bf1"
+    },
+    "Kanon.Spain.costAt": {
+      "file": "Spain.lean",
+      "sha": "38e0803c148a277e"
+    },
+    "Kanon.Spain.count": {
+      "file": "Spain.lean",
+      "sha": "a6c8451a882a3633"
+    },
+    "Kanon.Spain.counted": {
+      "file": "Spain.lean",
+      "sha": "030cd7a75c92656e"
+    },
+    "Kanon.Spain.countsFrom": {
+      "file": "Spain.lean",
+      "sha": "1a14dd68799d6a69"
+    },
+    "Kanon.Spain.crossBlocked": {
+      "file": "Spain.lean",
+      "sha": "e6432cd26489d87c"
+    },
+    "Kanon.Spain.crossRate": {
+      "file": "Spain.lean",
+      "sha": "88df303bd546a90f"
+    },
+    "Kanon.Spain.crossStep": {
+      "file": "Spain.lean",
+      "sha": "8577ca719f04a216"
+    },
+    "Kanon.Spain.cutOf": {
+      "file": "Spain.lean",
+      "sha": "47dd48295a18dc58"
+    },
+    "Kanon.Spain.earlier": {
+      "file": "Spain.lean",
+      "sha": "80a5049e3165ff22"
+    },
+    "Kanon.Spain.eligible": {
+      "file": "Spain.lean",
+      "sha": "8eb0e4a1894a367c"
+    },
+    "Kanon.Spain.entries": {
+      "file": "Spain.lean",
+      "sha": "650fc6be5acdd19d"
+    },
+    "Kanon.Spain.evSum": {
+      "file": "Spain.lean",
+      "sha": "1c34adf1ff000ce8"
+    },
+    "Kanon.Spain.gotOf": {
+      "file": "Spain.lean",
+      "sha": "eb4100d3b3ed92fc"
+    },
+    "Kanon.Spain.gpOf": {
+      "file": "Spain.lean",
+      "sha": "c61f54962517bce2"
+    },
+    "Kanon.Spain.held": {
+      "file": "Spain.lean",
+      "sha": "34c12a5bea6838b6"
+    },
+    "Kanon.Spain.heldAt": {
+      "file": "Spain.lean",
+      "sha": "70f4410926a4908b"
+    },
+    "Kanon.Spain.key": {
+      "file": "Spain.lean",
+      "sha": "375791a6fe4c88ba"
+    },
+    "Kanon.Spain.kindSum": {
+      "file": "Spain.lean",
+      "sha": "b8efd96ae1ebb97e"
+    },
+    "Kanon.Spain.leftOf": {
+      "file": "Spain.lean",
+      "sha": "7e70feb093dc0f70"
+    },
+    "Kanon.Spain.limitOf": {
+      "file": "Spain.lean",
+      "sha": "859d2192b5503e1f"
+    },
+    "Kanon.Spain.matchLoss": {
+      "file": "Spain.lean",
+      "sha": "e0d193bc89f3b419"
+    },
+    "Kanon.Spain.move": {
+      "file": "Spain.lean",
+      "sha": "8ec5e539bd350304"
+    },
+    "Kanon.Spain.negPart": {
+      "file": "Spain.lean",
+      "sha": "bd9e85dee85502b0"
+    },
+    "Kanon.Spain.newPending": {
+      "file": "Spain.lean",
+      "sha": "3345f6dc5baacd67"
+    },
+    "Kanon.Spain.ownStep": {
+      "file": "Spain.lean",
+      "sha": "63fe1ba80af42b94"
+    },
+    "Kanon.Spain.part": {
+      "file": "Spain.lean",
+      "sha": "9432b1465877cfe3"
+    },
+    "Kanon.Spain.pass": {
+      "file": "Spain.lean",
+      "sha": "367a4ae4f3541d6f"
+    },
+    "Kanon.Spain.passes": {
+      "file": "Spain.lean",
+      "sha": "bafbcff9d87035a4"
+    },
+    "Kanon.Spain.phase1": {
+      "file": "Spain.lean",
+      "sha": "fd9fd8535ed43bca"
+    },
+    "Kanon.Spain.preYear": {
+      "file": "Spain.lean",
+      "sha": "8e2abcb8f266e93e"
+    },
+    "Kanon.Spain.psum": {
+      "file": "Spain.lean",
+      "sha": "558597b0e68eb616"
+    },
+    "Kanon.Spain.put": {
+      "file": "Spain.lean",
+      "sha": "fac234177229df86"
+    },
+    "Kanon.Spain.release": {
+      "file": "Spain.lean",
+      "sha": "7b25338f7e946a81"
+    },
+    "Kanon.Spain.releasedLine": {
+      "file": "Spain.lean",
+      "sha": "fca9f7de5a719126"
+    },
+    "Kanon.Spain.releasedOf": {
+      "file": "Spain.lean",
+      "sha": "5b2362c3e628c790"
+    },
+    "Kanon.Spain.result": {
+      "file": "Spain.lean",
+      "sha": "f67b8d36e8b63bdf"
+    },
+    "Kanon.Spain.run": {
+      "file": "Spain.lean",
+      "sha": "dbc873179eb019db"
+    },
+    "Kanon.Spain.sale": {
+      "file": "Spain.lean",
+      "sha": "769aa020a301f07c"
+    },
+    "Kanon.Spain.sameList": {
+      "file": "Spain.lean",
+      "sha": "ab4141ae3803f90b"
+    },
+    "Kanon.Spain.savings": {
+      "file": "Spain.lean",
+      "sha": "313de37bb5c15d35"
+    },
+    "Kanon.Spain.savingsTax": {
+      "file": "Spain.lean",
+      "sha": "63bffa3b61ff0c9a"
+    },
+    "Kanon.Spain.scale": {
+      "file": "Spain.lean",
+      "sha": "315ccdbcf5f5bf1e"
+    },
+    "Kanon.Spain.scaled": {
+      "file": "Spain.lean",
+      "sha": "5e1bfc05e661a052"
+    },
+    "Kanon.Spain.sell": {
+      "file": "Spain.lean",
+      "sha": "19b9e211c558d693"
+    },
+    "Kanon.Spain.start": {
+      "file": "Spain.lean",
+      "sha": "85a088337acaf218"
+    },
+    "Kanon.Spain.takeAt": {
+      "file": "Spain.lean",
+      "sha": "bf7ec14f1a4fa88e"
+    },
+    "Kanon.Spain.takeCrossGp": {
+      "file": "Spain.lean",
+      "sha": "e1dd402aeb6f96ea"
+    },
+    "Kanon.Spain.takeCrossRcm": {
+      "file": "Spain.lean",
+      "sha": "b1daa710f25d466b"
+    },
+    "Kanon.Spain.takeOwn": {
+      "file": "Spain.lean",
+      "sha": "b4aab785299297cc"
+    },
+    "Kanon.Spain.taxOnSale": {
+      "file": "Spain.lean",
+      "sha": "bccfffbeaf018246"
+    },
+    "Kanon.Spain.totalCost": {
+      "file": "Spain.lean",
+      "sha": "c3517ba4341c1007"
+    },
+    "Kanon.Spain.transfer": {
+      "file": "Spain.lean",
+      "sha": "f23f4299643c23c9"
+    },
+    "Kanon.Spain.waiting": {
+      "file": "Spain.lean",
+      "sha": "5c4e02e91c6400af"
+    },
+    "Kanon.Spain.wash": {
+      "file": "Spain.lean",
+      "sha": "e9eca7a2b61978c9"
+    },
+    "Kanon.Spain.washLoss": {
+      "file": "Spain.lean",
+      "sha": "046566dd811d6b48"
+    },
+    "Kanon.Spain.washSale": {
+      "file": "Spain.lean",
+      "sha": "6de9ef9c703adddf"
+    },
+    "Kanon.Spain.window": {
+      "file": "Spain.lean",
+      "sha": "f8d359c263148173"
+    },
+    "Kanon.Spain.wrapIn": {
+      "file": "Spain.lean",
+      "sha": "cc2e7eabaa4a701b"
+    },
+    "Kanon.Spain.wrapPicks": {
+      "file": "Spain.lean",
+      "sha": "00ea60f066a6a91d"
+    },
+    "Kanon.Spain.wrapSlices": {
+      "file": "Spain.lean",
+      "sha": "b3587ef826fed148"
+    },
+    "Kanon.Spain.yearAfter": {
+      "file": "Spain.lean",
+      "sha": "9a6410e8ac30a0e7"
+    },
+    "Kanon.Spain.yearOf": {
+      "file": "Spain.lean",
+      "sha": "b9dc7e446c7c2aad"
+    },
+    "Kanon.Spain.yearStep": {
+      "file": "Spain.lean",
+      "sha": "698839ebfdc32216"
+    },
+    "Kanon.Spain.yearTax": {
+      "file": "Spain.lean",
+      "sha": "6d52d1db6e8df725"
+    },
+    "Kanon.Split.candidates": {
+      "file": "Split.lean",
+      "sha": "12162efa4457ca03"
+    },
+    "Kanon.Split.pick": {
+      "file": "Split.lean",
+      "sha": "45651f5635a48060"
+    },
+    "Kanon.Split.prorata": {
+      "file": "Split.lean",
+      "sha": "e1252a5a9283e04f"
+    },
+    "Kanon.Split.shown": {
+      "file": "Split.lean",
+      "sha": "502dd7b2335c3299"
+    },
+    "Kanon.Split.sold": {
+      "file": "Split.lean",
+      "sha": "4cb90d74a14005cd"
+    },
+    "Kanon.Spread.chunks": {
+      "file": "Spread.lean",
+      "sha": "57c4e82f707f9858"
+    },
+    "Kanon.Spread.first": {
+      "file": "Spread.lean",
+      "sha": "b282be52e79c4597"
+    },
+    "Kanon.Spread.plan": {
+      "file": "Spread.lean",
+      "sha": "c645e36eecb8f30d"
+    },
+    "Kanon.StockToken.added": {
+      "file": "StockToken.lean",
+      "sha": "b10cc29f09db4dac"
+    },
+    "Kanon.StockToken.feedPrice": {
+      "file": "StockToken.lean",
+      "sha": "33e7cd8eec9b6426"
+    },
+    "Kanon.StockToken.shares": {
+      "file": "StockToken.lean",
+      "sha": "76d38db56e04dca3"
+    },
+    "Kanon.StockToken.value": {
+      "file": "StockToken.lean",
+      "sha": "f87ffec97e344163"
+    },
+    "Kanon.Tightened.Buy": {
+      "file": "Tightened.lean",
+      "sha": "67c10e1a699f9089"
+    },
+    "Kanon.Tightened.Date": {
+      "file": "Tightened.lean",
+      "sha": "84c8d77af39f120f"
+    },
+    "Kanon.Tightened.Date.Before": {
+      "file": "Tightened.lean",
+      "sha": "edb263cad3bae942"
+    },
+    "Kanon.Tightened.Date.OnOrBefore": {
+      "file": "Tightened.lean",
+      "sha": "d1b80271a9e6483e"
+    },
+    "Kanon.Tightened.Kind": {
+      "file": "Tightened.lean",
+      "sha": "1ded03d24f7433c8"
+    },
+    "Kanon.Tightened.SortedByDate": {
+      "file": "Tightened.lean",
+      "sha": "cdac1cef0eeb59b4"
+    },
+    "Kanon.Tightened.TAnswer": {
+      "file": "Tightened.lean",
+      "sha": "fe72c6acceb596f6"
+    },
+    "Kanon.Tightened.UkDay": {
+      "file": "Tightened.lean",
+      "sha": "73ae42e5540e2d6e"
+    },
+    "Kanon.Tightened.UkSale": {
+      "file": "Tightened.lean",
+      "sha": "bd65bb44b6d2eaf9"
+    },
+    "Kanon.Tightened.UkState": {
+      "file": "Tightened.lean",
+      "sha": "ccc4e23f6c54b2db"
+    },
+    "Kanon.Tightened.admissible": {
+      "file": "Tightened.lean",
+      "sha": "287dbbe4378e8583"
+    },
+    "Kanon.Tightened.anniversary": {
+      "file": "Tightened.lean",
+      "sha": "f45068e2397e584b"
+    },
+    "Kanon.Tightened.avgQtySafe": {
+      "file": "Tightened.lean",
+      "sha": "2f2974f2b6b26060"
+    },
+    "Kanon.Tightened.avgSellSafe": {
+      "file": "Tightened.lean",
+      "sha": "ef2838b23985971c"
+    },
+    "Kanon.Tightened.avgTakeSafe": {
+      "file": "Tightened.lean",
+      "sha": "02a203e40d788905"
+    },
+    "Kanon.Tightened.buyCost": {
+      "file": "Tightened.lean",
+      "sha": "9038a69648f4470e"
+    },
+    "Kanon.Tightened.buyCostSum": {
+      "file": "Tightened.lean",
+      "sha": "0987c637e1414fdf"
+    },
+    "Kanon.Tightened.buyQty": {
+      "file": "Tightened.lean",
+      "sha": "69e5660f8eadaa3c"
+    },
+    "Kanon.Tightened.byDate": {
+      "file": "Tightened.lean",
+      "sha": "07345045e29f0ae3"
+    },
+    "Kanon.Tightened.checkT": {
+      "file": "Tightened.lean",
+      "sha": "8e482fc38f827304"
+    },
+    "Kanon.Tightened.costSum": {
+      "file": "Tightened.lean",
+      "sha": "0f9eb6a6dc82ce4e"
+    },
+    "Kanon.Tightened.displayT": {
+      "file": "Tightened.lean",
+      "sha": "9966da7d9ffa9655"
+    },
+    "Kanon.Tightened.fallbackT": {
+      "file": "Tightened.lean",
+      "sha": "0edb33e8e5686d53"
+    },
+    "Kanon.Tightened.forAgentT": {
+      "file": "Tightened.lean",
+      "sha": "372d33a9bb884d5b"
+    },
+    "Kanon.Tightened.freeT": {
+      "file": "Tightened.lean",
+      "sha": "a60b0720629fdcce"
+    },
+    "Kanon.Tightened.heldOverYear": {
+      "file": "Tightened.lean",
+      "sha": "874a0b6dbbf8654a"
+    },
+    "Kanon.Tightened.instance Tightened": {
+      "file": "Tightened.lean",
+      "sha": "fe872b97ac31da5f"
+    },
+    "Kanon.Tightened.instance Tightened (2)": {
+      "file": "Tightened.lean",
+      "sha": "1acb035453a7d4ae"
+    },
+    "Kanon.Tightened.matched": {
+      "file": "Tightened.lean",
+      "sha": "eccbe046f1a5b2cd"
+    },
+    "Kanon.Tightened.prorataPools": {
+      "file": "Tightened.lean",
+      "sha": "87dbf562e652995f"
+    },
+    "Kanon.Tightened.qtyOf": {
+      "file": "Tightened.lean",
+      "sha": "42ed39111126b061"
+    },
+    "Kanon.Tightened.respondT": {
+      "file": "Tightened.lean",
+      "sha": "2cd1a46d0dc34f69"
+    },
+    "Kanon.Tightened.safePlan": {
+      "file": "Tightened.lean",
+      "sha": "43682f14312318f4"
+    },
+    "Kanon.Tightened.sellByDate": {
+      "file": "Tightened.lean",
+      "sha": "d1b8c14902391d5d"
+    },
+    "Kanon.Tightened.shownPools": {
+      "file": "Tightened.lean",
+      "sha": "5234425bff12b885"
+    },
+    "Kanon.Tightened.sourcedT": {
+      "file": "Tightened.lean",
+      "sha": "1da27552d0c74449"
+    },
+    "Kanon.Tightened.staleT": {
+      "file": "Tightened.lean",
+      "sha": "1f1eca269ec2f36c"
+    },
+    "Kanon.Tightened.sumBy": {
+      "file": "Tightened.lean",
+      "sha": "34119c118aee0ce9"
+    },
+    "Kanon.Tightened.sumI": {
+      "file": "Tightened.lean",
+      "sha": "ec323d268dcfe017"
+    },
+    "Kanon.Tightened.takeC": {
+      "file": "Tightened.lean",
+      "sha": "8c7d3ff8739c0001"
+    },
+    "Kanon.Tightened.ukRun": {
+      "file": "Tightened.lean",
+      "sha": "34e2de17b08de968"
+    },
+    "Kanon.Tightened.ukStep": {
+      "file": "Tightened.lean",
+      "sha": "d6ad8cb9e6762f62"
+    },
+    "Kanon.Tightened.usedLen": {
+      "file": "Tightened.lean",
+      "sha": "292d8b4e5e1d11b8"
+    },
+    "Kanon.Tightened.validB": {
+      "file": "Tightened.lean",
+      "sha": "03106676d6deb3db"
+    },
+    "Kanon.UkMatch.Sale": {
+      "file": "UkMatch.lean",
+      "sha": "65c4dfea2d1d6e34"
+    },
+    "Kanon.UkMatch.matchSale": {
+      "file": "UkMatch.lean",
+      "sha": "03bc8b627f4d7637"
+    },
+    "Kanon.UkMatch.poolCost": {
+      "file": "UkMatch.lean",
+      "sha": "f3e5af7ba8e9ef3e"
+    },
+    "Kanon.UkMatch.take": {
+      "file": "UkMatch.lean",
+      "sha": "7ec1039dff7fc180"
+    },
+    "Kanon.UkMatch.total": {
+      "file": "UkMatch.lean",
+      "sha": "8876d9b837a6407d"
+    },
+    "Kanon.UkRateChange.hmrc": {
+      "file": "UkRateChange.lean",
+      "sha": "fbefab8ca16d4b89"
+    },
+    "Kanon.UkRateChange.tax": {
+      "file": "UkRateChange.lean",
+      "sha": "150cfce06f4cefd1"
+    },
+    "Kanon.Unconfirmed.confirmedLoss": {
+      "file": "Unconfirmed.lean",
+      "sha": "6a909e54eeaf7111"
+    },
+    "Kanon.Unconfirmed.counted": {
+      "file": "Unconfirmed.lean",
+      "sha": "7ad546285ad124ce"
+    },
+    "Kanon.Unconfirmed.plain": {
+      "file": "Unconfirmed.lean",
+      "sha": "887ef40c033f835e"
+    },
+    "Kanon.Unconfirmed.total": {
+      "file": "Unconfirmed.lean",
+      "sha": "23ddd8ec1c4c3f97"
+    },
+    "Kanon.Years.run": {
+      "file": "Years.lean",
+      "sha": "7a78205bec8fe4da"
+    },
+    "Kanon.Years.variable Years": {
+      "file": "Years.lean",
+      "sha": "034d6b3f04a8583a"
+    },
+    "Kanon.ZaTrader.afterExclusion": {
+      "file": "ZaTrader.lean",
+      "sha": "758f292ae26a224f"
+    },
+    "Kanon.ZaTrader.investorTaxable": {
+      "file": "ZaTrader.lean",
+      "sha": "72e94df22664245c"
+    },
+    "Kanon.ZaTrader.traderTaxable": {
+      "file": "ZaTrader.lean",
+      "sha": "7f68801a10949d1f"
+    }
+  },
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -953,6 +3875,102 @@
       "file": "Germany.lean",
       "sha": "6551bb2b5b703196"
     },
+    "Kanon.GetOut.added_is_the_difference": {
+      "file": "GetOut.lean",
+      "sha": "06423865ef5a3f19"
+    },
+    "Kanon.GetOut.cards_go_down": {
+      "file": "GetOut.lean",
+      "sha": "346db50f2eb4c371"
+    },
+    "Kanon.GetOut.cards_head": {
+      "file": "GetOut.lean",
+      "sha": "67a74d0e434399ed"
+    },
+    "Kanon.GetOut.last_part": {
+      "file": "GetOut.lean",
+      "sha": "ddc01d24bab134df"
+    },
+    "Kanon.GetOut.last_raises": {
+      "file": "GetOut.lean",
+      "sha": "badf394f2b90985f"
+    },
+    "Kanon.GetOut.no_sale_no_tax": {
+      "file": "GetOut.lean",
+      "sha": "aceafed7e5735a97"
+    },
+    "Kanon.GetOut.nothing_lost": {
+      "file": "GetOut.lean",
+      "sha": "6a3eef79ae7929f8"
+    },
+    "Kanon.GetOut.plain_first": {
+      "file": "GetOut.lean",
+      "sha": "b64627af7e85c058"
+    },
+    "Kanon.GetOut.rounded_up": {
+      "file": "GetOut.lean",
+      "sha": "8481daaf0490ea23"
+    },
+    "Kanon.GetOut.same_share": {
+      "file": "GetOut.lean",
+      "sha": "d117394a1bd07ea3"
+    },
+    "Kanon.GetOut.same_share_raises": {
+      "file": "GetOut.lean",
+      "sha": "6e829ce358ee9da8"
+    },
+    "Kanon.GetOut.same_year_added": {
+      "file": "GetOut.lean",
+      "sha": "ee5edc1b02ef5a91"
+    },
+    "Kanon.GetOut.sellCoins_fits": {
+      "file": "GetOut.lean",
+      "sha": "31a10c45f65c03d2"
+    },
+    "Kanon.GetOut.sellCoins_other": {
+      "file": "GetOut.lean",
+      "sha": "20b6165b88ef18e4"
+    },
+    "Kanon.GetOut.sellDay_fits": {
+      "file": "GetOut.lean",
+      "sha": "3a251e72583a6a51"
+    },
+    "Kanon.GetOut.sellDay_other": {
+      "file": "GetOut.lean",
+      "sha": "00544c91aa306d12"
+    },
+    "Kanon.GetOut.sellDay_sells": {
+      "file": "GetOut.lean",
+      "sha": "4bdcc63fbc07c52f"
+    },
+    "Kanon.GetOut.shown_tax": {
+      "file": "GetOut.lean",
+      "sha": "dc68695539d09685"
+    },
+    "Kanon.GetOut.soldOf_append": {
+      "file": "GetOut.lean",
+      "sha": "f96e5fec98f5d440"
+    },
+    "Kanon.GetOut.takes_all": {
+      "file": "GetOut.lean",
+      "sha": "3ca1d76d31224877"
+    },
+    "Kanon.GetOut.two_days_left": {
+      "file": "GetOut.lean",
+      "sha": "3b2dd86f68e94410"
+    },
+    "Kanon.GetOut.two_days_sell": {
+      "file": "GetOut.lean",
+      "sha": "078d90292f118a7e"
+    },
+    "Kanon.GetOut.two_days_within": {
+      "file": "GetOut.lean",
+      "sha": "ff72a0b906b0eab8"
+    },
+    "Kanon.GetOut.valid_fits": {
+      "file": "GetOut.lean",
+      "sha": "76ba66ad1ea499f4"
+    },
     "Kanon.Gifts.all_to_family": {
       "file": "Gifts.lean",
       "sha": "ecaa030519c8b962"
@@ -1877,17 +4895,17 @@
       "file": "Joined.lean",
       "sha": "13ca58099869a508"
     },
-    "Kanon.Korea.before_2027": {
+    "Kanon.Korea.before_2029": {
       "file": "Korea.lean",
-      "sha": "d3fec63092a92b27"
+      "sha": "053c7a55bde8f3d3"
     },
     "Kanon.Korea.deemed_cost": {
       "file": "Korea.lean",
       "sha": "3212a2ce6844ee66"
     },
-    "Kanon.Korea.from_2027": {
+    "Kanon.Korea.from_2029": {
       "file": "Korea.lean",
-      "sha": "647b4d8269c59b3c"
+      "sha": "7fefe6eef0bfece2"
     },
     "Kanon.Korea.marginal": {
       "file": "Korea.lean",

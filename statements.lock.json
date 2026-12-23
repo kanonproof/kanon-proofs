@@ -2884,6 +2884,54 @@
       "file": "UkRateChange.lean",
       "sha": "150cfce06f4cefd1"
     },
+    "Kanon.UkSavings.allowance": {
+      "file": "UkSavings.lean",
+      "sha": "6569b4d6b7d11a66"
+    },
+    "Kanon.UkSavings.bill": {
+      "file": "UkSavings.lean",
+      "sha": "9444208a7ef5db89"
+    },
+    "Kanon.UkSavings.cost": {
+      "file": "UkSavings.lean",
+      "sha": "1da773b2433d1eff"
+    },
+    "Kanon.UkSavings.covered": {
+      "file": "UkSavings.lean",
+      "sha": "9057398fab54dcc7"
+    },
+    "Kanon.UkSavings.other": {
+      "file": "UkSavings.lean",
+      "sha": "dfaad9094b1704ed"
+    },
+    "Kanon.UkSavings.personal": {
+      "file": "UkSavings.lean",
+      "sha": "82e3436cb280af05"
+    },
+    "Kanon.UkSavings.psa": {
+      "file": "UkSavings.lean",
+      "sha": "cda6085cfc8bc75d"
+    },
+    "Kanon.UkSavings.savings": {
+      "file": "UkSavings.lean",
+      "sha": "68c0b8e4e08b8a4a"
+    },
+    "Kanon.UkSavings.starting": {
+      "file": "UkSavings.lean",
+      "sha": "59a54d9cd023f0c4"
+    },
+    "Kanon.UkSavings.tax": {
+      "file": "UkSavings.lean",
+      "sha": "44cb144975f53893"
+    },
+    "Kanon.UkSavings.top": {
+      "file": "UkSavings.lean",
+      "sha": "1b8282cad004aed7"
+    },
+    "Kanon.UkSavings.upTo": {
+      "file": "UkSavings.lean",
+      "sha": "a4ce60db5be19e1f"
+    },
     "Kanon.Unconfirmed.confirmedLoss": {
       "file": "Unconfirmed.lean",
       "sha": "6a909e54eeaf7111"
@@ -2921,7 +2969,7 @@
       "sha": "7f68801a10949d1f"
     }
   },
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23",
+  "reviewedBy": "independent AI reviewer, #61 round 2 (audit/REVIEW-2026-12-23-uk-savings.md)",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -6594,6 +6642,118 @@
     "Kanon.UkRateChange.split_adds_up": {
       "file": "UkRateChange.lean",
       "sha": "1b68eb784fc09a42"
+    },
+    "Kanon.UkSavings.allowance_anti": {
+      "file": "UkSavings.lean",
+      "sha": "6146225b6ec02033"
+    },
+    "Kanon.UkSavings.allowance_full": {
+      "file": "UkSavings.lean",
+      "sha": "714488410352b7f8"
+    },
+    "Kanon.UkSavings.allowance_taper": {
+      "file": "UkSavings.lean",
+      "sha": "406690484f572ef9"
+    },
+    "Kanon.UkSavings.bill_cost": {
+      "file": "UkSavings.lean",
+      "sha": "5124d4fe3f6804ab"
+    },
+    "Kanon.UkSavings.cost_eq_tax": {
+      "file": "UkSavings.lean",
+      "sha": "c9053f814b655c00"
+    },
+    "Kanon.UkSavings.cost_mono": {
+      "file": "UkSavings.lean",
+      "sha": "66881d0f45408c01"
+    },
+    "Kanon.UkSavings.cost_taper": {
+      "file": "UkSavings.lean",
+      "sha": "db77258b75d9b1a5"
+    },
+    "Kanon.UkSavings.free_eq": {
+      "file": "UkSavings.lean",
+      "sha": "590b30c2a4931914"
+    },
+    "Kanon.UkSavings.other_mono": {
+      "file": "UkSavings.lean",
+      "sha": "8b82b14510bcdf8f"
+    },
+    "Kanon.UkSavings.psa_anti": {
+      "file": "UkSavings.lean",
+      "sha": "2a69f0b92937453d"
+    },
+    "Kanon.UkSavings.tax_additional": {
+      "file": "UkSavings.lean",
+      "sha": "2b282562bfb49791"
+    },
+    "Kanon.UkSavings.tax_basic": {
+      "file": "UkSavings.lean",
+      "sha": "debb820fa57ea3b7"
+    },
+    "Kanon.UkSavings.tax_between": {
+      "file": "UkSavings.lean",
+      "sha": "9a51b6be5f34a88a"
+    },
+    "Kanon.UkSavings.tax_edge": {
+      "file": "UkSavings.lean",
+      "sha": "6a7c9722c6105aab"
+    },
+    "Kanon.UkSavings.tax_edge_top": {
+      "file": "UkSavings.lean",
+      "sha": "fce956addef18e51"
+    },
+    "Kanon.UkSavings.tax_higher": {
+      "file": "UkSavings.lean",
+      "sha": "f9ecc0468a1dba81"
+    },
+    "Kanon.UkSavings.tax_le": {
+      "file": "UkSavings.lean",
+      "sha": "03190260df15a329"
+    },
+    "Kanon.UkSavings.tax_mono": {
+      "file": "UkSavings.lean",
+      "sha": "925c6433667c5ced"
+    },
+    "Kanon.UkSavings.tax_mono_other": {
+      "file": "UkSavings.lean",
+      "sha": "dfd7b3a7c3cf271c"
+    },
+    "Kanon.UkSavings.tax_split": {
+      "file": "UkSavings.lean",
+      "sha": "8c786e6f4a7a6412"
+    },
+    "Kanon.UkSavings.tax_zero": {
+      "file": "UkSavings.lean",
+      "sha": "bc56eb43e95d42a3"
+    },
+    "Kanon.UkSavings.tax_zero_iff": {
+      "file": "UkSavings.lean",
+      "sha": "da922acebf797496"
+    },
+    "Kanon.UkSavings.taxed_eq": {
+      "file": "UkSavings.lean",
+      "sha": "cb43e199d3cc27a3"
+    },
+    "Kanon.UkSavings.top_eq": {
+      "file": "UkSavings.lean",
+      "sha": "007ca6fcb1135473"
+    },
+    "Kanon.UkSavings.upTo_convex": {
+      "file": "UkSavings.lean",
+      "sha": "9d664e3ff2dcb8db"
+    },
+    "Kanon.UkSavings.upTo_eq": {
+      "file": "UkSavings.lean",
+      "sha": "7417b07783c090f1"
+    },
+    "Kanon.UkSavings.upTo_mono": {
+      "file": "UkSavings.lean",
+      "sha": "208671d253e76c37"
+    },
+    "Kanon.UkSavings.upTo_mono_any": {
+      "file": "UkSavings.lean",
+      "sha": "394b55478707be0b"
     },
     "Kanon.Unconfirmed.answered_unchanged": {
       "file": "Unconfirmed.lean",

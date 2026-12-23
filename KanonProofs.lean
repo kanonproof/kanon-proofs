@@ -55,3 +55,4 @@ import KanonProofs.Italy
 import KanonProofs.SpainPermuta
 import KanonProofs.Gifts
 import KanonProofs.Joined
+import KanonProofs.GetOut

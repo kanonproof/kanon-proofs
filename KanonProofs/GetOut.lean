@@ -10,23 +10,27 @@ shown. Lots are named by who they are (`i`), not by their place in a list, so ea
 own (oldest first, newest first, dearest first), and in whole smallest units; money is in exact fractions (the app uses
 decimals of 40 digits).
 
-* **Two days (`two_days_sell`):** each day sells every coin from the front of that day's order, the second from what the
-  first left. Over both days no lot is sold for more than it held, with no assumption about the plans but that a day names
+* **Two days (`two_days_sell`, `two_days_left`):** each coin a day sells goes from the front of that day's order, the
+  second day's from what the first left. Over both days no lot is sold for more than it held, with no assumption about the plans but that a day names
   no lot twice; and what is left plus what was sold is what was held.
 * **The amount:** when a coin's lots are enough, its sale is exactly what was wanted (`sellDay_sells`); whole lots and then
   the rest of the amount from one coin add up to the amount (`last_part`); so does the same share of every coin
-  (`same_share`).
+  (`same_share`). Put together, in fractions: a day's sale raises exactly what was still missing (`last_raises`,
+  `same_share_raises`).
 * **The tax shown:** the two years' tax with the plan less the two years' tax without it, a loss left over from the first
   carried into the second in both (in Germany the first year's tax also holds last year's, which a loss this year can go
-  back to: `tax₀` is any function of the year's results); sales in one tax year have their results added before the tax; each year's part is
+  back to: `tax₀` is any function of the year's results). Two things are left out on purpose, and both make the tax shown the
+  higher: a German loss next year going back to this one, and Italy's older losses next year. Then sales in one tax year have their results added before the tax; each year's part is
   rounded up to the cent, so the total is never below the exact figure and less than two cents above it (`shown_tax`).
 * **What is shown:** the plain plan (the same share of every coin, today) always comes first, and each plan after it costs
   less than the one before it (`cards_go_down`). That, and not #11's choice, is what keeps every plan at or below the plain
   one: between two plans of nearly the same tax (one unit of money) the app may take the one with fewer sales.
 
+Brazil's page of the same name goes month by month with other code (#32), and isn't covered here.
+
 What isn't proved: that no cheaper plan exists (the page says how many ways it compared; the search only picks which plans
 to work out, and every figure shown is worked out again for the plan itself), the rules of each country (their own rows),
-that income stays the same next year, or tomorrow's prices (every plan is worked out at today's).
+that income stays the same every year, or tomorrow's prices (every plan is worked out at today's).
 -/
 
 namespace Kanon.GetOut
@@ -171,8 +175,68 @@ theorem same_share (amount : ℚ) (cs : List (ℚ × ℚ)) (hp : ∀ c ∈ cs, c
       field_simp
   rw [key cs hp, hT]; field_simp
 
+/-- **#60** What is left after both days and what both days sold add up to what was held. -/
+theorem two_days_left (held : ℕ → ℕ) (d₁ d₂ : List (List ℕ × ℕ)) (h₁ : (d₁.flatMap Prod.fst).Nodup) (h₂ : (d₂.flatMap Prod.fst).Nodup) (i : ℕ) :
+    let p₁ := sellCoins held d₁
+    let p₂ := sellCoins (after held p₁) d₂
+    after (after held p₁) p₂ i + (soldOf p₁ i + soldOf p₂ i) = held i :=
+  nothing_lost held _ _ (sellCoins_fits held d₁ h₁) (sellCoins_fits _ d₂ h₂) i
+
+/-- How many coins a day's sale takes from one coin's lots (`take`), in fractions: what is still wanted, or all a lot has. -/
+def takes (held : ℕ → ℚ) : List ℕ → ℚ → ℚ
+  | [], _ => 0
+  | i :: is, q => min q (held i) + takes held is (q - min q (held i))
+
+/-- **#60** When a coin's lots are enough, a day's sale takes exactly what was wanted. -/
+theorem takes_all (held : ℕ → ℚ) (hh : ∀ i, 0 ≤ held i) (o : List ℕ) (q : ℚ) (h0 : 0 ≤ q) (h : q ≤ (o.map held).sum) :
+    takes held o q = q := by
+  induction o generalizing q with
+  | nil => simp at h; simp [takes, le_antisymm h h0]
+  | cons i o ih =>
+    simp only [List.map_cons, List.sum_cons] at h
+    have a := min_le_left q (held i)
+    have b : q - min q (held i) ≤ (o.map held).sum := by
+      rcases le_total q (held i) with c | c
+      · rw [min_eq_left c, sub_self]
+        exact List.sum_nonneg (by simpa using fun x _ => hh x)
+      · rw [min_eq_right c]; linarith
+    simp only [takes]; rw [ih _ (by linarith) b]; ring
+
+/-- What a coin (its lots in the day's order, its price) is worth. -/
+def worth (held : ℕ → ℚ) (c : List ℕ × ℚ) : ℚ := c.2 * (c.1.map held).sum
+
+/-- **#60** Whole lots raised `raised`; the rest comes from one coin that has enough left: together, exactly the amount. -/
+theorem last_raises (held : ℕ → ℚ) (hh : ∀ i, 0 ≤ held i) (c : List ℕ × ℚ) (raised amount : ℚ) (hp : 0 < c.2) (h : raised ≤ amount)
+    (enough : amount - raised ≤ worth held c) : raised + c.2 * takes held c.1 ((amount - raised) / c.2) = amount := by
+  rw [takes_all held hh c.1 _ (div_nonneg (by linarith) hp.le) (by rw [div_le_iff₀ hp]; unfold worth at enough; linarith)]
+  field_simp; ring
+
+/-- **#60** The same share of every coin, when all of them together are worth the amount, raises exactly the amount. -/
+theorem same_share_raises (held : ℕ → ℚ) (hh : ∀ i, 0 ≤ held i) (cs : List (List ℕ × ℚ)) (amount : ℚ) (hp : ∀ c ∈ cs, 0 < c.2)
+    (h0 : 0 < amount) (enough : amount ≤ (cs.map (worth held)).sum) :
+    (cs.map fun c => c.2 * takes held c.1 (amount * worth held c / (cs.map (worth held)).sum / c.2)).sum = amount := by
+  generalize hT : (cs.map (worth held)).sum = T at enough ⊢
+  have pT : 0 < T := by linarith
+  have key : ∀ l : List (List ℕ × ℚ), (∀ c ∈ l, 0 < c.2) →
+      (l.map fun c => c.2 * takes held c.1 (amount * worth held c / T / c.2)).sum = amount * (l.map (worth held)).sum / T := by
+    intro l hl; induction l with
+    | nil => simp
+    | cons c l ih =>
+      have hc := hl c (List.mem_cons_self ..)
+      have s0 : 0 ≤ (c.1.map held).sum := List.sum_nonneg (by simpa using fun x _ => hh x)
+      have w0 : 0 ≤ worth held c := mul_nonneg hc.le s0
+      have t : takes held c.1 (amount * worth held c / T / c.2) = amount * worth held c / T / c.2 := by
+        apply takes_all held hh
+        · positivity
+        · rw [div_le_iff₀ hc, div_le_iff₀ pT]
+          have : amount * worth held c ≤ T * worth held c := mul_le_mul_of_nonneg_right enough w0
+          unfold worth at *; linarith
+      simp only [List.map_cons, List.sum_cons, ih fun x hx => hl x (List.mem_cons_of_mem _ hx)]
+      rw [t]; field_simp
+  rw [key cs hp, hT]; field_simp
+
 section Tax
--- `R`: a year's results (short term, long term). `tax₀`, `tax₁`: each year's tax. `carry`: what the first year hands on to
+-- `R`: a year's results (short and long term, losses waiting, France's sales, Spain's balances). `tax₀`, `tax₁`: each year's tax. `carry`: what the first year hands on to
 -- the next (a loss left over).
 variable {R : Type*} [AddCommGroup R] (tax₀ tax₁ : R → ℚ) (carry : R → R)
 
@@ -210,8 +274,8 @@ theorem rounded_up (a b : ℚ) : a + b ≤ (up a + up b : ℤ) ∧ ((up a + up b
   have := Int.ceil_lt_add_one a; have := Int.ceil_lt_add_one b
   push_cast; constructor <;> linarith
 
-/-- **#60** The tax shown (`exact`): each year's part rounded up to the cent. It is never below what the plan really adds to the two
-years' tax, and less than two cents above it. (Tax in cents.) -/
+/-- **#60** The tax shown (`exact`): each year's part rounded up to the cent. It is never below what the plan adds, by the tax functions
+given, and less than two cents above it. (Tax in cents.) -/
 theorem shown_tax {R : Type*} [AddCommGroup R] (tax₀ tax₁ : R → ℚ) (carry : R → R) (so a b : R) :
     let d := added tax₀ tax₁ carry so a b
     let really := both tax₀ tax₁ carry so a b - both tax₀ tax₁ carry so 0 0
@@ -222,7 +286,8 @@ theorem shown_tax {R : Type*} [AddCommGroup R] (tax₀ tax₁ : R → ℚ) (carr
   simp only [t, ← h]; exact r
 
 /-- The cards: the plain plan, then each next one only when it costs at least its own gap less than the last card shown. (In the
-app: 0.1% of the amount for other coins today, 0.5% for waiting, both above zero.) -/
+app: 0.1% of the amount for other coins today, 0.5% for waiting, neither more than about 100 dollars' worth; both above
+zero.) -/
 def cards (last : ℚ) : List (ℚ × ℚ) → List ℚ
   | [] => [last]
   | (gap, t) :: rest => if t + gap ≤ last then last :: cards t rest else cards last rest

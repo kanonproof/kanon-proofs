@@ -1,5 +1,5 @@
 {
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -952,6 +952,102 @@
     "Kanon.Germany.under_threshold": {
       "file": "Germany.lean",
       "sha": "6551bb2b5b703196"
+    },
+    "Kanon.GetOut.added_is_the_difference": {
+      "file": "GetOut.lean",
+      "sha": "06423865ef5a3f19"
+    },
+    "Kanon.GetOut.cards_go_down": {
+      "file": "GetOut.lean",
+      "sha": "346db50f2eb4c371"
+    },
+    "Kanon.GetOut.cards_head": {
+      "file": "GetOut.lean",
+      "sha": "67a74d0e434399ed"
+    },
+    "Kanon.GetOut.last_part": {
+      "file": "GetOut.lean",
+      "sha": "ddc01d24bab134df"
+    },
+    "Kanon.GetOut.last_raises": {
+      "file": "GetOut.lean",
+      "sha": "badf394f2b90985f"
+    },
+    "Kanon.GetOut.no_sale_no_tax": {
+      "file": "GetOut.lean",
+      "sha": "aceafed7e5735a97"
+    },
+    "Kanon.GetOut.nothing_lost": {
+      "file": "GetOut.lean",
+      "sha": "6a3eef79ae7929f8"
+    },
+    "Kanon.GetOut.plain_first": {
+      "file": "GetOut.lean",
+      "sha": "b64627af7e85c058"
+    },
+    "Kanon.GetOut.rounded_up": {
+      "file": "GetOut.lean",
+      "sha": "8481daaf0490ea23"
+    },
+    "Kanon.GetOut.same_share": {
+      "file": "GetOut.lean",
+      "sha": "d117394a1bd07ea3"
+    },
+    "Kanon.GetOut.same_share_raises": {
+      "file": "GetOut.lean",
+      "sha": "6e829ce358ee9da8"
+    },
+    "Kanon.GetOut.same_year_added": {
+      "file": "GetOut.lean",
+      "sha": "ee5edc1b02ef5a91"
+    },
+    "Kanon.GetOut.sellCoins_fits": {
+      "file": "GetOut.lean",
+      "sha": "31a10c45f65c03d2"
+    },
+    "Kanon.GetOut.sellCoins_other": {
+      "file": "GetOut.lean",
+      "sha": "20b6165b88ef18e4"
+    },
+    "Kanon.GetOut.sellDay_fits": {
+      "file": "GetOut.lean",
+      "sha": "3a251e72583a6a51"
+    },
+    "Kanon.GetOut.sellDay_other": {
+      "file": "GetOut.lean",
+      "sha": "00544c91aa306d12"
+    },
+    "Kanon.GetOut.sellDay_sells": {
+      "file": "GetOut.lean",
+      "sha": "4bdcc63fbc07c52f"
+    },
+    "Kanon.GetOut.shown_tax": {
+      "file": "GetOut.lean",
+      "sha": "dc68695539d09685"
+    },
+    "Kanon.GetOut.soldOf_append": {
+      "file": "GetOut.lean",
+      "sha": "f96e5fec98f5d440"
+    },
+    "Kanon.GetOut.takes_all": {
+      "file": "GetOut.lean",
+      "sha": "3ca1d76d31224877"
+    },
+    "Kanon.GetOut.two_days_left": {
+      "file": "GetOut.lean",
+      "sha": "3b2dd86f68e94410"
+    },
+    "Kanon.GetOut.two_days_sell": {
+      "file": "GetOut.lean",
+      "sha": "078d90292f118a7e"
+    },
+    "Kanon.GetOut.two_days_within": {
+      "file": "GetOut.lean",
+      "sha": "ff72a0b906b0eab8"
+    },
+    "Kanon.GetOut.valid_fits": {
+      "file": "GetOut.lean",
+      "sha": "76ba66ad1ea499f4"
     },
     "Kanon.Gifts.all_to_family": {
       "file": "Gifts.lean",

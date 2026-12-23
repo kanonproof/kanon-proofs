@@ -7,7 +7,7 @@ def countries : List (String × Country) := [("GB", .uk), ("US", .us), ("JP", .j
 def frees : List (String × Free) := [("gifted", .gifted), ("gifted-spouse", .spouse), ("airdrop", .airdrop), ("mined", .mined), ("fork", .fork)]
 def gones : List (String × Gone) := [("given", .given), ("gift", .gift), ("gift-family", .giftFamily), ("gift-spouse", .giftSpouse), ("donated", .donated), ("stolen", .stolen), ("lost", .lost)]
 def taxName : Tax → String
-  | .income => "income" | .value => "value" | .zero => "zero" | .zeroDated => "zero-dated" | .giver => "giver" | .giverDated => "giver-dated" | .irsGift => "irs-gift"
+  | .income => "income" | .value => "value" | .zero => "zero" | .giver => "giver" | .giverDated => "giver-dated" | .irsGift => "irs-gift"
 def doesName : Does → String | .sale => "sale" | .leaves => "leaves" | .kept => "kept"
 def obj (xs : List (String × String)) : String := "{" ++ ", ".intercalate (xs.map fun (k, v) => s!"\"{k}\": {v}") ++ "}"
 

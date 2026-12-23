@@ -928,6 +928,50 @@
       "file": "France.lean",
       "sha": "0141dac4b34f66ce"
     },
+    "Kanon.FreeCoins.Booked": {
+      "file": "FreeCoins.lean",
+      "sha": "e091dedbbcf9a007"
+    },
+    "Kanon.FreeCoins.Country": {
+      "file": "FreeCoins.lean",
+      "sha": "5af2e3bafe1f7cec"
+    },
+    "Kanon.FreeCoins.Does": {
+      "file": "FreeCoins.lean",
+      "sha": "0b83eb313c3de1b1"
+    },
+    "Kanon.FreeCoins.Free": {
+      "file": "FreeCoins.lean",
+      "sha": "496fd7e1d4dece76"
+    },
+    "Kanon.FreeCoins.Gone": {
+      "file": "FreeCoins.lean",
+      "sha": "3eae7929195d5f3f"
+    },
+    "Kanon.FreeCoins.Tax": {
+      "file": "FreeCoins.lean",
+      "sha": "53edb86664b5bbe0"
+    },
+    "Kanon.FreeCoins.book": {
+      "file": "FreeCoins.lean",
+      "sha": "4f849a2bcf541a23"
+    },
+    "Kanon.FreeCoins.counted": {
+      "file": "FreeCoins.lean",
+      "sha": "39241617c9c357be"
+    },
+    "Kanon.FreeCoins.does": {
+      "file": "FreeCoins.lean",
+      "sha": "e3d46fcf02f98693"
+    },
+    "Kanon.FreeCoins.rule": {
+      "file": "FreeCoins.lean",
+      "sha": "5b5fbb46d3cfce7a"
+    },
+    "Kanon.FreeCoins.used": {
+      "file": "FreeCoins.lean",
+      "sha": "e4450a8ce6fb814e"
+    },
     "Kanon.Fresh.Checked": {
       "file": "Fresh.lean",
       "sha": "d508ddde00d7098e"
@@ -2969,7 +3013,7 @@
       "sha": "7f68801a10949d1f"
     }
   },
-  "reviewedBy": "independent AI reviewer, #61 round 2 (audit/REVIEW-2026-12-23-uk-savings.md)",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -3826,6 +3870,78 @@
     "Kanon.France.year_unknown": {
       "file": "France.lean",
       "sha": "cd8fa97761cd0511"
+    },
+    "Kanon.FreeCoins.at_giver": {
+      "file": "FreeCoins.lean",
+      "sha": "d79480ecec07d640"
+    },
+    "Kanon.FreeCoins.at_income": {
+      "file": "FreeCoins.lean",
+      "sha": "eaaf3447e28c0402"
+    },
+    "Kanon.FreeCoins.at_value": {
+      "file": "FreeCoins.lean",
+      "sha": "71749faced84397c"
+    },
+    "Kanon.FreeCoins.fork_where": {
+      "file": "FreeCoins.lean",
+      "sha": "6d36a1894a0c6a95"
+    },
+    "Kanon.FreeCoins.free_coins": {
+      "file": "FreeCoins.lean",
+      "sha": "d91031355db88314"
+    },
+    "Kanon.FreeCoins.gift_not_income": {
+      "file": "FreeCoins.lean",
+      "sha": "4ddf85ed3130022a"
+    },
+    "Kanon.FreeCoins.held_from": {
+      "file": "FreeCoins.lean",
+      "sha": "15bd3a7ff6787ee8"
+    },
+    "Kanon.FreeCoins.income_only": {
+      "file": "FreeCoins.lean",
+      "sha": "41ce3f173942cdcf"
+    },
+    "Kanon.FreeCoins.is_used": {
+      "file": "FreeCoins.lean",
+      "sha": "ccf0eac43bf20020"
+    },
+    "Kanon.FreeCoins.needs_giver": {
+      "file": "FreeCoins.lean",
+      "sha": "f783201def8778a5"
+    },
+    "Kanon.FreeCoins.needs_value": {
+      "file": "FreeCoins.lean",
+      "sha": "704c1babd81c4607"
+    },
+    "Kanon.FreeCoins.never_sold": {
+      "file": "FreeCoins.lean",
+      "sha": "c6ce73bb2a209158"
+    },
+    "Kanon.FreeCoins.no_price": {
+      "file": "FreeCoins.lean",
+      "sha": "98b83309bb087b90"
+    },
+    "Kanon.FreeCoins.not_after": {
+      "file": "FreeCoins.lean",
+      "sha": "f53a52821e4d3cab"
+    },
+    "Kanon.FreeCoins.not_later": {
+      "file": "FreeCoins.lean",
+      "sha": "3cf1369af0af4320"
+    },
+    "Kanon.FreeCoins.once": {
+      "file": "FreeCoins.lean",
+      "sha": "1c1c4ce1b3e2990f"
+    },
+    "Kanon.FreeCoins.sale_iff": {
+      "file": "FreeCoins.lean",
+      "sha": "d772876b6e71dd86"
+    },
+    "Kanon.FreeCoins.zero_most": {
+      "file": "FreeCoins.lean",
+      "sha": "0781ffeff509012c"
     },
     "Kanon.Fresh.agent_never_gets_stale": {
       "file": "Fresh.lean",

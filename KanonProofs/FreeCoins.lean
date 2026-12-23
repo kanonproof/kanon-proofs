@@ -13,9 +13,9 @@ and `gifts-losses.md`, not proved here. The US rule for a gift from anyone but a
   How much of the two is taxed is each country's rule (Germany's gain is tax-free after a year), and not said here.
 * **Careful (`zero_most`):** where no cost is known, 0 gives the biggest gain any cost could.
 * **Only with what the law needs (`needs_value`, `needs_giver`, `not_after`), and then always (`is_used`):** a gift never at a
-  value or a giver's cost that isn't known, nothing from a day after the coins came. Income in a coin with no price counts at 0.
+  value or a giver's cost that isn't known, nothing from a day after the coins came. Income in a coin with no price counts at 0 (`no_price`).
 * **Held since (`held_from`):** the giver's day where the law takes it and it is known, else the day the coins came.
-* **A fork in the UK and Germany isn't covered:** there the old coins' cost has to be split between old and new, which the app
+* **A fork in the UK and Germany isn't covered (`fork_where`):** there the old coins' cost has to be split between old and new, which the app
   doesn't do, so it doesn't offer the answer.
 * **Coins that went out (`does`):** which answers count as a sale, per country, and that a sale always has a value.
 -/
@@ -127,16 +127,30 @@ theorem needs_giver (t : Tax) (ht : t = .giver ∨ t = .giverDated) (value : Opt
 theorem not_after (t : Tax) (value paid : Option ℚ) (b day : ℕ) (h : day < b) : book t value paid (some b) day = none := by
   simp [book, h]
 
-/-- **#62** An answer with all the law needs, and no day after the coins came, is used (the US gift is #58's). -/
-theorem is_used (t : Tax) (ht : t ≠ .irsGift) (v c : ℚ) (bought : Option ℕ) (day : ℕ) (hb : ∀ x ∈ bought, x ≤ day) :
-    ∃ b, book t (some v) (some c) bought day = some b := by
+/-- **#62** Every answer with what its label needs is used: a gift at its value needs the value, one at the giver's cost needs that
+cost, the others nothing; and no day after the coins came (the US gift is #58's). -/
+theorem is_used (t : Tax) (ht : t ≠ .irsGift) (value paid : Option ℚ) (hv : t = .value → value.isSome)
+    (hp : t = .giver ∨ t = .giverDated → paid.isSome) (bought : Option ℕ) (day : ℕ) (hb : ∀ x ∈ bought, x ≤ day) :
+    ∃ b, book t value paid bought day = some b := by
   have : ¬ (bought.any (fun b => day < b) = true) := by
     cases bought with
     | none => simp
     | some x => simpa using hb x rfl
   unfold book
   rw [if_neg this]
-  cases t <;> simp at ht ⊢
+  cases t <;> cases value <;> cases paid <;> simp at ht hv hp ⊢
+
+/-- **#62** Income in a coin with no price that day counts at 0, and that is its cost. -/
+theorem no_price (paid : Option ℚ) (bought : Option ℕ) (day : ℕ) (b : Booked)
+    (h : book .income none paid bought day = some b) : b.income = 0 ∧ b.cost = 0 := by
+  unfold book at h
+  split at h
+  · simp at h
+  · simp only [Option.getD_none, Option.some.injEq] at h; subst h; simp
+
+/-- **#62** A fork's new coins are an answer in the US and Japan only. -/
+theorem fork_where (c : Country) : rule c .fork ≠ none ↔ c = .us ∨ c = .jp := by
+  cases c <;> simp [rule]
 
 /-- **#62** The day coins count as held from: the giver's, where the law takes it and it is known; else the day they came. -/
 theorem held_from (t : Tax) (value paid : Option ℚ) (bought : Option ℕ) (day : ℕ) (b : Booked)

@@ -50,6 +50,7 @@ import KanonProofs.MoveUnits
 import KanonProofs.DaAdjust
 import KanonProofs.Alerts
 import KanonProofs.France
+import KanonProofs.FreeCoins
 import KanonProofs.Spain
 import KanonProofs.Italy
 import KanonProofs.SpainPermuta

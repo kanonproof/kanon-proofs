@@ -53,3 +53,5 @@ import KanonProofs.France
 import KanonProofs.Spain
 import KanonProofs.Italy
 import KanonProofs.SpainPermuta
+import KanonProofs.Gifts
+import KanonProofs.Joined

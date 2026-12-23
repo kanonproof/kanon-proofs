@@ -1,5 +1,5 @@
 {
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -953,6 +953,94 @@
       "file": "Germany.lean",
       "sha": "6551bb2b5b703196"
     },
+    "Kanon.Gifts.all_to_family": {
+      "file": "Gifts.lean",
+      "sha": "ecaa030519c8b962"
+    },
+    "Kanon.Gifts.apart_is_the_family_loss": {
+      "file": "Gifts.lean",
+      "sha": "6dc62cd0e44af42c"
+    },
+    "Kanon.Gifts.between_the_two": {
+      "file": "Gifts.lean",
+      "sha": "64322eef32ca933b"
+    },
+    "Kanon.Gifts.day_adds_up": {
+      "file": "Gifts.lean",
+      "sha": "d76851cf184b587e"
+    },
+    "Kanon.Gifts.deduct_le": {
+      "file": "Gifts.lean",
+      "sha": "8a2a7031a71796ec"
+    },
+    "Kanon.Gifts.deduct_total_le": {
+      "file": "Gifts.lean",
+      "sha": "9a0838a27ede0d46"
+    },
+    "Kanon.Gifts.gain_from_giver": {
+      "file": "Gifts.lean",
+      "sha": "c8168d74f464e1ba"
+    },
+    "Kanon.Gifts.gain_iff": {
+      "file": "Gifts.lean",
+      "sha": "1f65cd2482e2d6f3"
+    },
+    "Kanon.Gifts.held_from": {
+      "file": "Gifts.lean",
+      "sha": "640cbb03efeaa798"
+    },
+    "Kanon.Gifts.in_parts": {
+      "file": "Gifts.lean",
+      "sha": "5d69ff62d5a8a877"
+    },
+    "Kanon.Gifts.leaves_with_its_cost": {
+      "file": "Gifts.lean",
+      "sha": "3a02750c7e564ff8"
+    },
+    "Kanon.Gifts.loss_from_value": {
+      "file": "Gifts.lean",
+      "sha": "e26fc73670f2b407"
+    },
+    "Kanon.Gifts.loss_iff": {
+      "file": "Gifts.lean",
+      "sha": "2c1b0af5dbd2caca"
+    },
+    "Kanon.Gifts.losses_without_family": {
+      "file": "Gifts.lean",
+      "sha": "fc338243d1b153c3"
+    },
+    "Kanon.Gifts.neither": {
+      "file": "Gifts.lean",
+      "sha": "9dbd2c8a46044a2c"
+    },
+    "Kanon.Gifts.no_proof": {
+      "file": "Gifts.lean",
+      "sha": "5d6449c1553ff8f4"
+    },
+    "Kanon.Gifts.only_where_it_belongs": {
+      "file": "Gifts.lean",
+      "sha": "41aa4f6343295c4b"
+    },
+    "Kanon.Gifts.result_mono": {
+      "file": "Gifts.lean",
+      "sha": "30771c70c0da91a4"
+    },
+    "Kanon.Gifts.sale_has_value": {
+      "file": "Gifts.lean",
+      "sha": "c90d829bad61d38b"
+    },
+    "Kanon.Gifts.sales_only": {
+      "file": "Gifts.lean",
+      "sha": "319112c117a856b5"
+    },
+    "Kanon.Gifts.still_theirs": {
+      "file": "Gifts.lean",
+      "sha": "e1832717d499083a"
+    },
+    "Kanon.Gifts.worth_more": {
+      "file": "Gifts.lean",
+      "sha": "7bdacaf632087db6"
+    },
     "Kanon.Grade.followed_iff": {
       "file": "Grade.lean",
       "sha": "f4c8fc25cd845aff"
@@ -1760,6 +1848,34 @@
     "Kanon.Italy.year_accounts": {
       "file": "Italy.lean",
       "sha": "03556616fbb40cdb"
+    },
+    "Kanon.Joined.each_on_its_day": {
+      "file": "Joined.lean",
+      "sha": "51526580908372b5"
+    },
+    "Kanon.Joined.given_not_after_got": {
+      "file": "Joined.lean",
+      "sha": "30cdb16b45f5a073"
+    },
+    "Kanon.Joined.in_turn": {
+      "file": "Joined.lean",
+      "sha": "1b903e3e3e2e38b9"
+    },
+    "Kanon.Joined.moved_little": {
+      "file": "Joined.lean",
+      "sha": "c069112bc5caa6c3"
+    },
+    "Kanon.Joined.rest_adds_up": {
+      "file": "Joined.lean",
+      "sha": "469d832a6c0302f1"
+    },
+    "Kanon.Joined.same_tax_day": {
+      "file": "Joined.lean",
+      "sha": "6dbee4b3173ac78e"
+    },
+    "Kanon.Joined.split_value": {
+      "file": "Joined.lean",
+      "sha": "13ca58099869a508"
     },
     "Kanon.Korea.before_2027": {
       "file": "Korea.lean",

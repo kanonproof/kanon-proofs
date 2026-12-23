@@ -2,7 +2,7 @@
 """KANON proof bank tooling (no dependencies).
 
   python3 scripts/proofs.py gate      #1 axiom gate: fail on sorry, native_decide, custom axioms
-  python3 scripts/proofs.py lock      #2 statement lock: fail if a theorem statement changed
+  python3 scripts/proofs.py lock      #2 statement lock: fail if a theorem statement, or a definition it rests on, changed
   python3 scripts/proofs.py relock    rewrite the lock after a reviewed statement change
   python3 scripts/proofs.py manifest  #20 proof manifest for reports (JSON on stdout)
 """
@@ -35,6 +35,34 @@ def theorems():
             elif m.group(3):
                 stmt = " ".join((m.group(3) + m.group(4)).split())
                 out.append((".".join(ns + [m.group(3)]), f.name, stmt))
+    return out
+
+
+TOP = re.compile(r"^(?=\S)", re.M)
+MODIFIERS = r"(?:@\[[^\]]*\]\s*|private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
+DEFINES = re.compile(MODIFIERS + r"(def|abbrev|structure|inductive|class|instance|opaque|variable|notation|macro|infix[lr]?|local)\b\s*([^\s:({\[]*)")
+
+
+def definitions():
+    """(qualified name, file, whole text) for everything the statements are written in: a theorem's own words don't change
+    when a definition's do, so both are locked. Each command runs from its first column to the next one that starts there."""
+    out = []
+    for f in SRC:
+        text = strip_comments(f.read_text())
+        ns, seen = [], {}
+        for block in TOP.split(text):
+            m = re.match(r"(namespace|end)\s+(\S+)", block)
+            if m and m.group(1) == "namespace":
+                ns.append(m.group(2))
+            elif m and ns and ns[-1] == m.group(2):
+                ns.pop()
+            d = DEFINES.match(block)
+            if not d:
+                continue
+            name = d.group(2) if d.group(1) not in ("instance", "variable", "notation", "macro", "local") and d.group(2) else f"{d.group(1)} {f.stem}"
+            key = ".".join(ns + [name])
+            seen[key] = seen.get(key, 0) + 1
+            out.append((key if seen[key] == 1 else f"{key} ({seen[key]})", f.name, " ".join(block.split())))
     return out
 
 
@@ -79,6 +107,10 @@ def current():
     return {n: {"file": f, "sha": digest(s)} for n, f, s in theorems()}
 
 
+def current_definitions():
+    return {n: {"file": f, "sha": digest(s)} for n, f, s in definitions()}
+
+
 def lock():
     if not LOCK.exists():
         sys.exit("statements.lock.json is missing: run relock after review")
@@ -90,14 +122,18 @@ def lock():
     for n in changed: print(f"CHANGED statement: {n}")
     for n in added: print(f"NEW theorem, not reviewed: {n}")
     for n in removed: print(f"REMOVED theorem: {n}")
-    if changed or added or removed:
-        sys.exit("STATEMENT LOCK FAILED: a reviewer must check the statements against the official source, then run relock")
-    print(f"statement lock: {len(now)} statements match their reviewed versions")
+    # What the statements are written in: the same words mean something else once a definition changes.
+    was, defs = json.loads(LOCK.read_text()).get("definitions", {}), current_definitions()
+    moved = [f"CHANGED definition: {n}" for n in defs if n in was and was[n]["sha"] != defs[n]["sha"]] + [f"NEW definition, not reviewed: {n}" for n in defs if n not in was] + [f"REMOVED definition: {n}" for n in was if n not in defs]
+    for line in moved: print(line)
+    if changed or added or removed or moved:
+        sys.exit("STATEMENT LOCK FAILED: a reviewer must check the statements and definitions against the official source, then run relock")
+    print(f"statement lock: {len(now)} statements and {len(defs)} definitions match their reviewed versions")
 
 
 def relock(reviewer):
-    LOCK.write_text(json.dumps({"reviewedBy": reviewer, "theorems": current()}, indent=2, sort_keys=True) + "\n")
-    print(f"locked {len(current())} statements, reviewed by {reviewer}")
+    LOCK.write_text(json.dumps({"reviewedBy": reviewer, "theorems": current(), "definitions": current_definitions()}, indent=2, sort_keys=True) + "\n")
+    print(f"locked {len(current())} statements and {len(current_definitions())} definitions, reviewed by {reviewer}")
 
 
 def manifest():

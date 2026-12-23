@@ -18,7 +18,7 @@ here; the production code (TypeScript) is tested against the same cases.
 | # | What is proven, in plain words | File |
 |---|---|---|
 | 1 | **Axiom gate:** the build fails if any proof skips a step (`sorry`), uses `native_decide`, or adds its own axiom. Only Lean's three standard axioms are allowed. | `scripts/proofs.py gate` |
-| 2 | **Statement lock:** every theorem's statement is fingerprinted. Changing one fails the build until a reviewer checks it against the official source and re-locks. | `statements.lock.json` |
+| 2 | **Statement lock:** every theorem's statement is fingerprinted, and so is every definition the statements are written in. Changing one fails the build until a reviewer checks it against the official source and re-locks. | `statements.lock.json` |
 | 3 | **Lot conservation:** coins sold + coins left = coins before; cost of coins sold + cost still held = cost before. A sale never sells more than is held. | `KanonProofs/Lots.lean` |
 | 4 | **Moving coins between your own wallets** is never a sale: every lot keeps its date, amount and cost. Each arrival matches at most one departure. | `KanonProofs/Lots.lean` |
 | 34 | **A coin that crosses a chain's own bridge under another name** (bridged USDC on zkSync arriving as USDC on Ethereum, or the other way) is never a sale: every lot keeps its date, amount and cost, nothing is created or lost, and every lot ends in the destination wallet under the destination name. Moved under the same name it is exactly #4. Applied in the app since 11 October 2026. | `KanonProofs/BridgeMove.lean` |

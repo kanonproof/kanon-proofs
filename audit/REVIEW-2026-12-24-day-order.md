@@ -12,7 +12,7 @@ describes (`kanon-app/src/lib/engine/day.ts` and the ledgers that use it) and th
 - `sold_then_bought` proves the order, not the price: said so.
 - It found faults in the app on days when coins go back and forth between two places: an arrival that was itself waiting for the record being placed was
   put first, so coins could be made up, a right order turned round, and Brazil's report stop with an error. Fixed as proposed, and run again with the reviewer's own programs: no
-  record lost or doubled in 459,000 random days, no report stopped in 60,000 random histories, and the days left short without need fell from 3,946 to 2,149
+  record lost or doubled in 459,000 random days, no report stopped in 60,000 random histories, and the days left short without need fell from 2.7% to 1.4% of those that could be covered
   (most of them a move; there an order exists that the app doesn't find). That limit is stated.
 
 What isn't proved, and is said so: moves between books, the time of each record, the UK's same-day rule, Japan's yearly average, and rounding.

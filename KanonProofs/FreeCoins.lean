@@ -6,7 +6,7 @@ import Mathlib.Tactic
 A gift, an airdrop asked for nothing in return, coins mined, a new coin from a fork: the person says which
 (`kanon-app/src/lib/money-map/labels.ts`, `IN` and `labelled`), and each country's law decides whether they are income that
 day, what they cost, and since when they count as held. The law itself is read in `kanon-app/data/official/labels-more.md`
-and `gifts-losses.md`, not proved here. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
+and `gifts-losses.md` (Canada's in `canada.md`), not proved here. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
 
 * **Income (`at_income`):** coins that count as income count at their value the day they came, and that is then their cost.
 * **Counted once (`once`):** that income and the gain on a later sale add up to what the sale brought in, no more and no less.
@@ -16,7 +16,7 @@ and `gifts-losses.md`, not proved here. The US rule for a gift from anyone but a
   value or a giver's cost that isn't known, nothing from a day after the coins came. Income in a coin with no price counts at 0 (`no_price`).
 * **Held since (`held_from`):** the giver's day where the law takes it and it is known, else the day the coins came.
 * **A fork in the UK and Germany isn't covered (`fork_where`):** there the old coins' cost has to be split between old and new, which the app
-  doesn't do, so it doesn't offer the answer.
+  doesn't do, so it doesn't offer the answer. In Canada neither an airdrop nor a fork is an answer: the CRA says nothing of them.
 * **Coins that went out (`does`):** which answers count as a sale, per country, and that a sale always has a value.
 -/
 

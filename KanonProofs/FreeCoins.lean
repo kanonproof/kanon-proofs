@@ -6,7 +6,7 @@ import Mathlib.Tactic
 A gift, an airdrop asked for nothing in return, coins mined, a new coin from a fork: the person says which
 (`kanon-app/src/lib/money-map/labels.ts`, `IN` and `labelled`), and each country's law decides whether they are income that
 day, what they cost, and since when they count as held. The law itself is read in `kanon-app/data/official/labels-more.md`
-and `gifts-losses.md` (Canada's in `canada.md`, Australia's in `australia.md`), not proved here. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
+and `gifts-losses.md` (Canada's in `canada.md`, Australia's in `australia.md`), not proved here. `other` is a country the app has no rules for. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
 
 * **Income (`at_income`):** coins that count as income count at their value the day they came, and that is then their cost.
 * **Counted once (`once`):** that income and the gain on a later sale add up to what the sale brought in, no more and no less.
@@ -16,16 +16,18 @@ and `gifts-losses.md` (Canada's in `canada.md`, Australia's in `australia.md`), 
   value or a giver's cost that isn't known, nothing from a day after the coins came. Income in a coin with no price counts at 0 (`no_price`).
 * **Held since (`held_from`):** the giver's day where the law takes it and it is known, else the day the coins came.
 * **A fork in the UK and Germany isn't covered (`fork_where`):** there the old coins' cost has to be split between old and new, which the app
-  doesn't do, so it doesn't offer the answer. In Canada neither an airdrop nor a fork is an answer: the CRA says nothing of them.
+  doesn't do, so it doesn't offer the answer. In Canada neither an airdrop nor a fork is an answer: the CRA says nothing of them. The same in Brazil, India
+  and Nigeria, mining too; in Thailand only coins given away in a promotion are one.
 * **Australia's airdrop (`free_coins`, `at_value`):** the one case of coins that came for nothing, aren't income and still have a cost: their
   value that day (the ATO's draft ruling TR 2026/D1).
 * **Coins that went out (`does`):** which answers count as a sale, per country, and that a sale always has a value; and that coins lost
-  or stolen are a loss of what they cost in Australia only (`loss_iff`, `loss_is_cost`).
+  or stolen are a loss of what they cost in Australia and South Africa only (`loss_iff`, `loss_is_cost`).
 -/
 
 namespace Kanon.FreeCoins
 
-inductive Country | uk | us | jp | de | it | es | fr | ca | au deriving DecidableEq
+/-- `other`: a country the app has no rules for. Its report works out no tax; the answer says what the coins were. -/
+inductive Country | uk | us | jp | de | it | es | fr | ca | au | za | br | ind | ng | th | other deriving DecidableEq
 inductive Free | gifted | spouse | airdrop | mined | fork deriving DecidableEq
 /-- `labels.ts`, `InTax`. -/
 inductive Tax | income | value | zero | giver | giverDated | irsGift deriving DecidableEq
@@ -39,6 +41,9 @@ def rule : Country → Free → Option Tax
   | .it, .gifted => some .giver | .es, .gifted => some .value | .fr, .gifted => some .value
   | .ca, .gifted => some .value | .ca, .spouse => some .giver | .ca, .mined => some .income
   | .au, .gifted => some .value | .au, .airdrop => some .value | .au, .fork => some .zero
+  | .za, .gifted => some .value | .za, .spouse => some .giver | .za, .airdrop => some .zero | .za, .mined => some .income | .za, .fork => some .zero
+  | .br, .gifted => some .giver | .ind, .gifted => some .value | .ind, .spouse => some .giver | .ng, .gifted => some .giver | .th, .airdrop => some .income
+  | .other, .gifted => some .value | .other, .airdrop => some .income | .other, .mined => some .income | .other, .fork => some .zero
   | _, _ => none
 
 /-- How the coins are booked: the income of the day they came, their cost, and the day they count as held from. -/
@@ -153,8 +158,8 @@ theorem no_price (paid : Option ℚ) (bought : Option ℕ) (day : ℕ) (b : Book
   · simp at h
   · simp only [Option.getD_none, Option.some.injEq] at h; subst h; simp
 
-/-- **#62** A fork's new coins are an answer in the US, Japan and Australia only. -/
-theorem fork_where (c : Country) : rule c .fork ≠ none ↔ c = .us ∨ c = .jp ∨ c = .au := by
+/-- **#62** A fork's new coins are an answer in the US, Japan, Australia and South Africa, and where the app has no rules, only. -/
+theorem fork_where (c : Country) : rule c .fork ≠ none ↔ c = .us ∨ c = .jp ∨ c = .au ∨ c = .za ∨ c = .other := by
   cases c <;> simp [rule]
 
 /-- **#62** The day coins count as held from: the giver's, where the law takes it and it is known; else the day they came. -/
@@ -214,6 +219,11 @@ def does : Country → Gone → Option Does
   | .it, .given => some .leaves | .it, .donated => some .leaves | .it, .stolen => some .leaves | .it, .lost => some .leaves
   | .ca, .gift => some .sale | .ca, .giftSpouse => some .leaves | .ca, .donated => some .sale
   | .au, .given => some .sale | .au, .donated => some .sale | .au, .stolen => some .loss | .au, .lost => some .loss
+  | .za, .gift => some .sale | .za, .giftSpouse => some .leaves | .za, .donated => some .leaves | .za, .stolen => some .loss | .za, .lost => some .loss
+  | .br, .given => some .leaves | .br, .donated => some .leaves | .br, .stolen => some .leaves | .br, .lost => some .leaves
+  | .ind, .given => some .leaves | .ind, .donated => some .leaves | .ind, .stolen => some .leaves | .ind, .lost => some .leaves
+  | .ng, .stolen => some .leaves | .ng, .lost => some .leaves
+  | .other, .given => some .leaves | .other, .donated => some .leaves | .other, .stolen => some .leaves | .other, .lost => some .leaves
   | _, _ => none
 
 /-- What is used, with or without a value that day (`labelled`): a sale needs one. -/
@@ -223,18 +233,18 @@ def used (c : Country) (g : Gone) (priced : Bool) : Option Does :=
   | x => x
 
 /-- **#62** Which coins given away count as a sale: in the UK a gift to anyone but a husband, wife, civil partner or charity, in
-Japan and Australia any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, each only with a value that
-day; and nothing else in any of the nine countries. -/
+Japan and Australia any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, in South Africa a gift to
+anyone but a spouse or a public benefit organisation, each only with a value that day; and nothing else in any of the fifteen. -/
 theorem sale_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .sale ↔
-    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated))) := by
+    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated)) ∨ (c = .za ∧ g = .gift)) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
 /-- **#62** Stolen or lost coins are never a sale in any country. -/
 theorem never_sold (c : Country) (g : Gone) (hg : g = .stolen ∨ g = .lost) (priced : Bool) : used c g priced ≠ some .sale := by
   rcases hg with rfl | rfl <;> cases c <;> cases priced <;> simp [used, does]
 
-/-- **#62** Coins gone count as a loss only when stolen or lost, and only in Australia; the value that day plays no part. -/
-theorem loss_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .loss ↔ c = .au ∧ (g = .stolen ∨ g = .lost) := by
+/-- **#62** Coins gone count as a loss only when stolen or lost, and only in Australia and South Africa; the value that day plays no part. -/
+theorem loss_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .loss ↔ (c = .au ∨ c = .za) ∧ (g = .stolen ∨ g = .lost) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
 /-- What coins gone bring to the year's result: a sale its value (`v`) less their cost (`c`), a loss nothing less their cost; the others nothing. -/

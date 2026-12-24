@@ -268,6 +268,74 @@
       "file": "Answers.lean",
       "sha": "91a27b386ff83c7b"
     },
+    "Kanon.Australia.Sale": {
+      "file": "Australia.lean",
+      "sha": "f9c5f03d3d57aead"
+    },
+    "Kanon.Australia.above": {
+      "file": "Australia.lean",
+      "sha": "5454e6fe56634b9f"
+    },
+    "Kanon.Australia.bands": {
+      "file": "Australia.lean",
+      "sha": "83c2cd0bdb20d675"
+    },
+    "Kanon.Australia.half": {
+      "file": "Australia.lean",
+      "sha": "2546e2e2d9eeece3"
+    },
+    "Kanon.Australia.levy": {
+      "file": "Australia.lean",
+      "sha": "3f399b8c02fd5bb9"
+    },
+    "Kanon.Australia.lossOf": {
+      "file": "Australia.lean",
+      "sha": "b6fabf3813a07c00"
+    },
+    "Kanon.Australia.lossOut": {
+      "file": "Australia.lean",
+      "sha": "95dad6bef770360a"
+    },
+    "Kanon.Australia.lowest": {
+      "file": "Australia.lean",
+      "sha": "73e36ea16471e01a"
+    },
+    "Kanon.Australia.net": {
+      "file": "Australia.lean",
+      "sha": "e7a3ef82a2c3ed4c"
+    },
+    "Kanon.Australia.netOf": {
+      "file": "Australia.lean",
+      "sha": "5e6c831cef4125a8"
+    },
+    "Kanon.Australia.offset": {
+      "file": "Australia.lean",
+      "sha": "350dd24e02a5deac"
+    },
+    "Kanon.Australia.planned": {
+      "file": "Australia.lean",
+      "sha": "4065086008666198"
+    },
+    "Kanon.Australia.reported": {
+      "file": "Australia.lean",
+      "sha": "8d5646d2a11f80a0"
+    },
+    "Kanon.Australia.so_far": {
+      "file": "Australia.lean",
+      "sha": "7fc2eed9387c0180"
+    },
+    "Kanon.Australia.sums": {
+      "file": "Australia.lean",
+      "sha": "e563af09a57fa843"
+    },
+    "Kanon.Australia.tax": {
+      "file": "Australia.lean",
+      "sha": "fa3f4a01b34b809d"
+    },
+    "Kanon.Australia.years": {
+      "file": "Australia.lean",
+      "sha": "a8518e97e162ce52"
+    },
     "Kanon.BrAbroad.run": {
       "file": "BrAbroad.lean",
       "sha": "7d2f29fa6feafb9d"
@@ -1022,11 +1090,11 @@
     },
     "Kanon.FreeCoins.Country": {
       "file": "FreeCoins.lean",
-      "sha": "2437805c2d262588"
+      "sha": "c3049cb947c58458"
     },
     "Kanon.FreeCoins.Does": {
       "file": "FreeCoins.lean",
-      "sha": "0b83eb313c3de1b1"
+      "sha": "a92c6eb16d48782e"
     },
     "Kanon.FreeCoins.Free": {
       "file": "FreeCoins.lean",
@@ -1050,11 +1118,15 @@
     },
     "Kanon.FreeCoins.does": {
       "file": "FreeCoins.lean",
-      "sha": "10499501749f28d2"
+      "sha": "4fe511c985d64feb"
+    },
+    "Kanon.FreeCoins.result": {
+      "file": "FreeCoins.lean",
+      "sha": "91cb77aa04f54ec2"
     },
     "Kanon.FreeCoins.rule": {
       "file": "FreeCoins.lean",
-      "sha": "131433b1b827a99e"
+      "sha": "a4b63962f8df262f"
     },
     "Kanon.FreeCoins.used": {
       "file": "FreeCoins.lean",
@@ -3101,7 +3173,7 @@
       "sha": "7f68801a10949d1f"
     }
   },
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -3190,6 +3262,122 @@
     "Kanon.Answers.unanswered_not_sale": {
       "file": "Answers.lean",
       "sha": "b3487ec9d5a4438d"
+    },
+    "Kanon.Australia.above_step": {
+      "file": "Australia.lean",
+      "sha": "834ae54505ca07b6"
+    },
+    "Kanon.Australia.bands_step": {
+      "file": "Australia.lean",
+      "sha": "0923e3f74c984dc3"
+    },
+    "Kanon.Australia.example_2026": {
+      "file": "Australia.lean",
+      "sha": "89d7efcb02b2e15e"
+    },
+    "Kanon.Australia.half_two": {
+      "file": "Australia.lean",
+      "sha": "a54670674862520d"
+    },
+    "Kanon.Australia.levy_step": {
+      "file": "Australia.lean",
+      "sha": "2d1defa09de6b3b9"
+    },
+    "Kanon.Australia.lowest_bounds": {
+      "file": "Australia.lean",
+      "sha": "15d5144c5e787fe6"
+    },
+    "Kanon.Australia.net_bounds": {
+      "file": "Australia.lean",
+      "sha": "b3db62ff1b9acb32"
+    },
+    "Kanon.Australia.net_least": {
+      "file": "Australia.lean",
+      "sha": "e38f7b8cb13cc646"
+    },
+    "Kanon.Australia.net_reached": {
+      "file": "Australia.lean",
+      "sha": "bf001c5901de13c7"
+    },
+    "Kanon.Australia.net_two": {
+      "file": "Australia.lean",
+      "sha": "f337499479fe6ff3"
+    },
+    "Kanon.Australia.offset_step": {
+      "file": "Australia.lean",
+      "sha": "8f01fe5b20aac86f"
+    },
+    "Kanon.Australia.planner_two_years": {
+      "file": "Australia.lean",
+      "sha": "21789e407cd5d110"
+    },
+    "Kanon.Australia.planner_year": {
+      "file": "Australia.lean",
+      "sha": "273cdf05703eb5ec"
+    },
+    "Kanon.Australia.so_far_append": {
+      "file": "Australia.lean",
+      "sha": "ede01275b7ef525f"
+    },
+    "Kanon.Australia.so_far_sums": {
+      "file": "Australia.lean",
+      "sha": "a6c12fc4921b1950"
+    },
+    "Kanon.Australia.sums_nonneg": {
+      "file": "Australia.lean",
+      "sha": "a24194f2a0b9f012"
+    },
+    "Kanon.Australia.sums_perm": {
+      "file": "Australia.lean",
+      "sha": "afca8a303d575601"
+    },
+    "Kanon.Australia.sums_total": {
+      "file": "Australia.lean",
+      "sha": "f98a3a482f9fac06"
+    },
+    "Kanon.Australia.tax_added": {
+      "file": "Australia.lean",
+      "sha": "db2fdc6910347220"
+    },
+    "Kanon.Australia.tax_mono": {
+      "file": "Australia.lean",
+      "sha": "1405777916227bbd"
+    },
+    "Kanon.Australia.tax_step": {
+      "file": "Australia.lean",
+      "sha": "e43809dfd2483aae"
+    },
+    "Kanon.Australia.two_numbers": {
+      "file": "Australia.lean",
+      "sha": "8e96fad7d569ad7c"
+    },
+    "Kanon.Australia.two_numbers_same": {
+      "file": "Australia.lean",
+      "sha": "f8e0b9201b35e7a5"
+    },
+    "Kanon.Australia.used_once": {
+      "file": "Australia.lean",
+      "sha": "297e4b0fec9f2198"
+    },
+    "Kanon.Australia.waits_only": {
+      "file": "Australia.lean",
+      "sha": "6e1cae131827ea26"
+    },
+    "Kanon.Australia.wrap_can_cost": {
+      "file": "Australia.lean",
+      "sha": "8cf9c9c0bc6ecb63"
+    },
+    "Kanon.Australia.wrap_once": {
+      "file": "Australia.lean",
+      "sha": "40aaf1e088399a28"
+    },
+    "Kanon.Australia.year_tax": {
+      "file": "Australia.lean",
+      "sha": "204605ca887a69cb"
+    },
+    "Kanon.Australia.years_total": {
+      "file": "Australia.lean",
+      "sha": "b300382ac5a995b8"
     },
     "Kanon.BrAbroad.run_conserves": {
       "file": "BrAbroad.lean",
@@ -4077,11 +4265,11 @@
     },
     "Kanon.FreeCoins.fork_where": {
       "file": "FreeCoins.lean",
-      "sha": "6d36a1894a0c6a95"
+      "sha": "5970b78e6c743b0e"
     },
     "Kanon.FreeCoins.free_coins": {
       "file": "FreeCoins.lean",
-      "sha": "d91031355db88314"
+      "sha": "da3e1ced4d438ab8"
     },
     "Kanon.FreeCoins.gift_not_income": {
       "file": "FreeCoins.lean",
@@ -4098,6 +4286,14 @@
     "Kanon.FreeCoins.is_used": {
       "file": "FreeCoins.lean",
       "sha": "ccf0eac43bf20020"
+    },
+    "Kanon.FreeCoins.loss_iff": {
+      "file": "FreeCoins.lean",
+      "sha": "a886989e79d152d3"
+    },
+    "Kanon.FreeCoins.loss_is_cost": {
+      "file": "FreeCoins.lean",
+      "sha": "e4352428bc576c8c"
     },
     "Kanon.FreeCoins.needs_giver": {
       "file": "FreeCoins.lean",
@@ -4129,7 +4325,7 @@
     },
     "Kanon.FreeCoins.sale_iff": {
       "file": "FreeCoins.lean",
-      "sha": "529b8a319217c0df"
+      "sha": "264ff275c458b476"
     },
     "Kanon.FreeCoins.zero_most": {
       "file": "FreeCoins.lean",

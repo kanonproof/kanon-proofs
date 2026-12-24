@@ -59,3 +59,4 @@ import KanonProofs.Joined
 import KanonProofs.GetOut
 import KanonProofs.UkSavings
 import KanonProofs.Canada
+import KanonProofs.Australia

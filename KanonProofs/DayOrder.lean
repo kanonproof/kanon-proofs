@@ -13,14 +13,18 @@ comes in and what goes out, in the order given.
 
 * **Nothing lost or doubled (`order_perm`):** the day's records, each once.
 * **Purchases keep their order among themselves, and so do sales (`ins_kept`, `outs_kept`).**
-* **As given, when that works (`order_id`):** when no sale is of more than is held, the order isn't touched, so a coin sold and bought back
-  the same day is sold at what the coins held before it cost (`sold_then_bought`).
+* **As given, when that works (`order_id`):** when no sale is of more than is held, the order isn't touched, so for a coin sold and bought back
+  the same day the sale stays first (`sold_then_bought`), and is worked out on the coins held before it.
+* **Only until there is enough (`only_enough`):** what is put before a sale is that day's next arrivals, in their order, and before the last of them
+  there wasn't enough.
 * **Never short without need (`never_short`):** when the day's purchases and what was held before cover the day's sales, no sale in the order used is of
   more than is held by then.
 * **Short only at the end (`short_last`):** a sale of more than is held has no purchase of that day left after it.
 
 Not covered: the time of each record, which is the chain's or the file's (`map.ts` sorts by it); a record that takes a coin out of one book and into
-another (a move to another wallet, a change of name), which needs its own coins first: tested in the app, not proved.
+another (a move to another wallet, a change of name), which needs its own coins first: tested in the app, not proved (with coins going back and forth between
+two books on one day, a record can still be left short); the UK, whose law matches a day's sales with that day's purchases, and Japan's yearly average, where
+the order doesn't matter; rounding (the app takes a gap of less than one part in 10^30 of a record as none).
 -/
 
 namespace Kanon.DayOrder
@@ -150,11 +154,44 @@ theorem order_id (h : ℚ) (rs : List Rec) (hc : Covered h rs) : order h rs = rs
   | cons r rs ih =>
     rw [order, if_pos hc.1, ih _ hc.2]
 
-/-- **#65** Coins sold (`q`, all of them held) and bought back later the same day (`b`): the sale stays first, so what it costs is worked out
-on the coins held before it. -/
+/-- **#65** Coins sold (`q`, all of them held) and bought back later the same day (`b`): the sale stays first. (Each ledger works out what a
+sale costs from the records before it: tested in the app.) -/
 theorem sold_then_bought (h q b : ℚ) (hq : q ≤ h) : order h [⟨false, q⟩, ⟨true, b⟩] = [⟨false, q⟩, ⟨true, b⟩] :=
   order_id _ _ ⟨Or.inr hq, Or.inl rfl, trivial⟩
 
+/-- What is held after some records. -/
+def held (h : ℚ) (rs : List Rec) : ℚ := rs.foldl after h
+
+/-- **#65** Only until there is enough: what is put before a record is that day's next arrivals (`as`), in their order, and before the last of
+them there wasn't enough yet. -/
+theorem only_enough (h : ℚ) (r : Rec) (rs : List Rec) :
+    ∃ as rest, order h (r :: rs) = as ++ r :: rest ∧ as <+: rs.filter (·.isIn) ∧ ∀ bs a, as = bs ++ [a] → held h bs < r.qty := by
+  induction hn : rs.length using Nat.strong_induction_on generalizing h rs with
+  | _ n ih =>
+    subst hn
+    by_cases hc : r.isIn = true ∨ r.qty ≤ h
+    · exact ⟨[], order (after h r) rs, by rw [order, if_pos hc]; rfl, List.nil_prefix, fun bs a e => by simp at e⟩
+    · match hx : firstIn rs with
+      | none =>
+        refine ⟨[], order (after h r) rs, ?_, List.nil_prefix, fun bs a e => by simp at e⟩
+        rw [order, if_neg hc]; split
+        · rfl
+        · next x hx' => rw [hx] at hx'; cases hx'
+      | some x =>
+        have hl := firstIn_length hx
+        obtain ⟨as, rest, h1, h2, h3⟩ := ih x.2.length (by omega) (after h x.1) x.2 rfl
+        refine ⟨x.1 :: as, rest, ?_, ?_, ?_⟩
+        · rw [order, if_neg hc]; split
+          · next hx' => rw [hx] at hx'; cases hx'
+          · next y hx' => rw [hx] at hx'; cases hx'; rw [h1]; rfl
+        · rw [← (firstIn_ins hx).1]; exact List.cons_prefix_cons.mpr ⟨rfl, h2⟩
+        · intro bs a e
+          cases bs with
+          | nil => simp only [held, List.foldl_nil]; push_neg at hc; exact hc.2
+          | cons b bs =>
+            simp only [List.cons_append, List.cons.injEq] at e
+            obtain ⟨rfl, e⟩ := e
+            exact h3 bs a e
 /-- All that comes in less all that goes out. -/
 def net : List Rec → ℚ
   | [] => 0

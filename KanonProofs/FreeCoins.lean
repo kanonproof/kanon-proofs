@@ -22,7 +22,7 @@ and `gifts-losses.md`, not proved here. The US rule for a gift from anyone but a
 
 namespace Kanon.FreeCoins
 
-inductive Country | uk | us | jp | de | it | es | fr deriving DecidableEq
+inductive Country | uk | us | jp | de | it | es | fr | ca deriving DecidableEq
 inductive Free | gifted | spouse | airdrop | mined | fork deriving DecidableEq
 /-- `labels.ts`, `InTax`. -/
 inductive Tax | income | value | zero | giver | giverDated | irsGift deriving DecidableEq
@@ -34,6 +34,7 @@ def rule : Country → Free → Option Tax
   | .jp, .gifted => some .value | .jp, .airdrop => some .income | .jp, .mined => some .income | .jp, .fork => some .zero
   | .de, .gifted => some .giverDated | .de, .airdrop => some .zero | .de, .mined => some .income
   | .it, .gifted => some .giver | .es, .gifted => some .value | .fr, .gifted => some .value
+  | .ca, .gifted => some .value | .ca, .spouse => some .giver | .ca, .mined => some .income
   | _, _ => none
 
 /-- How the coins are booked: the income of the day they came, their cost, and the day they count as held from. -/
@@ -206,6 +207,7 @@ def does : Country → Gone → Option Does
   | .jp, .given => some .sale | .jp, .donated => some .sale
   | .de, .given => some .leaves | .de, .donated => some .leaves
   | .it, .given => some .leaves | .it, .donated => some .leaves | .it, .stolen => some .leaves | .it, .lost => some .leaves
+  | .ca, .gift => some .sale | .ca, .giftSpouse => some .leaves | .ca, .donated => some .sale
   | _, _ => none
 
 /-- What is used, with or without a value that day (`labelled`): a sale needs one. -/
@@ -215,9 +217,10 @@ def used (c : Country) (g : Gone) (priced : Bool) : Option Does :=
   | x => x
 
 /-- **#62** Which coins given away count as a sale: in the UK a gift to anyone but a husband, wife, civil partner or charity, in
-Japan any gift and a donation, each only with a value that day; and nothing else in any of the seven countries. -/
+Japan any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, each only with a value that day; and nothing
+else in any of the eight countries. -/
 theorem sale_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .sale ↔
-    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ (c = .jp ∧ (g = .given ∨ g = .donated))) := by
+    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ (c = .jp ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated))) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
 /-- **#62** Stolen or lost coins are never a sale in any country. -/

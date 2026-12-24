@@ -3,7 +3,7 @@ import KanonProofs.FreeCoins
 `lake env lean --run scripts/FreeCoinsTable.lean`. -/
 open Kanon.FreeCoins
 
-def countries : List (String × Country) := [("GB", .uk), ("US", .us), ("JP", .jp), ("DE", .de), ("IT", .it), ("ES", .es), ("FR", .fr)]
+def countries : List (String × Country) := [("GB", .uk), ("US", .us), ("JP", .jp), ("DE", .de), ("IT", .it), ("ES", .es), ("FR", .fr), ("CA", .ca)]
 def frees : List (String × Free) := [("gifted", .gifted), ("gifted-spouse", .spouse), ("airdrop", .airdrop), ("mined", .mined), ("fork", .fork)]
 def gones : List (String × Gone) := [("given", .given), ("gift", .gift), ("gift-family", .giftFamily), ("gift-spouse", .giftSpouse), ("donated", .donated), ("stolen", .stolen), ("lost", .lost)]
 def taxName : Tax → String

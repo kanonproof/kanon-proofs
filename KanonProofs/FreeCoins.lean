@@ -6,7 +6,7 @@ import Mathlib.Tactic
 A gift, an airdrop asked for nothing in return, coins mined, a new coin from a fork: the person says which
 (`kanon-app/src/lib/money-map/labels.ts`, `IN` and `labelled`), and each country's law decides whether they are income that
 day, what they cost, and since when they count as held. The law itself is read in `kanon-app/data/official/labels-more.md`
-and `gifts-losses.md`, not proved here. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
+and `gifts-losses.md` (Canada's in `canada.md`), not proved here. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
 
 * **Income (`at_income`):** coins that count as income count at their value the day they came, and that is then their cost.
 * **Counted once (`once`):** that income and the gain on a later sale add up to what the sale brought in, no more and no less.
@@ -16,13 +16,13 @@ and `gifts-losses.md`, not proved here. The US rule for a gift from anyone but a
   value or a giver's cost that isn't known, nothing from a day after the coins came. Income in a coin with no price counts at 0 (`no_price`).
 * **Held since (`held_from`):** the giver's day where the law takes it and it is known, else the day the coins came.
 * **A fork in the UK and Germany isn't covered (`fork_where`):** there the old coins' cost has to be split between old and new, which the app
-  doesn't do, so it doesn't offer the answer.
+  doesn't do, so it doesn't offer the answer. In Canada neither an airdrop nor a fork is an answer: the CRA says nothing of them.
 * **Coins that went out (`does`):** which answers count as a sale, per country, and that a sale always has a value.
 -/
 
 namespace Kanon.FreeCoins
 
-inductive Country | uk | us | jp | de | it | es | fr deriving DecidableEq
+inductive Country | uk | us | jp | de | it | es | fr | ca deriving DecidableEq
 inductive Free | gifted | spouse | airdrop | mined | fork deriving DecidableEq
 /-- `labels.ts`, `InTax`. -/
 inductive Tax | income | value | zero | giver | giverDated | irsGift deriving DecidableEq
@@ -34,6 +34,7 @@ def rule : Country → Free → Option Tax
   | .jp, .gifted => some .value | .jp, .airdrop => some .income | .jp, .mined => some .income | .jp, .fork => some .zero
   | .de, .gifted => some .giverDated | .de, .airdrop => some .zero | .de, .mined => some .income
   | .it, .gifted => some .giver | .es, .gifted => some .value | .fr, .gifted => some .value
+  | .ca, .gifted => some .value | .ca, .spouse => some .giver | .ca, .mined => some .income
   | _, _ => none
 
 /-- How the coins are booked: the income of the day they came, their cost, and the day they count as held from. -/
@@ -206,6 +207,7 @@ def does : Country → Gone → Option Does
   | .jp, .given => some .sale | .jp, .donated => some .sale
   | .de, .given => some .leaves | .de, .donated => some .leaves
   | .it, .given => some .leaves | .it, .donated => some .leaves | .it, .stolen => some .leaves | .it, .lost => some .leaves
+  | .ca, .gift => some .sale | .ca, .giftSpouse => some .leaves | .ca, .donated => some .sale
   | _, _ => none
 
 /-- What is used, with or without a value that day (`labelled`): a sale needs one. -/
@@ -215,9 +217,10 @@ def used (c : Country) (g : Gone) (priced : Bool) : Option Does :=
   | x => x
 
 /-- **#62** Which coins given away count as a sale: in the UK a gift to anyone but a husband, wife, civil partner or charity, in
-Japan any gift and a donation, each only with a value that day; and nothing else in any of the seven countries. -/
+Japan any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, each only with a value that day; and nothing
+else in any of the eight countries. -/
 theorem sale_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .sale ↔
-    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ (c = .jp ∧ (g = .given ∨ g = .donated))) := by
+    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ (c = .jp ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated))) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
 /-- **#62** Stolen or lost coins are never a sale in any country. -/

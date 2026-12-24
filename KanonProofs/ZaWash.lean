@@ -14,8 +14,8 @@ are numbers. The law itself, and that a day's sales are taken together, are read
 
 * **Counted once (`always`, `in_the_end`):** what the sales count for and what is still in the coins held always add up to what was got less
   what was paid; once every coin is sold, exactly got less paid. A loss is put off, never lost and never counted twice.
-* **A gain is never touched, and a loss counts whole or not at all (`put_off_only_losses`).**
-* **Only within 45 days (`near_before`, `near_after`), and each coin bought takes one loss (`takes_one`).**
+* **A gain is never touched (`gain_counts`), and only losses are put off (`put_off_only_losses`).**
+* **Only within 45 days (`near_before`, `near_after`), and each coin bought takes one loss (`takes_one`, `bought_after_takes_one`).**
 * **How much (`how_much`):** at the end of a day, the first losses are put off, as many as there are coins bought in the last 45 days and still held.
 * **SARS's own examples (`mark`, `mark_later`, `partly`, `craig`).**
 -/
@@ -192,8 +192,7 @@ theorem settle_all_losses (ls : List Lost) (s : State) (hl : ∀ l ∈ ls, 0 < l
   | nil => exact h
   | cons l ls ih => exact ih _ (fun x hx => hl x (by simp [hx])) (settle_losses s l (hl l (by simp)) h)
 
-/-- **#66** Only a loss is ever put off: every coin on the two lists was sold for less than it cost, so a sale at a gain, or for what the coin cost,
-counts as it is, in any history. -/
+/-- **#66** Only a loss is ever put off: every coin on the two lists was sold for less than it cost, in any history. -/
 theorem put_off_only_losses (xs : List Step) : Losses (run start xs) := by
   have : ∀ (ys : List Step) (s : State), Losses s → Losses (run s ys) := by
     intro ys
@@ -243,6 +242,16 @@ theorem near_before (l : Lost) (b b' : List Coin) (h : onto l b = some b') :
 /-- **#66** A coin bought after takes on only a loss of the 45 days before it (or, the days being the same, of that day). -/
 theorem near_after (d : ℕ) (ls : List Lost) (l : Lost) (rest : List Lost) (h : takes d ls = some (l, rest)) : l ∈ ls ∧ near d l.day = true :=
   ⟨(takes_mem d ls l rest h).1, (takes_mem d ls l rest h).2.1⟩
+
+/-- **#66** A coin sold for what it cost or more counts as it is, at once: nothing of it is put off or waits. -/
+theorem gain_counts (s : State) (c : Coin) (cs : List Coin) (p : ℚ) (d : ℕ) (hb : s.book = c :: cs) (hp : c.cost ≤ p) :
+    (step s (.sell p d)).counted = s.counted + (p - c.cost) ∧ (step s (.sell p d)).today = s.today ∧ (step s (.sell p d)).waiting = s.waiting := by
+  simp [step, hb, not_lt.mpr hp]
+
+/-- **#66** A coin bought after a sale at a loss, within the 45 days, takes that one loss onto its cost and can take no other. -/
+theorem bought_after_takes_one (s : State) (l : Lost) (rest : List Lost) (c : ℚ) (d : ℕ) (h : takes d s.waiting = some (l, rest)) :
+    (step s (.buy c d)).book = s.book ++ [⟨c + l.loss, d, false⟩] ∧ (step s (.buy c d)).waiting = rest := by
+  simp [step, h]
 
 /-- **#66** A coin that took a loss never takes another. -/
 theorem takes_one (l : Lost) (b : List Coin) (h : ∀ c ∈ b, c.fresh = false) : onto l b = none := by

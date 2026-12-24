@@ -564,6 +564,38 @@
       "file": "DaAdjust.lean",
       "sha": "adfa91a15931c330"
     },
+    "Kanon.DayOrder.Covered": {
+      "file": "DayOrder.lean",
+      "sha": "8955d873a09c9c83"
+    },
+    "Kanon.DayOrder.Rec": {
+      "file": "DayOrder.lean",
+      "sha": "9b4e75204d935bd0"
+    },
+    "Kanon.DayOrder.ShortLast": {
+      "file": "DayOrder.lean",
+      "sha": "ac239da1739da77e"
+    },
+    "Kanon.DayOrder.after": {
+      "file": "DayOrder.lean",
+      "sha": "4470bd68f954b3bf"
+    },
+    "Kanon.DayOrder.firstIn": {
+      "file": "DayOrder.lean",
+      "sha": "b2408f5ac0b74934"
+    },
+    "Kanon.DayOrder.held": {
+      "file": "DayOrder.lean",
+      "sha": "a16bfcfe2dbe03ea"
+    },
+    "Kanon.DayOrder.net": {
+      "file": "DayOrder.lean",
+      "sha": "563e0e084b5d5da2"
+    },
+    "Kanon.DayOrder.order": {
+      "file": "DayOrder.lean",
+      "sha": "a215982cb05ef2a2"
+    },
     "Kanon.DeLosses.Step": {
       "file": "DeLosses.lean",
       "sha": "c7ad7b64d54db2cd"
@@ -3173,7 +3205,7 @@
       "sha": "7f68801a10949d1f"
     }
   },
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were; a day's order (#65) 2026-12-24: every DayOrder.lean statement reviewed (audit/REVIEW-2026-12-24-day-order.md) against kanon-app 6631497, OK to lock once pasted in as written, and they were",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -3642,6 +3674,66 @@
     "Kanon.DaAdjust.colH_unreported": {
       "file": "DaAdjust.lean",
       "sha": "ab0cc12bcfff8e70"
+    },
+    "Kanon.DayOrder.firstIn_ins": {
+      "file": "DayOrder.lean",
+      "sha": "5603c0692c1027d9"
+    },
+    "Kanon.DayOrder.firstIn_isIn": {
+      "file": "DayOrder.lean",
+      "sha": "febf3cd99401203e"
+    },
+    "Kanon.DayOrder.firstIn_length": {
+      "file": "DayOrder.lean",
+      "sha": "a43cde3ceeeddbbd"
+    },
+    "Kanon.DayOrder.firstIn_none": {
+      "file": "DayOrder.lean",
+      "sha": "a0b6ebde7018a6b6"
+    },
+    "Kanon.DayOrder.firstIn_perm": {
+      "file": "DayOrder.lean",
+      "sha": "a4d61a4e0e570ec3"
+    },
+    "Kanon.DayOrder.ins_kept": {
+      "file": "DayOrder.lean",
+      "sha": "43c0d4cadb906304"
+    },
+    "Kanon.DayOrder.net_outs": {
+      "file": "DayOrder.lean",
+      "sha": "af77453058fbab40"
+    },
+    "Kanon.DayOrder.net_perm": {
+      "file": "DayOrder.lean",
+      "sha": "debc716796f5885f"
+    },
+    "Kanon.DayOrder.never_short": {
+      "file": "DayOrder.lean",
+      "sha": "a3904a61c3755e61"
+    },
+    "Kanon.DayOrder.only_enough": {
+      "file": "DayOrder.lean",
+      "sha": "3275136fb32563b7"
+    },
+    "Kanon.DayOrder.order_id": {
+      "file": "DayOrder.lean",
+      "sha": "cdb65c92efd1447a"
+    },
+    "Kanon.DayOrder.order_perm": {
+      "file": "DayOrder.lean",
+      "sha": "f7e48fa18fc5b054"
+    },
+    "Kanon.DayOrder.outs_kept": {
+      "file": "DayOrder.lean",
+      "sha": "4cb41f8e864625e5"
+    },
+    "Kanon.DayOrder.short_last": {
+      "file": "DayOrder.lean",
+      "sha": "db5f6ca9aeb938fc"
+    },
+    "Kanon.DayOrder.sold_then_bought": {
+      "file": "DayOrder.lean",
+      "sha": "4c5e8eba578b170a"
     },
     "Kanon.DeLosses.conserves": {
       "file": "DeLosses.lean",

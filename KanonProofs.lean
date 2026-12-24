@@ -60,3 +60,4 @@ import KanonProofs.GetOut
 import KanonProofs.UkSavings
 import KanonProofs.Canada
 import KanonProofs.Australia
+import KanonProofs.DayOrder

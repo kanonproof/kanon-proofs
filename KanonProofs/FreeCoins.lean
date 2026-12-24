@@ -219,7 +219,7 @@ def does : Country → Gone → Option Does
   | .it, .given => some .leaves | .it, .donated => some .leaves | .it, .stolen => some .leaves | .it, .lost => some .leaves
   | .ca, .gift => some .sale | .ca, .giftSpouse => some .leaves | .ca, .donated => some .sale
   | .au, .given => some .sale | .au, .donated => some .sale | .au, .stolen => some .loss | .au, .lost => some .loss
-  | .za, .gift => some .sale | .za, .giftSpouse => some .leaves | .za, .donated => some .leaves | .za, .stolen => some .loss | .za, .lost => some .loss
+  | .za, .gift => some .sale | .za, .giftFamily => some .sale | .za, .giftSpouse => some .leaves | .za, .donated => some .leaves | .za, .stolen => some .loss | .za, .lost => some .loss
   | .br, .given => some .leaves | .br, .donated => some .leaves | .br, .stolen => some .leaves | .br, .lost => some .leaves
   | .ind, .given => some .leaves | .ind, .donated => some .leaves | .ind, .stolen => some .leaves | .ind, .lost => some .leaves
   | .ng, .stolen => some .leaves | .ng, .lost => some .leaves
@@ -236,7 +236,7 @@ def used (c : Country) (g : Gone) (priced : Bool) : Option Does :=
 Japan and Australia any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, in South Africa a gift to
 anyone but a spouse or a public benefit organisation, each only with a value that day; and nothing else in any of the fifteen. -/
 theorem sale_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .sale ↔
-    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated)) ∨ (c = .za ∧ g = .gift)) := by
+    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated)) ∨ (c = .za ∧ (g = .gift ∨ g = .giftFamily))) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
 /-- **#62** Stolen or lost coins are never a sale in any country. -/

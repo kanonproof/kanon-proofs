@@ -7,6 +7,8 @@ A gift, an airdrop asked for nothing in return, coins mined, a new coin from a f
 (`kanon-app/src/lib/money-map/labels.ts`, `IN` and `labelled`), and each country's law decides whether they are income that
 day, what they cost, and since when they count as held. The law itself is read in `kanon-app/data/official/labels-more.md`
 and `gifts-losses.md` (Canada's in `canada.md`, Australia's in `australia.md`), not proved here. `other` is a country the app has no rules for. The US rule for a gift from anyone but a husband or wife is #58's (`Gifts.lean`).
+In Brazil `giver` is the value in the gift's papers; in India `spouse` stands for a gift from any relative, or from others when all of the
+year's come to ₹50,000 or less, and `gifted` for one above that.
 
 * **Income (`at_income`):** coins that count as income count at their value the day they came, and that is then their cost.
 * **Counted once (`once`):** that income and the gain on a later sale add up to what the sale brought in, no more and no less.
@@ -20,7 +22,7 @@ and `gifts-losses.md` (Canada's in `canada.md`, Australia's in `australia.md`), 
   and Nigeria, mining too; in Thailand only coins given away in a promotion are one.
 * **Australia's airdrop (`free_coins`, `at_value`):** the one case of coins that came for nothing, aren't income and still have a cost: their
   value that day (the ATO's draft ruling TR 2026/D1).
-* **Coins that went out (`does`):** which answers count as a sale, per country, and that a sale always has a value; and that coins lost
+* **Coins that went out (`does`):** which of the answers the app offers count as a sale, per country, and that a sale always has a value; and that coins lost
   or stolen are a loss of what they cost in Australia and South Africa only (`loss_iff`, `loss_is_cost`).
 -/
 
@@ -85,7 +87,8 @@ theorem once (t : Tax) (ht : t = .income ∨ t = .zero) (value paid : Option ℚ
   · simp at h
   · rcases ht with rfl | rfl <;> simp only [Option.some.injEq] at h <;> subst h <;> simp [counted]
 
-/-- **#62** Coins at their value that day (a gift; in Australia an airdrop): no income, and a sale's gain is what it brings above that value. -/
+/-- **#62** Coins at their value that day (a gift; in Australia an airdrop): no income is booked (see `gift_not_income` for India), and a sale's gain
+is what it brings above that value. -/
 theorem at_value (v : ℚ) (paid : Option ℚ) (bought : Option ℕ) (day : ℕ) (b : Booked)
     (h : book .value (some v) paid bought day = some b) (p : ℚ) : b.income = 0 ∧ counted b p = p - v := by
   unfold book at h
@@ -93,7 +96,7 @@ theorem at_value (v : ℚ) (paid : Option ℚ) (bought : Option ℕ) (day : ℕ)
   · simp at h
   · simp only [Option.map_some, Option.some.injEq] at h; subst h; simp [counted]
 
-/-- **#62** A gift at what the giver paid: no income, and a sale's gain is what it brings above that. -/
+/-- **#62** A gift at what the giver paid: no income is booked, and a sale's gain is what it brings above that. -/
 theorem at_giver (t : Tax) (ht : t = .giver ∨ t = .giverDated) (c : ℚ) (value : Option ℚ) (bought : Option ℕ) (day : ℕ) (b : Booked)
     (h : book t value (some c) bought day = some b) (p : ℚ) : b.income = 0 ∧ counted b p = p - c := by
   unfold book at h
@@ -198,7 +201,8 @@ theorem free_coins (c : Country) (f : Free) (hf : f = .airdrop ∨ f = .fork ∨
     t = .income ∨ t = .zero ∨ (c = .au ∧ f = .airdrop ∧ t = .value) := by
   rcases hf with rfl | rfl | rfl <;> cases c <;> simp [rule] at h <;> subst h <;> simp
 
-/-- **#62** A gift received is never income, and never costs nothing by rule. -/
+/-- **#62** A gift received is never booked as income, and never costs nothing by rule. (In India one from someone who isn't a relative, over
+₹50,000 in the year, is income by law, the case `.ind, .gifted`: KANON gives its cost, that value, and doesn't work the income out.) -/
 theorem gift_not_income (c : Country) (f : Free) (hf : f = .gifted ∨ f = .spouse) (t : Tax) (h : rule c f = some t) :
     t ≠ .income ∧ t ≠ .zero := by
   rcases hf with rfl | rfl <;> cases c <;> simp [rule] at h <;> subst h <;> simp
@@ -234,7 +238,8 @@ def used (c : Country) (g : Gone) (priced : Bool) : Option Does :=
 
 /-- **#62** Which coins given away count as a sale: in the UK a gift to anyone but a husband, wife, civil partner or charity, in
 Japan and Australia any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, in South Africa a gift to
-anyone but a spouse or a public benefit organisation, each only with a value that day; and nothing else in any of the fifteen. -/
+anyone but a spouse or a public benefit organisation, each only with a value that day; and no other answer the app offers in any of the fifteen.
+(In Nigeria, Spain and France a gift given can count as a disposal by law: the app doesn't offer that answer there.) -/
 theorem sale_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .sale ↔
     priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated)) ∨ (c = .za ∧ (g = .gift ∨ g = .giftFamily))) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]

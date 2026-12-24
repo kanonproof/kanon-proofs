@@ -3203,9 +3203,77 @@
     "Kanon.ZaTrader.traderTaxable": {
       "file": "ZaTrader.lean",
       "sha": "7f68801a10949d1f"
+    },
+    "Kanon.ZaWash.Coin": {
+      "file": "ZaWash.lean",
+      "sha": "19cb40499ee02121"
+    },
+    "Kanon.ZaWash.Even": {
+      "file": "ZaWash.lean",
+      "sha": "1e91f6209a63ee9d"
+    },
+    "Kanon.ZaWash.Losses": {
+      "file": "ZaWash.lean",
+      "sha": "52c0646427783a17"
+    },
+    "Kanon.ZaWash.Lost": {
+      "file": "ZaWash.lean",
+      "sha": "f6f3bc581f6327de"
+    },
+    "Kanon.ZaWash.State": {
+      "file": "ZaWash.lean",
+      "sha": "eda691af75d4b162"
+    },
+    "Kanon.ZaWash.Step": {
+      "file": "ZaWash.lean",
+      "sha": "76e2cb98cd4e04f2"
+    },
+    "Kanon.ZaWash.able": {
+      "file": "ZaWash.lean",
+      "sha": "bbcd9b95a6bb2908"
+    },
+    "Kanon.ZaWash.after": {
+      "file": "ZaWash.lean",
+      "sha": "00143c530c8d9ebc"
+    },
+    "Kanon.ZaWash.held": {
+      "file": "ZaWash.lean",
+      "sha": "d4a6e4764cb40c6b"
+    },
+    "Kanon.ZaWash.many": {
+      "file": "ZaWash.lean",
+      "sha": "2dfa091bf9cf1a8d"
+    },
+    "Kanon.ZaWash.near": {
+      "file": "ZaWash.lean",
+      "sha": "52ad57c60f8faf25"
+    },
+    "Kanon.ZaWash.onto": {
+      "file": "ZaWash.lean",
+      "sha": "889d2254a50a5892"
+    },
+    "Kanon.ZaWash.run": {
+      "file": "ZaWash.lean",
+      "sha": "b0e626cf7d6698f7"
+    },
+    "Kanon.ZaWash.settle": {
+      "file": "ZaWash.lean",
+      "sha": "0c6886a8b53b37f8"
+    },
+    "Kanon.ZaWash.start": {
+      "file": "ZaWash.lean",
+      "sha": "566a5fbe6ec8b112"
+    },
+    "Kanon.ZaWash.step": {
+      "file": "ZaWash.lean",
+      "sha": "48aeb87c5e236d7a"
+    },
+    "Kanon.ZaWash.takes": {
+      "file": "ZaWash.lean",
+      "sha": "fa14ecf89c50a777"
     }
   },
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were; a day's order (#65) 2026-12-24: every DayOrder.lean statement reviewed (audit/REVIEW-2026-12-24-day-order.md) against kanon-app 6631497, OK to lock once pasted in as written, and they were",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were; a day's order (#65) 2026-12-24: every DayOrder.lean statement reviewed (audit/REVIEW-2026-12-24-day-order.md) against kanon-app 6631497, OK to lock once pasted in as written, and they were; South Africa, 45 days (#66) 2026-12-24: every ZaWash.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-24-za-45-days.md) against kanon-app 23b401a, OK to lock",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -7386,6 +7454,94 @@
     "Kanon.ZaTrader.trader_not_below_investor": {
       "file": "ZaTrader.lean",
       "sha": "be6aa9f452da3b2f"
+    },
+    "Kanon.ZaWash.always": {
+      "file": "ZaWash.lean",
+      "sha": "1b3929fe9c03db53"
+    },
+    "Kanon.ZaWash.bought_after_takes_one": {
+      "file": "ZaWash.lean",
+      "sha": "83a6f63afcb17fad"
+    },
+    "Kanon.ZaWash.craig": {
+      "file": "ZaWash.lean",
+      "sha": "ec8a5132f9e8ea74"
+    },
+    "Kanon.ZaWash.gain_counts": {
+      "file": "ZaWash.lean",
+      "sha": "901e1d2b3eb0101a"
+    },
+    "Kanon.ZaWash.how_much": {
+      "file": "ZaWash.lean",
+      "sha": "6c674756a2fe77d4"
+    },
+    "Kanon.ZaWash.in_the_end": {
+      "file": "ZaWash.lean",
+      "sha": "e5046baba123c4b3"
+    },
+    "Kanon.ZaWash.mark": {
+      "file": "ZaWash.lean",
+      "sha": "744ce20799eb453e"
+    },
+    "Kanon.ZaWash.mark_later": {
+      "file": "ZaWash.lean",
+      "sha": "eaa4564e07c0f3d9"
+    },
+    "Kanon.ZaWash.near_after": {
+      "file": "ZaWash.lean",
+      "sha": "da962520f76cd6e5"
+    },
+    "Kanon.ZaWash.near_before": {
+      "file": "ZaWash.lean",
+      "sha": "b058636fdb4cff5d"
+    },
+    "Kanon.ZaWash.none_near": {
+      "file": "ZaWash.lean",
+      "sha": "03c604c9bb01ad76"
+    },
+    "Kanon.ZaWash.onto_able": {
+      "file": "ZaWash.lean",
+      "sha": "423d2904e6f94d35"
+    },
+    "Kanon.ZaWash.onto_cost": {
+      "file": "ZaWash.lean",
+      "sha": "932952681469727a"
+    },
+    "Kanon.ZaWash.partly": {
+      "file": "ZaWash.lean",
+      "sha": "0f2a991f5c89350e"
+    },
+    "Kanon.ZaWash.put_off_only_losses": {
+      "file": "ZaWash.lean",
+      "sha": "86b3cc5baccf4ded"
+    },
+    "Kanon.ZaWash.settle_all": {
+      "file": "ZaWash.lean",
+      "sha": "d64ee01bbfd540aa"
+    },
+    "Kanon.ZaWash.settle_all_losses": {
+      "file": "ZaWash.lean",
+      "sha": "3b1039e4cc2e46f5"
+    },
+    "Kanon.ZaWash.settle_even": {
+      "file": "ZaWash.lean",
+      "sha": "ab0d59497d89c667"
+    },
+    "Kanon.ZaWash.settle_losses": {
+      "file": "ZaWash.lean",
+      "sha": "31394145ac613afc"
+    },
+    "Kanon.ZaWash.step_even": {
+      "file": "ZaWash.lean",
+      "sha": "a88231a8b6e83f8b"
+    },
+    "Kanon.ZaWash.takes_mem": {
+      "file": "ZaWash.lean",
+      "sha": "973fd967c7a887b6"
+    },
+    "Kanon.ZaWash.takes_one": {
+      "file": "ZaWash.lean",
+      "sha": "7ec0d1b62a310e69"
     }
   }
 }

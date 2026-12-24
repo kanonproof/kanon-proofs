@@ -11,18 +11,22 @@ import Mathlib.Tactic
   gains before the half. KANON takes them off gains without the half first; no other way of sharing them out leaves less to be taxed.
 * **Each loss is used once (`used_once`, `years_total`):** what the losses take off and what waits add up to the losses there were; over
   any run of years, what is counted (before the half) is the gains less the losses, plus the losses still waiting.
-* **Never below 0 (`net_bounds`):** and never more than the year's gains; the half takes off exactly half of what is left of the
-  gains on coins held 12 months or more.
-* **Two numbers are enough (`two_numbers`):** the planner keeps a year as two numbers (gains with the half; every other gain less every
-  loss) in place of three, and gets the same answer in any order of sales.
-* **Wrapping (`wrap_once`):** a wrap that counts as a sale at what the new coin is worth, which is then the new coin's cost, moves gain
-  from the later sale to the wrap, and adds and loses nothing.
+* **Never below 0 (`net_bounds`):** and never more than the year's gains; the half takes off half of what is left of the
+  gains on coins held 12 months or more, so never more than half of them.
+* **Two numbers are enough (`two_numbers`, `planner_two_years`):** a year is kept as two numbers (gains with the half; every other gain less
+  every loss) in place of three. "Ways out" and the tax-loss finder take earlier years' losses off the second; "Get money out" keeps them apart
+  and carries what is left into the next tax year. Both give the report's figures, in any order of sales.
+* **Wrapping (`wrap_once`, `wrap_can_cost`):** when a wrap counts as a sale, the gain at the wrap and the gain at the later sale add up, before
+  the half, to the gain with no wrap. The 12 months start again, so less of it may get the half.
 * **The tax (`tax_mono`, `tax_added`):** for the three years KANON has rates for, more income never means less tax and Medicare levy, so a
   net gain never lowers the bill; and it never adds more than the gain itself.
 
-Not covered: which coins are sold first and whether 12 months have passed (the lot ledger's proofs); the rules from 1 July 2027 (KANON
-marks those sales and doesn't work out their year); rounding to cents; the Medicare levy's family thresholds and surcharge, and offsets
-other than the low income one; collectables and coins kept for personal use.
+Not covered: which coins are sold first and whether 12 months have passed (the lot ledger's proofs); the rules for what a coin gains from 1
+July 2027 (the report marks a year with such sales and says not to use its figures; a plan that reaches 2027/28 uses today's prices and the old
+steps); capital gains and losses on anything but crypto; a smaller half for time as a foreign or temporary resident (s. 115-115); rounding to
+cents; the Medicare levy's family thresholds and its surcharge, which can add more than a small gain, and its later thresholds (2025/26's is
+used for all three years); offsets other than the low income one (from 2027/28 also the Working Australians one, $250); study loans;
+collectables and coins kept for personal use.
 -/
 
 namespace Kanon.Australia
@@ -149,9 +153,7 @@ theorem net_two (s l w : ℚ) : net s l w = netOf (s - w, l) ∧ lossOut s l w =
       show s - w - 0 = s - w by ring, show (0:ℚ) - (s - w) = w - s by ring, max_eq_left (by linarith : (0:ℚ) ≤ s - w), max_eq_right (by linarith : w - s ≤ 0)]
     exact ⟨rfl, rfl⟩
 
-/-- **#64** The planner's two numbers, with earlier years' losses taken off the first, give the report's net gain and the losses
-left, whatever the order of the sales. -/
-theorem two_numbers (xs : List Sale) (lossIn : ℚ) :
+theorem two_numbers_same (xs : List Sale) (lossIn : ℚ) :
     netOf (so_far (-lossIn, 0) xs) = net (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + lossIn) ∧
     lossOf (so_far (-lossIn, 0) xs) = lossOut (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + lossIn) := by
   have := net_two (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + lossIn)
@@ -159,6 +161,61 @@ theorem two_numbers (xs : List Sale) (lossIn : ℚ) :
   have e : ((-lossIn, (0:ℚ)).1 + (sums xs).1 - (sums xs).2.2, (-lossIn, (0:ℚ)).2 + (sums xs).2.1) = ((sums xs).1 - ((sums xs).2.2 + lossIn), (sums xs).2.1) := by
     ext <;> simp only <;> ring
   rw [e]; exact ⟨rfl, rfl⟩
+
+theorem sums_perm {xs ys : List Sale} (h : xs.Perm ys) : sums xs = sums ys := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => simp only [sums, ih]
+  | swap x y l =>
+    simp only [sums]
+    split_ifs <;> ext <;> simp only <;> ring
+  | trans _ _ h1 h2 => exact h1.trans h2
+
+/-- **#64** Two numbers, with earlier years' losses taken off the first ("Ways out", the tax-loss finder), give the report's net gain and
+the losses left, whatever order the sales are taken in. -/
+theorem two_numbers {xs ys : List Sale} (h : xs.Perm ys) (lossIn : ℚ) :
+    netOf (so_far (-lossIn, 0) xs) = net (sums ys).1 (sums ys).2.1 ((sums ys).2.2 + lossIn) ∧
+    lossOf (so_far (-lossIn, 0) xs) = lossOut (sums ys).1 (sums ys).2.1 ((sums ys).2.2 + lossIn) := by
+  rw [← sums_perm h]; exact two_numbers_same xs lossIn
+
+/-- `getout.ts`, `yearOf`: a year from its two numbers, with earlier years' losses kept apart (`w`): what is counted before the half, the net
+gain, and the losses left. -/
+def planned (w : ℚ) (a : ℚ × ℚ) : ℚ × ℚ × ℚ :=
+  (net (max a.1 0) a.2 (max (-a.1) 0 + w) + half (max a.1 0) a.2 (max (-a.1) 0 + w), net (max a.1 0) a.2 (max (-a.1) 0 + w), lossOut (max a.1 0) a.2 (max (-a.1) 0 + w))
+/-- The report's year from its sales: what is counted before the half, the net gain, the losses left. -/
+def reported (w : ℚ) (xs : List Sale) : ℚ × ℚ × ℚ :=
+  (net (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + w) + half (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + w), net (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + w), lossOut (sums xs).1 (sums xs).2.1 ((sums xs).2.2 + w))
+
+theorem half_two (s l w s' w' : ℚ) (h : s - w = s' - w') : net s l w = net s' l w' ∧ half s l w = half s' l w' ∧ lossOut s l w = lossOut s' l w' := by
+  have h2 : w - s = w' - s' := by linarith
+  unfold net half lossOut; rw [h, h2]; exact ⟨rfl, rfl, rfl⟩
+
+theorem so_far_append (xs ys : List Sale) (a : ℚ × ℚ) : so_far (so_far a xs) ys = so_far a (xs ++ ys) := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons x xs ih => exact ih _
+
+/-- **#64** "Get money out", one year: the two numbers of the sales so far (`old`) and of the plan's (`new`), with earlier years' losses kept
+apart, give the report's year on all of them, whatever order they are taken in. -/
+theorem planner_year (old new all : List Sale) (h : (old ++ new).Perm all) (w : ℚ) :
+    planned w (so_far (so_far (0, 0) old) new) = reported w all := by
+  have hs : so_far (so_far (0, 0) old) new = ((sums all).1 - (sums all).2.2, (sums all).2.1) := by
+    rw [so_far_append, so_far_sums, sums_perm h]; simp
+  rw [hs]
+  obtain ⟨a, b, c⟩ := half_two (max ((sums all).1 - (sums all).2.2) 0) (sums all).2.1 (max (-((sums all).1 - (sums all).2.2)) 0 + w) (sums all).1 ((sums all).2.2 + w) (by
+    rcases le_total ((sums all).1 - (sums all).2.2) 0 with h | h
+    · rw [max_eq_right h, max_eq_left (by linarith)]; ring
+    · rw [max_eq_left h, max_eq_right (by linarith)]; ring)
+  simp only [planned, reported, a, b, c]
+
+/-- **#64** And the year after, with the loss the first leaves: both years are the report's. -/
+theorem planner_two_years (old new all next next' : List Sale) (h : (old ++ new).Perm all) (h' : next.Perm next') (w : ℚ) :
+    planned w (so_far (so_far (0, 0) old) new) = reported w all ∧
+    planned (planned w (so_far (so_far (0, 0) old) new)).2.2 (so_far (0, 0) next) = reported (reported w all).2.2 next' := by
+  have h1 := planner_year old new all h w
+  refine ⟨h1, ?_⟩
+  rw [h1]
+  exact planner_year [] next next' (by simpa using h') _
 
 /-! ## Losses across years -/
 
@@ -180,16 +237,38 @@ theorem years_total (ys : List (ℚ × ℚ × ℚ)) (w : ℚ) :
 
 /-! ## Wrapping -/
 
-/-- **#64** Coins that cost `c` are wrapped when the wrapped coin is worth `v`, which is then its cost, and sold for `p`: the two results
-add up to what the coins sold for less what they cost, as if there had been no wrap. -/
-theorem wrap_once (c v p : ℚ) : (v - c) + (p - v) = p - c := by ring
+/-- A year's gains less its losses. -/
+theorem sums_total (xs : List Sale) : (sums xs).1 + (sums xs).2.1 - (sums xs).2.2 = (xs.map Sale.gain).sum := by
+  induction xs with
+  | nil => simp [sums]
+  | cons x xs ih => unfold sums; split_ifs <;> simp only [List.map_cons, List.sum_cons] <;> linarith
+
+/-- **#64** Coins that cost `c` are wrapped when the wrapped coin is worth `v`, which is then its cost, and sold for `p`. Before the half, a year with
+both results in it counts (or leaves as a loss) the same in all as with the one sale and no wrap, however long either coin was held
+(`a`, `b`, `d`). The half can differ: the wrapped coin's 12 months start again (`wrap_can_cost`). -/
+theorem wrap_once (c v p w : ℚ) (a b d : Bool) (xs : List Sale) :
+    (reported w (⟨v - c, a⟩ :: ⟨p - v, b⟩ :: xs)).1 - (reported w (⟨v - c, a⟩ :: ⟨p - v, b⟩ :: xs)).2.2
+      = (reported w (⟨p - c, d⟩ :: xs)).1 - (reported w (⟨p - c, d⟩ :: xs)).2.2 := by
+  have t := fun ys : List Sale => used_once (sums ys).1 (sums ys).2.1 ((sums ys).2.2 + w)
+  have s1 := sums_total (⟨v - c, a⟩ :: ⟨p - v, b⟩ :: xs)
+  have s2 := sums_total (⟨p - c, d⟩ :: xs)
+  simp only [List.map_cons, List.sum_cons] at s1 s2
+  have t1 := t (⟨v - c, a⟩ :: ⟨p - v, b⟩ :: xs)
+  have t2 := t (⟨p - c, d⟩ :: xs)
+  simp only [reported]
+  linarith
+
+/-- **#64, an example:** coins held over 12 months, wrapped at what they cost and sold $10,000 up within 12 months of the wrap: $10,000 counts, not the
+$5,000 that would have counted with no wrap. -/
+theorem wrap_can_cost : (reported 0 [⟨0, true⟩, ⟨10000, false⟩]).2.1 = 10000 ∧ (reported 0 [⟨10000, true⟩]).2.1 = 5000 := by
+  norm_num [reported, sums, net]
 
 /-! ## The tax -/
 
 /-- Income above a limit. -/
 def above (lo x : ℚ) : ℚ := max (x - lo) 0
-/-- `AU_YEARS`: the lowest rate, by the year's first July. -/
-def lowest : ℕ → ℚ | 2025 => 16/100 | 2026 => 15/100 | _ => 14/100
+/-- `auYear`: the lowest rate, by the year's first July; a year before 2025/26 takes 2025/26's, one after 2027/28 takes 2027/28's. -/
+def lowest (year : ℕ) : ℚ := if year ≤ 2025 then 16/100 else if year = 2026 then 15/100 else 14/100
 /-- The resident bands: nothing to $18,200, the lowest rate to $45,000, 30% to $135,000, 37% to $190,000, 45% above. -/
 def bands (r x : ℚ) : ℚ :=
   r * above 18200 x + (30/100 - r) * above 45000 x + 7/100 * above 135000 x + 8/100 * above 190000 x
@@ -197,7 +276,7 @@ def bands (r x : ℚ) : ℚ :=
 def offset (x : ℚ) : ℚ := if x ≤ 37500 then 700 else if x ≤ 45000 then 700 - (x - 37500) * (5/100) else max (325 - (x - 45000) * (15/1000)) 0
 /-- The Medicare levy: 10 cents a dollar above $28,011 until it is 2% of the income. -/
 def levy (x : ℚ) : ℚ := min (above 28011 x * (1/10)) (x * (2/100))
-/-- `auIncomeTax`. -/
+/-- `auIncomeTax`, for an income of 0 or more; the app counts a lower one as 0. -/
 def tax (year : ℕ) (x : ℚ) : ℚ := max (bands (lowest year) x - offset x) 0 + levy x
 
 theorem above_step (lo : ℚ) {x y : ℚ} (h : x ≤ y) : 0 ≤ above lo y - above lo x ∧ above lo y - above lo x ≤ y - x := by
@@ -220,7 +299,7 @@ theorem levy_step {x y : ℚ} (h : x ≤ y) : 0 ≤ levy y - levy x ∧ levy y -
     simp only [min_eq_left, min_eq_right, a, b] <;> constructor <;> linarith
 
 theorem lowest_bounds (year : ℕ) : 14/100 ≤ lowest year ∧ lowest year ≤ 16/100 := by
-  unfold lowest; split <;> norm_num
+  unfold lowest; split_ifs <;> norm_num
 
 theorem bands_step (r : ℚ) (h0 : 0 ≤ r) (h1 : r ≤ 30/100) {x y : ℚ} (h : x ≤ y) :
     0 ≤ bands r y - bands r x ∧ bands r y - bands r x ≤ (y - x) * (45/100) := by

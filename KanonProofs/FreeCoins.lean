@@ -243,7 +243,8 @@ def result : Does → ℚ → ℚ → ℚ
   | .loss, _, c => 0 - c
   | _, _, _ => 0
 
-/-- **#62** A loss is exactly what the coins cost, whatever they were worth that day; and never more than a sale at any value would leave. -/
+/-- **#62** By definition of `result` (`map.ts` books such coins as sold for 0), a loss is what the coins cost; and it is never more than a sale at any value
+would leave. -/
 theorem loss_is_cost (v c : ℚ) (hv : 0 ≤ v) : result .loss v c = -c ∧ result .loss v c ≤ result .sale v c := by
   constructor <;> simp [result] <;> linarith
 

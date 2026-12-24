@@ -12,7 +12,8 @@ Act s. 47, 54, 40(2)(g)(i), 53(1)(f); the CRA's Guide T4037 and technical interp
   of its loss that is put off is added to their cost.
 * **The superficial part (`denied_bounds`, `denied_all`, `denied_none`):** `min (S, P, B) / S` of a loss: never below 0 nor above
   the loss; all of it when at least as many were bought in the 61 days and are left at their end as were sold; none of it when none
-  was bought or none is left.
+  was bought or none is left. Coins given to a spouse in those days count as bought and as left (`step`, `put_off_more`), and that part
+  goes into the spouse's cost; coins that left with no record in those days count as left.
 * **A gain is never touched, a loss never becomes a gain (`counted_gain`, `counted_loss`).**
 * **Nothing is lost, only put off (`run_total`, `all_sold`):** over any history, what counts adds up to what came in less what was
   paid, plus the cost still held (denied losses in it) and those waiting for their coins; once every coin is gone and no loss
@@ -21,7 +22,7 @@ Act s. 47, 54, 40(2)(g)(i), 53(1)(f); the CRA's Guide T4037 and technical interp
 * **The 61 days (`window_61`).**
 * **Losses across years (`years_total`):** over any run of years, what is taxed (before the half) is the years' results added up,
   less the loss brought in, plus the loss still waiting: each loss is used once.
-* **The tax (`income_tax_mono`, `extra_tax`):** bands of growing income less a credit for a basic amount that is fixed or shrinks,
+* **The tax (`income_tax_mono`, `app_tax_mono`, `extra_tax`):** bands of growing income less a credit for a basic amount that is fixed or shrinks,
   with Ontario's surtax and premium and Quebec's abatement, never fall as income rises, so half of a gain never lowers the tax.
 
 Not covered: what the person's spouse or company buys (the app can't see it and says so); several sales sharing one purchase (each is
@@ -109,7 +110,8 @@ structure Pool where
   cost : ℚ
   waiting : ℚ
 
-/-- What happens to one coin. `sell`: `bought` and `left` are the person's own P and B, `given` the coins given to a spouse in those
+/-- What happens to one coin. `sell`: `bought` and `left` are the person's own P and B
+(coins that left with no record in those days still count in B), `given` the coins given to a spouse in those
 days, which count in both; `before`: some of the coins bought came in before the sale. `leave`: coins that go with their cost (to a
 spouse, or with no record of where). -/
 inductive Event
@@ -141,7 +143,8 @@ def net (s : Pool) : Event → ℚ
   | .sell q p b l g _ => p + (putOff q (b + g) (l + g) p (costOf s.qty s.cost q) - putOff q b l p (costOf s.qty s.cost q))
   | .leave q => costOf s.qty s.cost q
 
-/-- A whole history: the pool at its end, all that counted, and all that came in less what was paid for coins that didn't leave. -/
+/-- A whole history: the pool at its end, all that counted, and all that came in less what was paid, apart from the cost that left with
+coins and the losses put off onto a spouse's coins (`net`). -/
 def run : Pool → List Event → Pool × ℚ × ℚ
   | s, [] => (s, 0, 0)
   | s, e :: es => let r := run (step s e).1 es; (r.1, (step s e).2 + r.2.1, net s e + r.2.2)
@@ -153,8 +156,8 @@ theorem step_total (s : Pool) (e : Event) :
   | sell q p b l g before => simp only [step, net, counts]; split <;> ring
   | leave q => simp only [step, net]; ring
 
-/-- **#63** Over any history, what counted is what came in less what was paid (for coins that didn't leave), plus the cost still
-held and the losses still waiting, less those there at the start. -/
+/-- **#63** Over any history, what counted is what came in less what was paid (coins that left took their cost with them, and a loss
+put off onto a spouse's coins went with those), plus the cost still held and the losses still waiting, less those there at the start. -/
 theorem run_total (es : List Event) (s : Pool) :
     (run s es).2.1 = (run s es).2.2 + ((run s es).1.cost + (run s es).1.waiting) - (s.cost + s.waiting) := by
   induction es generalizing s with
@@ -196,7 +199,7 @@ theorem run_sound (es : List Event) (he : ∀ e ∈ es, Real e) (s : Pool) (hs :
   | cons e es ih =>
     exact ih (fun x hx => he x (List.mem_cons_of_mem _ hx)) _ (step_sound s hs e (he e List.mem_cons_self))
 
-/-- **#63** From nothing: once every coin is gone and no loss waits, everything put off has counted, and the total is exactly what
+/-- **#63** From nothing: once every coin is gone and no loss waits, everything put off onto the person's own coins has counted, and the total is exactly what
 came in less what was paid (coins that left took their cost with them, and a loss put off onto a spouse's coins went with those). -/
 theorem all_sold (es : List Event) (he : ∀ e ∈ es, Real e) (hq : (run ⟨0, 0, 0⟩ es).1.qty = 0) (hw : (run ⟨0, 0, 0⟩ es).1.waiting = 0) :
     (run ⟨0, 0, 0⟩ es).2.1 = (run ⟨0, 0, 0⟩ es).2.2 := by
@@ -341,7 +344,7 @@ theorem ontarioPremium_mono : Monotone ontarioPremium := fun x y h => by
   unfold ontarioPremium
   gcongr <;> exact k _
 
-/-- **#63** For every place in the app: bands less a fixed or shrinking basic amount, with the surtax (a₁ = a₂ = 0 outside Ontario),
+/-- **#63** So more income never means less tax, for every place in the app: bands less a fixed or shrinking basic amount, with the surtax (a₁ = a₂ = 0 outside Ontario),
 the premium (0 outside Ontario) and the abatement (keep = 1 outside Quebec). -/
 theorem app_tax_mono (fb pb : List (ℚ × ℚ)) (hfb : Fine fb) (hpb : Fine pb) (basic basic' premium : ℚ → ℚ) (hb : Antitone basic) (hb' : Antitone basic')
     (hq : Monotone premium) (low low' keep s₁ a₁ s₂ a₂ : ℚ) (hl : 0 ≤ low) (hl' : 0 ≤ low') (hk : 0 ≤ keep) (h₁ : 0 ≤ a₁) (h₂ : 0 ≤ a₂) :

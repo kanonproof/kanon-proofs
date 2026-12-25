@@ -3,9 +3,9 @@ import Mathlib.Tactic
 /-!
 # Australia: choosing which coins were sold (#67)
 
-The ATO accepts the person's own choice of which of their (alike) shares a sale used (TD 33; Guide to capital gains tax,
-"Identifying shares or units sold"), and its Tax Time sheet lets the way differ from sale to sale. KANON keeps one way for
-each income year (`src/lib/engine/lots.ts`, `AuPicks`, `auOrders`): the oldest coins first, the costliest, the newest, or the
+Of shares, where records don't show which went, the ATO accepts the person's own selection (Guide to capital gains tax,
+"Identifying shares or units sold"), and its Tax Time sheet lets the way differ from sale to sale, if clear and consistent for
+that sale. KANON reads coins the same way (its reading: the ATO says nothing of coins here) and keeps one way for each income year (`src/lib/engine/lots.ts`, `AuPicks`, `auOrders`): the oldest coins first, the costliest, the newest, or the
 least taxed first. The first three are #36's orders. "Least taxed first" is new: for each sale, the coins that add least to
 the year's gain.
 
@@ -17,7 +17,8 @@ Proved here:
   first, the coins sold add no more in total than any other way of taking the same number of coins from the same lots.
 * **The app's list is in that order.** The app doesn't sort by that figure at every sale. It keeps the lots by cost per coin,
   highest first, walks those with the half off and the others apart, merges the two by what the next coin of each adds, and
-  puts coins whose cost isn't known last. That list is in the order above, and holds each lot once.
+  puts coins whose cost isn't known last. That list is in the order above, and holds each lot once; so the coins it gives add no
+  more than any other choice of as many coins from the same lots.
 * **A year's choice is that year's.** A sale from 1 July to 30 June uses the way picked for that income year; with none
   picked, the oldest coins first, whatever was picked for other years.
 
@@ -206,6 +207,53 @@ theorem queue_perm (p : ℚ) (halved others unknown : List Lot) :
     (queue p halved others unknown).Perm (halved ++ others ++ unknown) :=
   (List.merge_perm_append _).append_right unknown
 
+/-- `addsOf` and `count` don't care about the order of the selection. -/
+lemma addsOf_perm (p : ℚ) {a b : List (Lot × ℚ)} (h : a.Perm b) : addsOf p a = addsOf p b := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => obtain ⟨l, t⟩ := x; simp [addsOf, ih]
+  | swap x y l => obtain ⟨a, s⟩ := x; obtain ⟨b, t⟩ := y; simp only [addsOf]; ring
+  | trans _ _ h1 h2 => exact h1.trans h2
+
+lemma count_perm {a b : List (Lot × ℚ)} (h : a.Perm b) : count a = count b := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => obtain ⟨l, t⟩ := x; simp [count, ih]
+  | swap x y l => obtain ⟨a, s⟩ := x; obtain ⟨b, t⟩ := y; simp only [count]; ring
+  | trans _ _ h1 h2 => exact h1.trans h2
+
+lemma valid_iff (a : List (Lot × ℚ)) : Valid a ↔ ∀ x ∈ a, 0 ≤ x.2 ∧ x.2 ≤ x.1.qty := by
+  induction a with
+  | nil => simp [Valid]
+  | cons x r ih => obtain ⟨l, t⟩ := x; simp only [Valid, ih, List.mem_cons, forall_eq_or_imp]; tauto
+
+lemma exists_perm_map (q : List Lot) : ∀ sel : List (Lot × ℚ), q.Perm (sel.map Prod.fst) → ∃ s' : List (Lot × ℚ), s'.Perm sel ∧ s'.map Prod.fst = q := by
+  induction q with
+  | nil => intro sel h; have : sel = [] := by simpa using h.symm.eq_nil
+           subst this; exact ⟨[], List.Perm.refl _, rfl⟩
+  | cons l q ih =>
+    intro sel h
+    have hm : l ∈ sel.map Prod.fst := h.subset (by simp)
+    obtain ⟨x, hx, hxl⟩ := List.mem_map.mp hm
+    obtain ⟨a, b, rfl⟩ := List.append_of_mem hx
+    have h2 : (l :: q).Perm (l :: ((a ++ b).map Prod.fst)) := h.trans (by rw [← hxl]; simpa using (List.perm_middle (a := x.1) (l₁ := a.map Prod.fst) (l₂ := b.map Prod.fst)))
+    obtain ⟨s', hs, hq⟩ := ih (a ++ b) (List.Perm.cons_inv h2)
+    exact ⟨x :: s', (List.Perm.cons x hs).trans List.perm_middle.symm, by simp [hq, hxl]⟩
+
+/-- **#67 Least taxed first, end to end** The coins the app's list gives add no more to the year than any choice of as many coins
+from the same lots, whatever order the lots are written in. -/
+theorem app_adds_least (p : ℚ) (halved others unknown : List Lot) (sel : List (Lot × ℚ)) (hv : Valid sel)
+    (hs : (sel.map Prod.fst).Perm (halved ++ others ++ unknown))
+    (h1 : ∀ l ∈ halved, l.half = true) (h2 : ∀ l ∈ others, l.half = false) (h3 : ∀ l ∈ unknown, Unknown l)
+    (d1 : halved.Pairwise (fun a b => b.unit ≤ a.unit)) (d2 : others.Pairwise (fun a b => b.unit ≤ a.unit))
+    (hc : ∀ l ∈ halved ++ others, 0 ≤ l.unit) :
+    taken p (queue p halved others unknown) (count sel) ≤ addsOf p sel := by
+  obtain ⟨s', hp, hq⟩ := exists_perm_map (queue p halved others unknown) sel ((queue_perm p halved others unknown).trans hs.symm)
+  have hv' : Valid s' := (valid_iff _).mpr fun x hx => (valid_iff _).mp hv x (hp.subset hx)
+  have := least_first_adds_least p s' hv' (by rw [hq]; exact queue_least_first p halved others unknown h1 h2 h3 d1 d2 hc)
+  rw [hq, count_perm hp, addsOf_perm p hp] at this
+  exact this
+
 /-! ### One choice for each income year -/
 
 /-- 1 July of a year. A day is written as a number: 20260701 is 1 July 2026. -/
@@ -360,5 +408,10 @@ example : yearOf 20260630 = 2025 ∧ yearOf 20260701 = 2026 := by decide
 example : (wayOn (ordersOf [2025] fun _ => .costliest) 20250630, wayOn (ordersOf [2025] fun _ => .costliest) 20250701,
     wayOn (ordersOf [2025] fun _ => .costliest) 20260630, wayOn (ordersOf [2025] fun _ => .costliest) 20260701)
     = (.oldest, .costliest, .costliest, .oldest) := by decide
+
+example : taken 5000 (queue 5000 [old2, old1] [new1] []) 1 = 1000 := by
+  norm_num [queue, merged, taken, adds, counted, old1, old2, new1, List.merge]
+example : taken 4000 (queue 4000 [old2, old1] [new1] []) 2 = 900 := by
+  norm_num [queue, merged, taken, adds, counted, old1, old2, new1, List.merge]
 
 end Kanon.AuChoice

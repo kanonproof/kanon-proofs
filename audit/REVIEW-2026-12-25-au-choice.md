@@ -20,6 +20,6 @@ Reviewed by an independent agent that didn't write the statements or the app's c
 - The reviewer added the end-to-end statement, `app_adds_least` (the app's list against any choice from the same lots, in any order), and
   proved it; it follows from the first four. The author of the rest read it against its words before it was taken in as written.
 - Not claimed, and said on the page: that the least taxed coins give the smallest net gain for the year (losses come off other gains
-  first: in 83 of 2,924 random years with losses another way came to less), or the least tax over several years.
+  first: in 83 of 2,924 random years where the ways differ another way came to less), or the least tax over several years.
 
 The words about the law on the site and in the PDF were corrected after this review; the statements didn't change.

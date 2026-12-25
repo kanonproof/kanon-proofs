@@ -254,7 +254,8 @@ theorem never_sold (c : Country) (g : Gone) (hg : g = .stolen ∨ g = .lost) (pr
 theorem loss_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .loss ↔ (c = .au ∨ c = .za) ∧ (g = .stolen ∨ g = .lost) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
-/-- What coins gone bring to the year's result: a sale its value (`v`) less their cost (`c`), a loss nothing less their cost; the others nothing. -/
+/-- What coins gone bring to the year's result: a sale its value (`v`) less their cost (`c`), a loss nothing less their cost; the others nothing.
+(In Spain a gift that would show a loss brings nothing: `GiftsGiven.lean`, #68.) -/
 def result : Does → ℚ → ℚ → ℚ
   | .sale, v, c => v - c
   | .loss, _, c => 0 - c

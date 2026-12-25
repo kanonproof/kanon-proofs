@@ -43,7 +43,8 @@ def costs : List Part → ℚ
   | [] => 0
   | p :: ps => p.cost + costs ps
 
-/-- **#68 Spain** A gift never lowers the year's result: what it adds is never below 0. -/
+/-- **#68 Spain** A gift never lowers the year's result: what it adds is never below 0. (A loss put off earlier under art. 33.5.e can count
+when the coins bought back are given away: that is the earlier sale's loss, in `Spain.lean`, not the gift's.) -/
 theorem gift_never_lowers (ps : List Part) : 0 ≤ gains ps := by
   induction ps with
   | nil => simp [gains]
@@ -59,7 +60,7 @@ theorem gains_less_lost (ps : List Part) : gains ps - lost ps = values ps - cost
     · rw [max_eq_left (by linarith), max_eq_right (by linarith)]; linarith
     · rw [max_eq_right (by linarith), max_eq_left (by linarith)]; linarith
 
-/-- **#68 Spain** So it is never less than the whole gift's gain or loss: leaving losses out never understates the tax. -/
+/-- **#68 Spain** So the gain that counts is never less than the whole gift's own gain or loss. -/
 theorem at_least_net (ps : List Part) : values ps - costs ps ≤ gains ps := by
   have h : 0 ≤ lost ps := by
     induction ps with
@@ -142,9 +143,12 @@ theorem same_gain (s : State) (v p price fees : ℚ) (hk : s.known = true) (hv :
     field_simp
   · rfl
 
-/-- **#68 France** A gift whose value, or the portfolio's, isn't known makes every later sale's gain unknown rather than guessed. -/
-theorem unknown_after (s : State) (v : ℚ) : left (gift s v none) = none := by
-  unfold gift left
+/-- **#68 France** A gift whose value, or the portfolio's, isn't known: every sale after it, whatever comes between, has no gain worked
+out (not a guess), and nothing is said to be left. -/
+theorem unknown_from_then_on (s : State) (v : ℚ) (ops : List Op) :
+    (∀ L ∈ (run (gift s v none) ops).1, L.l223 = none ∧ L.l224 = none) ∧ left (run (gift s v none) ops).2 = none := by
+  apply unknown_sticks
+  unfold gift
   cases h : s.known <;> simp [step, h, usable, exchangeIn]
 
 /-! ### Examples (the app's tests run the same) -/

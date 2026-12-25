@@ -221,6 +221,7 @@ def does : Country → Gone → Option Does
   | .jp, .given => some .sale | .jp, .donated => some .sale
   | .de, .given => some .leaves | .de, .donated => some .leaves
   | .it, .given => some .leaves | .it, .donated => some .leaves | .it, .stolen => some .leaves | .it, .lost => some .leaves
+  | .es, .given => some .sale | .es, .donated => some .leaves | .fr, .given => some .leaves | .fr, .donated => some .leaves
   | .ca, .gift => some .sale | .ca, .giftSpouse => some .leaves | .ca, .donated => some .sale
   | .au, .given => some .sale | .au, .donated => some .sale | .au, .stolen => some .loss | .au, .lost => some .loss
   | .za, .gift => some .sale | .za, .giftFamily => some .sale | .za, .giftSpouse => some .leaves | .za, .donated => some .leaves | .za, .stolen => some .loss | .za, .lost => some .loss
@@ -238,10 +239,11 @@ def used (c : Country) (g : Gone) (priced : Bool) : Option Does :=
 
 /-- **#62** Which coins given away count as a sale: in the UK a gift to anyone but a husband, wife, civil partner or charity, in
 Japan and Australia any gift and a donation, in Canada a gift to anyone but a spouse or partner and a donation, in South Africa a gift to
-anyone but a spouse or a public benefit organisation, each only with a value that day; and no other answer the app offers in any of the fifteen.
-(In Nigeria, Spain and France a gift given can count as a disposal by law: the app doesn't offer that answer there.) -/
+anyone but a spouse or a public benefit organisation, in Spain any gift but a donation to a charity (a loss on it doesn't count: #68), each only
+with a value that day; and no other answer the app offers in any of the fifteen. (In Nigeria a gift given can count as a disposal by law: the app
+doesn't offer that answer there. In France it is no sale, but takes its share of the acquisition price with it: #68.) -/
 theorem sale_iff (c : Country) (g : Gone) (priced : Bool) : used c g priced = some .sale ↔
-    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated)) ∨ (c = .za ∧ (g = .gift ∨ g = .giftFamily))) := by
+    priced = true ∧ ((c = .uk ∧ (g = .gift ∨ g = .giftFamily)) ∨ ((c = .jp ∨ c = .au) ∧ (g = .given ∨ g = .donated)) ∨ (c = .ca ∧ (g = .gift ∨ g = .donated)) ∨ (c = .za ∧ (g = .gift ∨ g = .giftFamily)) ∨ (c = .es ∧ g = .given)) := by
   cases c <;> cases g <;> cases priced <;> simp [used, does]
 
 /-- **#62** Stolen or lost coins are never a sale in any country. -/

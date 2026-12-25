@@ -6,7 +6,8 @@ import Mathlib.Tactic
 A trading account (Aster, Lighter, edgeX) trades in its own books, which no chain shows; the chain shows what is paid in and what is paid back
 (`kanon-app/src/lib/chains/accounts.ts`, `tradingAccounts`). KANON counts the difference as still there. More paid back than it counts there arrives as
 money the person is asked about. The person can say what the account was left with on a day: the difference from what was counted is the trading's
-result that day. Amounts here are dollars, one dollar coin worth another inside the account, as the code takes them. Which payments are the account's,
+result that day. Amounts here are dollars, one dollar coin worth another inside the account, as the code takes them; other coins there aren't
+modelled. Steps come in the order the code puts them: by time, a day's balance after everything paid on that day of the person's. Which payments are the account's,
 what a dollar was worth in another currency, and what the law makes of a result aren't proved here.
 
 * **Nothing made up, nothing lost (`even`):** what is counted there is always what was paid in, plus what was asked about, plus the results the person's own
@@ -15,8 +16,9 @@ what a dollar was worth in another currency, and what the law makes of a result 
 * **No gain by itself (`quiet`):** as long as the person says nothing of a balance, no result is counted, whatever was paid in and back; and
   money is asked about only when more came back than was counted there (`asked`).
 * **What the person says holds (`said`):** right after it, the count is exactly the balance they gave, and the result added is exactly the difference.
-* **A round trip (`round`):** once the person says the account is empty, the results and what was asked about come to what was paid back less what was paid in:
-  the account's whole profit or loss, whatever the days in between.
+* **A round trip (`round`):** once the person says the account is empty, the results and what was asked about come to what was paid back less what was paid in,
+  whatever the days in between. That is the account's whole profit or loss only if every dollar went in from the wallets read: money put in another way isn't in `paidIn`, and
+  counts here as asked about or as a result.
 -/
 
 namespace Kanon.Accounts

@@ -15,7 +15,10 @@ a market was settled and what the law makes of a bet (`kanon-app/data/official/p
   the shares held cost is never below 0 when no price is.
 * **Shares given for other shares (`turn_keeps`):** a No turned into other answers' Yes, with `x` dollars back or none: no loss, a gain only of the dollars above what the
   shares given had cost, and the rest of that cost is what the new shares cost. Nothing is lost on the way (`turn_once`).
-* **A Yes and a No merged (`merge_side`):** the dollars are shared by what each cost, so both parts are a gain or both a loss, and together they are the dollars less the cost.
+  Costs here are averages. A report that sells the oldest shares first can show a gain or a loss on the day they are turned, and that much less or more later. Where the person
+  gave the new shares a value, the app uses that instead: not modelled.
+* **A Yes and a No merged (`merge_side`):** the dollars are shared by what each cost, so both parts are a gain or both a loss (or both nothing), and together they are the dollars less the cost.
+  Only where the two cost something: with no cost known the app shares by number, not modelled.
 * **Kept apart or counted like coins (`apart`):** the dollars bought, spent on bets and got back are booked the same both ways, at their value that day (that is how both
   books are written here; that the app writes them so is checked by its tests, not proved); the two results differ by what was won less what was lost, and by nothing else.
   Here the shares are at their average cost. Where a country's report takes the oldest first, one year's difference can be another, and only the total once all have left is the same.

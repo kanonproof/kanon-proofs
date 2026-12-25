@@ -1226,7 +1226,7 @@
     },
     "Kanon.FreeCoins.does": {
       "file": "FreeCoins.lean",
-      "sha": "f8ed04bbac07ed88"
+      "sha": "07c59e993653f5bd"
     },
     "Kanon.FreeCoins.result": {
       "file": "FreeCoins.lean",
@@ -1439,6 +1439,30 @@
     "Kanon.Gifts.used": {
       "file": "Gifts.lean",
       "sha": "b682169138352883"
+    },
+    "Kanon.GiftsGiven.Part": {
+      "file": "GiftsGiven.lean",
+      "sha": "3adfa10a2c720400"
+    },
+    "Kanon.GiftsGiven.costs": {
+      "file": "GiftsGiven.lean",
+      "sha": "c27baae3059bda37"
+    },
+    "Kanon.GiftsGiven.gains": {
+      "file": "GiftsGiven.lean",
+      "sha": "21c4c1083d1a3d15"
+    },
+    "Kanon.GiftsGiven.gift": {
+      "file": "GiftsGiven.lean",
+      "sha": "3282a9c6898b126c"
+    },
+    "Kanon.GiftsGiven.lost": {
+      "file": "GiftsGiven.lean",
+      "sha": "a350ab76a21d11f0"
+    },
+    "Kanon.GiftsGiven.values": {
+      "file": "GiftsGiven.lean",
+      "sha": "73f7f26e70f0c35f"
     },
     "Kanon.Grade.Grade": {
       "file": "Grade.lean",
@@ -3349,7 +3373,7 @@
       "sha": "fa14ecf89c50a777"
     }
   },
-  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were; a day's order (#65) 2026-12-24: every DayOrder.lean statement reviewed (audit/REVIEW-2026-12-24-day-order.md) against kanon-app 6631497, OK to lock once pasted in as written, and they were; South Africa, 45 days (#66) 2026-12-24: every ZaWash.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-24-za-45-days.md) against kanon-app 23b401a, OK to lock; #62 for fifteen countries, 24 Dec 2026, audit/REVIEW-2026-12-24-labels-2.md, two rounds, OK to lock; 25 December 2026, #67 Australia, choosing which coins were sold, audit/REVIEW-2026-12-25-au-choice.md, one round, OK to lock",
+  "reviewedBy": "Spain round 3 2026-11-15 (audit/REVIEW-2026-11-15-spain.md), statements reviewed against kanon-app a4a0731 lots.ts and LIRPF arts 37.2/33.5.e, OK to lock; France NFT statements, 2 rounds (audit/REVIEW-2026-11-15-frnft.md); Italy 2026-11-15: 171 statements reviewed (audit/REVIEW-2026-11-15-italy.md), OK to lock; Spain permuta 2026-11-30: 51 statements reviewed (audit/REVIEW-2026-11-30-spain-permuta.md) against kanon-app 40ed1db, OK to lock; gifts and joins 2026-12-23: 29 statements reviewed (audit/REVIEW-2026-12-23-gifts-joins.md), OK to lock; get money out 2026-12-23: every GetOut.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-getout.md) against kanon-app 0f61f0d, OK to lock; South Korea 2026-12-23: the 6 statements of Korea.lean reviewed (audit/REVIEW-2026-12-23-korea.md) against kanon-app a4e9de6, OK to lock; definitions locked too from 2026-12-23; UK savings (#61) 2026-12-23: every UkSavings.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-uk-savings.md), OK to lock; free coins (#62) 2026-12-23: every FreeCoins.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-23-free-coins.md) against kanon-app a3ffd0b, OK to lock; Canada (#63, and #62 for Canada) 2026-12-24: every Canada.lean statement and the changed FreeCoins.lean ones reviewed, 2 rounds (audit/REVIEW-2026-12-24-canada.md) against kanon-app ca3b3c8, OK to lock; Australia (#64, and #62 for Australia) 2026-12-24: every Australia.lean statement and the changed FreeCoins.lean ones reviewed (audit/REVIEW-2026-12-24-australia.md) against kanon-app 0f5b69d, OK to lock once pasted in as written, and they were; a day's order (#65) 2026-12-24: every DayOrder.lean statement reviewed (audit/REVIEW-2026-12-24-day-order.md) against kanon-app 6631497, OK to lock once pasted in as written, and they were; South Africa, 45 days (#66) 2026-12-24: every ZaWash.lean statement reviewed, 2 rounds (audit/REVIEW-2026-12-24-za-45-days.md) against kanon-app 23b401a, OK to lock; #62 for fifteen countries, 24 Dec 2026, audit/REVIEW-2026-12-24-labels-2.md, two rounds, OK to lock; 25 December 2026, #67 Australia, choosing which coins were sold, audit/REVIEW-2026-12-25-au-choice.md, one round, OK to lock; #68 and #62's Spain and France rows, 25 December 2026, audit/REVIEW-2026-12-25-gifts-given.md, two rounds, OK to lock",
   "theorems": {
     "Kanon.Alerts.atLeast_iff": {
       "file": "Alerts.lean",
@@ -4585,7 +4609,7 @@
     },
     "Kanon.FreeCoins.sale_iff": {
       "file": "FreeCoins.lean",
-      "sha": "a2452105471a9a44"
+      "sha": "49eb21d3a450c14d"
     },
     "Kanon.FreeCoins.zero_most": {
       "file": "FreeCoins.lean",
@@ -4870,6 +4894,50 @@
     "Kanon.Gifts.worth_more": {
       "file": "Gifts.lean",
       "sha": "7bdacaf632087db6"
+    },
+    "Kanon.GiftsGiven.all_at_a_loss": {
+      "file": "GiftsGiven.lean",
+      "sha": "1c7db6f20a7b1145"
+    },
+    "Kanon.GiftsGiven.all_given": {
+      "file": "GiftsGiven.lean",
+      "sha": "e7066695af411f1e"
+    },
+    "Kanon.GiftsGiven.at_least_net": {
+      "file": "GiftsGiven.lean",
+      "sha": "d6ca2275c1d2537b"
+    },
+    "Kanon.GiftsGiven.between": {
+      "file": "GiftsGiven.lean",
+      "sha": "870f5fb892e685cc"
+    },
+    "Kanon.GiftsGiven.gains_less_lost": {
+      "file": "GiftsGiven.lean",
+      "sha": "512570df2770d0ce"
+    },
+    "Kanon.GiftsGiven.gift_never_lowers": {
+      "file": "GiftsGiven.lean",
+      "sha": "5cafd649285416b0"
+    },
+    "Kanon.GiftsGiven.gift_takes": {
+      "file": "GiftsGiven.lean",
+      "sha": "155d9e51bbda064a"
+    },
+    "Kanon.GiftsGiven.gifts_apart": {
+      "file": "GiftsGiven.lean",
+      "sha": "b24866ead3f30ef7"
+    },
+    "Kanon.GiftsGiven.left_after": {
+      "file": "GiftsGiven.lean",
+      "sha": "295039107ec59429"
+    },
+    "Kanon.GiftsGiven.same_gain": {
+      "file": "GiftsGiven.lean",
+      "sha": "6ccd0748a4692620"
+    },
+    "Kanon.GiftsGiven.unknown_from_then_on": {
+      "file": "GiftsGiven.lean",
+      "sha": "779ef6abd2379f57"
     },
     "Kanon.Grade.followed_iff": {
       "file": "Grade.lean",

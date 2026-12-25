@@ -62,3 +62,4 @@ import KanonProofs.Canada
 import KanonProofs.Australia
 import KanonProofs.DayOrder
 import KanonProofs.ZaWash
+import KanonProofs.AuChoice

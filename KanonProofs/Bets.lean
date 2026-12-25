@@ -13,8 +13,12 @@ a market was settled and what the law makes of a bet (`kanon-app/data/official/p
 * **A lost bet (`ends`):** when all the shares end worth nothing, exactly what they had cost is added to what was lost, and nothing is left to count later.
 * **Never both, never less than nothing (`one_side`, `sound`):** a result adds to what was won or to what was lost, never to both and never less than 0; what
   the shares held cost is never below 0 when no price is.
-* **Kept apart or counted like coins (`apart`):** the dollars bought, spent on bets and got back are booked the same both ways, at their value that day; the two results
-  differ by what was won less what was lost, and by nothing else.
+* **Shares given for other shares (`turn_keeps`):** a No turned into other answers' Yes, with `x` dollars back or none: no loss, a gain only of the dollars above what the
+  shares given had cost, and the rest of that cost is what the new shares cost. Nothing is lost on the way (`turn_once`).
+* **A Yes and a No merged (`merge_side`):** the dollars are shared by what each cost, so both parts are a gain or both a loss, and together they are the dollars less the cost.
+* **Kept apart or counted like coins (`apart`):** the dollars bought, spent on bets and got back are booked the same both ways, at their value that day (that is how both
+  books are written here; that the app writes them so is checked by its tests, not proved); the two results differ by what was won less what was lost, and by nothing else.
+  Here the shares are at their average cost. Where a country's report takes the oldest first, one year's difference can be another, and only the total once all have left is the same.
 -/
 
 namespace Kanon.Bets
@@ -120,6 +124,47 @@ theorem ends (s : St) (hh : 0 < s.held) (hc : 0 ≤ s.cost) :
   simp only [step, hb]
   refine ⟨by rw [sub_zero, max_eq_left hc], by rw [max_eq_right (by linarith), add_zero], by ring, by simp⟩
 
+/-! ## Shares given for other shares, and shares merged (`betsOf`, `split`) -/
+
+/-- `q` shares of `s` given for `n` shares of another answer `t` and `x` dollars, in one transaction. What was given is worth what it cost, or the dollars where they are
+more; what came is worth the rest. (Several kinds given or got at once share these by what each cost, or by number: not modelled.) -/
+def turn (s t : St) (q n x : ℚ) : St × St := (step s (.leave q (max (basis s q) x)), step t (.buy n (max (basis s q) x - x)))
+
+/-- **Shares given for other shares:** never a loss; a gain only of the dollars above the cost; the rest of the cost goes on with the new shares. -/
+theorem turn_keeps (s t : St) (q n x : ℚ) :
+    (turn s t q n x).1.lost = s.lost ∧ (turn s t q n x).1.won = s.won + max (x - basis s q) 0 ∧
+      (turn s t q n x).2.cost = t.cost + max (basis s q - x) 0 ∧ (turn s t q n x).2.won = t.won ∧ (turn s t q n x).2.lost = t.lost := by
+  rcases le_total (basis s q) x with h | h
+  · refine ⟨?_, ?_, ?_, rfl, rfl⟩ <;> simp only [turn, step]
+    · rw [max_eq_right h, max_eq_right (by linarith), add_zero]
+    · rw [max_eq_right h]
+    · rw [max_eq_right h, max_eq_right (by linarith : basis s q - x ≤ 0), sub_self]
+  · refine ⟨?_, ?_, ?_, rfl, rfl⟩ <;> simp only [turn, step]
+    · rw [max_eq_left h, sub_self, max_self, add_zero]
+    · rw [max_eq_left h, sub_self, max_self, max_eq_right (by linarith : x - basis s q ≤ 0)]
+    · rw [max_eq_left h, max_eq_left (by linarith : 0 ≤ basis s q - x)]
+
+/-- **Nothing lost on the way:** over the two bets, won less lost less what is held costs changes by the dollars that came, and by nothing else. -/
+theorem turn_once (s t : St) (q n x : ℚ) :
+    ((turn s t q n x).1.won + (turn s t q n x).2.won) - ((turn s t q n x).1.lost + (turn s t q n x).2.lost) - ((turn s t q n x).1.cost + (turn s t q n x).2.cost) =
+      (s.won + t.won) - (s.lost + t.lost) - (s.cost + t.cost) + x := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := turn_keeps s t q n x
+  have hc : (turn s t q n x).1.cost = s.cost - basis s q := rfl
+  have := max_sub_max (x - basis s q)
+  rw [neg_sub] at this
+  rw [h1, h2, h3, h4, h5, hc]
+  linarith
+
+/-- **Merged:** `n` dollars for two shares that cost `a` and `b`, shared by cost: one result, never a gain on one beside a loss on the other. -/
+theorem merge_side (a b n : ℚ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : 0 < a + b) :
+    (n * a / (a + b) - a) + (n * b / (a + b) - b) = n - (a + b) ∧ 0 ≤ (n * a / (a + b) - a) * (n * b / (a + b) - b) := by
+  have e : ∀ c : ℚ, n * c / (a + b) - c = c * ((n - (a + b)) / (a + b)) := by intro c; field_simp
+  constructor
+  · field_simp
+  · rw [e a, e b]
+    have : a * ((n - (a + b)) / (a + b)) * (b * ((n - (a + b)) / (a + b))) = a * b * ((n - (a + b)) / (a + b)) ^ 2 := by ring
+    rw [this]; positivity
+
 /-! ## Kept apart, or counted like coins -/
 
 inductive Rule | coins | apart deriving DecidableEq
@@ -156,7 +201,7 @@ def line (r : Rule) (b : Book) : Line → Book
 
 def book (r : Rule) (l : List Line) (b : Book := {}) : Book := l.foldl (line r) b
 
-/-- **The choice moves the bets' result and nothing else:** the dollars and the bets are booked the same both ways, and the result with bets counted like coins is
+/-- **The choice moves the bets' result and nothing else** (shares at their average cost): the dollars and the bets are booked the same both ways, and the result with bets counted like coins is
 the result with them apart plus what was won less what was lost. -/
 theorem apart (l : List Line) :
     (book .coins l).usd = (book .apart l).usd ∧ (book .coins l).usdCost = (book .apart l).usdCost ∧ (book .coins l).bet = (book .apart l).bet ∧
@@ -179,5 +224,7 @@ theorem apart (l : List Line) :
 /-! The app's own test (`polymarket.test.ts`): 100 Yes for $60, 30 of them sold for $24, the other 70 cashed in for $70; 40 No for $18 that end worth nothing. -/
 example : let s := run [.buy 100 60, .leave 30 24, .leave 70 70]; (s.won, s.lost, s.back - s.paid, s.held) = (34, 0, 34, 0) := by norm_num [run, step, basis]
 example : let s := run [.buy 40 18, .leave 40 0]; (s.won, s.lost, s.cost) = (0, 18, 0) := by norm_num [run, step, basis]
+/-! A No bought for $70 turned into two Yes ($35 each), one wins $100 and the other ends worth nothing: $30 in all, and nothing on the day they were turned. -/
+example : let p := turn (run [.buy 100 70]) {} 100 200 0; (p.1.won, p.1.lost, p.1.cost, p.2.cost) = (0, 0, 0, 70) := by norm_num [turn, run, step, basis]
 
 end Kanon.Bets
